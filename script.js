@@ -1062,7 +1062,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 }`;
 
-    const header = `
+   const header = `
 <header id="fotSubHeader">
   <div class="sh-in">
     <a class="sh-logo" href="${base}/">
@@ -1072,11 +1072,15 @@ document.addEventListener('DOMContentLoaded', function() {
     <button class="sh-burger" type="button" aria-label="Menu" aria-expanded="false">\u2630</button>
     <nav><ul>
       <li><a class="sh-link" href="${base}/">🏠 Home</a></li>
-      <li class="${isAdPage ? 'active' : ''}" data-dd><a class="sh-link" href="${base}/about.html">AdSense Pages ▾</a><div class="sh-menu">${adHtml}</div></li>
-      <li class="${(isAdPage || isBlogPage) ? '' : 'active'}" data-dd><a class="sh-link" href="${base}/?view=all-tools">All Tools ▾</a><div class="sh-menu mega">${catHtml}</div></li>
-      <li class="${isBlogPage ? 'active' : ''}"><a class="sh-link" href="${base}/blog.html">📝 Blog</a></li>
-      <li><a class="sh-link" href="${base}/about.html">About</a></li>
-      <li><a class="sh-link" href="${base}/contact.html">Contact</a></li>
+      <li data-dd>
+        <a class="sh-link" href="${base}/?view=all-tools">All Tools ▾</a>
+        <div class="sh-menu mega">${catHtml}</div>
+      </li>
+      <li><a class="sh-link" href="${base}/blog.html">📝 Blog</a></li>
+      <li class="${isAdPage ? 'active' : ''}" data-dd>
+        <a class="sh-link" href="${base}/about.html">Useful Links ▾</a>
+        <div class="sh-menu">${adHtml}</div>
+      </li>
     </ul></nav>
   </div>
 </header>`;
