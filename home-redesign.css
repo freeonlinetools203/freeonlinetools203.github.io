@@ -678,3 +678,9 @@ body:has(#fotHomepageView) .fot-mega-categories{left:auto !important;right:0 !im
   #fotHomepageView .fot-why-card h3{font-size:.9rem}
   #fotHomepageView .fot-why-card p{font-size:.78rem;line-height:1.4}
 }
+
+/* ROUND 19: Home menu asli size par */
+@media (min-width:1181px){
+  body:has(#fotHomepageView) .fot-topbar{zoom:1.4706}
+  body:has(#fotHomepageView) .fot-topbar-inner{max-width:1320px}
+}
