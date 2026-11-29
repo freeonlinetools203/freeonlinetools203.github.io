@@ -696,3 +696,11 @@ body:has(#fotHomepageView) .fot-mega-categories{left:auto !important;right:0 !im
   .fot-topbar-inner .fot-nav-list{margin-left:auto}
   .fot-topbar-inner .fot-header-right{margin-left:8px}
 }
+
+/* ROUND 21: Home, Category aur Blog pages ka header ek size ka */
+@media (min-width:1181px){
+  .fot-topbar{zoom:0.88}
+  body:has(#fotHomepageView) .fot-topbar{zoom:1.294}
+  .fot-topbar-inner{max-width:1500px}
+  body:has(#fotHomepageView) .fot-topbar-inner{max-width:1500px}
+}
