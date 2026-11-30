@@ -1542,6 +1542,7 @@ window.getUrl = getUrl;
     var css = [
       '#fotUnifiedFooter{background:linear-gradient(135deg,#0f172a 0%,#172554 100%);border-top:3px solid #2563eb;color:#cbd5e1;font-family:Inter,"Segoe UI",Arial,sans-serif;margin-top:48px;clear:both;width:100%;}',
       '#fotUnifiedFooter *{box-sizing:border-box}',
+      'body > footer#fotUnifiedFooter{display:block !important;visibility:visible !important;opacity:1 !important;height:auto !important;min-height:180px !important;overflow:visible !important;position:relative !important;z-index:10 !important;width:100% !important;}',
       '#fotUnifiedFooter .uf-in{max-width:1180px;margin:0 auto;padding:42px 24px 20px}',
       '#fotUnifiedFooter .uf-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}',
       '#fotUnifiedFooter h4{margin:0 0 15px;font-size:15px;font-weight:800;color:#fff}',
