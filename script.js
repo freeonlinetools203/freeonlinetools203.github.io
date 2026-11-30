@@ -1571,7 +1571,12 @@ window.getUrl = getUrl;
         '<div class="fot-footer-col brand-col">' +
           '<div class="fot-footer-logo"><span class="fot-logo-icon">🧰</span><h3>FreeOnlineTools203.com</h3></div>' +
           '<p class="fot-footer-desc">Useful online tools for everyday tasks. Simple to use, fast to access, and designed to help you save time.</p>' +
-          '<div class="fot-social-links"><a href="https://www.youtube.com/@freeonlinetools203" class="fot-social-btn" aria-label="YouTube" target="_blank" rel="noopener noreferrer">▶</a></div>' +
+          '<div class="fot-social-links">' +
+            '<a href="https://www.facebook.com/ZainUddin183/" class="fot-social-btn" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">f</a>' +
+            '<a href="https://instagram.com/freeonlinetools203" class="fot-social-btn" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">◎</a>' +
+            '<a href="https://tiktok.com/@freeonlinetools203" class="fot-social-btn" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer">♪</a>' +
+            '<a href="https://youtube.com/@freeonlinetools203" class="fot-social-btn" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer">▶</a>' +
+          '</div>' +
           '<p class="fot-affiliate-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>' +
         '</div>' +
         '<div class="fot-footer-col"><h4>Company</h4><ul class="fot-footer-links">' +
