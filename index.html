@@ -784,45 +784,199 @@
    </main>
 </div>
   
-  <!-- =====================================================================
-       7. CLEAN SAAS FOOTER + AMAZON DISCLOSURE
-       ===================================================================== -->
-  <footer class="fot-footer">
-    <div class="fot-footer-inner">
-      <div class="fot-footer-grid">
-        <div>
-          <h4>FreeOnlineTools203.com</h4>
-          <p> Free Online Tools • Fast • Easy • 100% Free. Browser-based calculators, converters, SEO tools, PDF editors, and generators with zero registration.</p>
-          <p style="margin-top:10px;font-size:0.78rem;"><strong>Disclosure:</strong> FreeOnlineTools203.com participates in the Amazon Services LLC Associates Program and displays advertisements to keep all tools free.</p>
-        </div>
-        <div>
-          <h4>Quick Links</h4>
-          <a href="https://freeonlinetools203.com/" onclick="return openHomeView(event)">Home</a>
-          <a href="?view=all-tools" onclick="return openAllToolsView(event)">All Tools</a>
-          <a href="https://freeonlinetools203.com/blog.html">Blog</a>
-          <a href="https://freeonlinetools203.com/about.html">About Us</a>
-          <a href="https://freeonlinetools203.com/contact.html">Contact Us</a>
-        </div>
-        <div>
-          <h4>AdSense &amp; Legal Pages</h4>
-          <a href="https://freeonlinetools203.com/privacy-policy.html">Privacy Policy</a>
-          <a href="https://freeonlinetools203.com/terms-conditions.html">Terms &amp; Conditions</a>
-          <a href="https://freeonlinetools203.com/disclaimer.html">Disclaimer</a>
-        </div>
-        <div>
-          <h4>Top Categories</h4>
-          <a href="?category=age-calculators" onclick="return openCategoryView(event, 'age-calculators')">Age Calculators</a>
-          <a href="?category=pdf-tools" onclick="return openCategoryView(event, 'pdf-tools')">PDF Tools</a>
-          <a href="?category=image-tools" onclick="return openCategoryView(event, 'image-tools')">Image Tools</a>
-          <a href="?category=seo-tools" onclick="return openCategoryView(event, 'seo-tools')">SEO Tools</a>
+  
+<!-- PROFESSIONAL BLUE FOOTER START -->
+<style>
+  .fot-pro-footer {
+    background: linear-gradient(135deg, #0f1b38 0%, #142b55 100%);
+    color: #dbeafe;
+    padding: 55px 25px 20px;
+    margin-top: 35px;
+    border-top: 4px solid #2563eb;
+    font-family: inherit;
+  }
+
+  .fot-pro-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .fot-pro-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1fr;
+    gap: 38px;
+    padding-bottom: 38px;
+  }
+
+  .fot-pro-footer h3 {
+    color: #ffffff;
+    font-size: 21px;
+    margin: 0 0 14px;
+    font-weight: 800;
+  }
+
+  .fot-pro-footer h4 {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 0 0 20px;
+    font-weight: 700;
+  }
+
+  .fot-pro-footer p {
+    color: #b9c9e5;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 15px;
+  }
+
+  .fot-pro-footer .fot-pro-tagline {
+    color: #93c5fd;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .fot-pro-footer a {
+    display: block;
+    color: #c5d5ee;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 13px;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+
+  .fot-pro-footer a:hover {
+    color: #60a5fa;
+    padding-left: 5px;
+  }
+
+  .fot-pro-disclosure {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(147,197,253,0.2);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 18px;
+  }
+
+  .fot-pro-disclosure p {
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .fot-pro-footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.13);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .fot-pro-footer-bottom p {
+    margin: 0;
+    font-size: 12px;
+    color: #91a8cb;
+  }
+
+  .fot-pro-footer-bottom a {
+    display: inline;
+    margin: 0;
+    color: #93c5fd;
+  }
+
+  @media (max-width: 800px) {
+    .fot-pro-footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .fot-pro-footer {
+      padding: 38px 18px 18px;
+    }
+
+    .fot-pro-footer-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .fot-pro-footer h3 {
+      font-size: 19px;
+    }
+
+    .fot-pro-footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<footer class="fot-pro-footer">
+  <div class="fot-pro-footer-inner">
+
+    <div class="fot-pro-footer-grid">
+
+      <!-- BRAND INFORMATION -->
+      <div>
+        <h3>🛠️ FreeOnlineTools203.com</h3>
+        <p class="fot-pro-tagline">Free Online Tools • Fast • Easy to Use</p>
+
+        <p>
+          Explore practical online tools for everyday tasks, including
+          calculators, image editors, PDF tools, SEO utilities and more.
+          Our goal is to make common digital tasks easier.
+        </p>
+
+        <div class="fot-pro-disclosure">
+          <p>
+            <strong>Amazon Affiliate Disclosure:</strong>
+            As an Amazon Associate I earn from qualifying purchases.
+            This website may also display advertisements.
+          </p>
         </div>
       </div>
-      <div class="fot-footer-bottom">
-        <span>© 2026 FreeOnlineTools203.com. All rights reserved.</span>
-        <span>Free Online Tools • Fast • Easy • 100% Free</span>
+
+      <!-- QUICK LINKS -->
+      <div>
+        <h4>🔗 Quick Links</h4>
+        <a href="https://freeonlinetools203.com/" onclick="return openHomeView(event)">Home</a>
+        <a href="?view=all-tools" onclick="return openAllToolsView(event)">All Tools</a>
+        <a href="https://freeonlinetools203.com/blog.html">Blog</a>
+        <a href="https://freeonlinetools203.com/about.html">About Us</a>
+        <a href="https://freeonlinetools203.com/contact.html">Contact Us</a>
       </div>
+
+      <!-- LEGAL LINKS -->
+      <div>
+        <h4>📋 Legal &amp; Policies</h4>
+        <a href="https://freeonlinetools203.com/privacy-policy.html">Privacy Policy</a>
+        <a href="https://freeonlinetools203.com/terms-conditions.html">Terms &amp; Conditions</a>
+        <a href="https://freeonlinetools203.com/disclaimer.html">Disclaimer</a>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div>
+        <h4>🧰 Popular Categories</h4>
+        <a href="?category=age-calculators" onclick="return openCategoryView(event, 'age-calculators')">Age Calculators</a>
+        <a href="?category=pdf-tools" onclick="return openCategoryView(event, 'pdf-tools')">PDF Tools</a>
+        <a href="?category=image-tools" onclick="return openCategoryView(event, 'image-tools')">Image Tools</a>
+        <a href="?category=seo-tools" onclick="return openCategoryView(event, 'seo-tools')">SEO Tools</a>
+      </div>
+
     </div>
-  </footer>
+
+    <!-- COPYRIGHT -->
+    <div class="fot-pro-footer-bottom">
+      <p>© 2026 FreeOnlineTools203.com. All rights reserved.</p>
+      <p>Made to make everyday tasks easier.</p>
+    </div>
+
+  </div>
+</footer>
+<!-- PROFESSIONAL BLUE FOOTER END -->
 
 
 <!-- Homepage extras script: Tool of the Day, Recently Used, Back to Top -->
