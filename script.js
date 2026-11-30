@@ -1540,47 +1540,54 @@ window.getUrl = getUrl;
     var base = 'https://freeonlinetools203.com';
 
     var css = [
-      '#fotUnifiedFooter{background:linear-gradient(135deg,#0f172a 0%,#172554 100%);border-top:3px solid #2563eb;color:#cbd5e1;font-family:Inter,"Segoe UI",Arial,sans-serif;margin-top:48px;clear:both;width:100%;}',
+      '#fotUnifiedFooter{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;min-height:390px!important;position:relative!important;z-index:10!important;overflow:visible!important;clear:both;margin-top:56px;background:radial-gradient(ellipse at 15% 0%,rgba(37,99,235,.30),transparent 38%),linear-gradient(135deg,#0b1530 0%,#10265a 55%,#0b1530 100%);border-top:5px solid #3b82f6;color:#dbeafe;font-family:Inter,"Segoe UI",Arial,sans-serif}',
       '#fotUnifiedFooter *{box-sizing:border-box}',
-      'body > footer#fotUnifiedFooter{display:block !important;visibility:visible !important;opacity:1 !important;height:auto !important;min-height:180px !important;overflow:visible !important;position:relative !important;z-index:10 !important;width:100% !important;}',
-      '#fotUnifiedFooter .uf-in{width:100%;max-width:1320px;margin:0 auto;padding:52px 34px 24px}',
-      '#fotUnifiedFooter .uf-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:48px;align-items:start}',
-      '#fotUnifiedFooter h4{margin:0 0 19px;font-size:17px;font-weight:800;color:#fff;letter-spacing:.2px}',
-      '#fotUnifiedFooter p{margin:0 0 14px;font-size:14px;line-height:1.85;color:#cbd5e1;max-width:440px}',
+      '#fotUnifiedFooter .uf-in{width:100%;max-width:1500px;margin:0 auto;padding:52px clamp(28px,5vw,76px) 26px}',
+      '#fotUnifiedFooter .uf-top{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:0 0 34px;margin:0 0 38px;border-bottom:1px solid rgba(191,219,254,.22)}',
+      '#fotUnifiedFooter .uf-top h3{margin:0 0 9px;color:#fff;font-size:clamp(22px,2.2vw,30px);font-weight:850;letter-spacing:-.4px}',
+      '#fotUnifiedFooter .uf-top p{margin:0;color:#bfdbfe;font-size:15px;line-height:1.7}',
+      '#fotUnifiedFooter .uf-cta{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:14px 23px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff!important;font-weight:800!important;font-size:14px!important;box-shadow:0 8px 22px rgba(37,99,235,.3);text-decoration:none!important}',
+      '#fotUnifiedFooter .uf-grid{display:grid;grid-template-columns:2fr 1fr 1.15fr 1.35fr;gap:clamp(28px,4vw,62px);align-items:start}',
+      '#fotUnifiedFooter h4{margin:0 0 20px;font-size:16px;font-weight:850;color:#fff;letter-spacing:.3px}',
+      '#fotUnifiedFooter p{margin:0 0 15px;font-size:14px;line-height:1.9;color:#cbd5e1;max-width:460px}',
       '#fotUnifiedFooter ul{list-style:none;margin:0;padding:0}',
-      '#fotUnifiedFooter li{margin:0 0 13px}',
-      '#fotUnifiedFooter a{color:#cbd5e1;text-decoration:none;font-size:14px;line-height:1.6;transition:color .2s ease}',
+      '#fotUnifiedFooter li{margin:0 0 14px}',
+      '#fotUnifiedFooter a{color:#cbd5e1;text-decoration:none;font-size:14px;line-height:1.65;transition:color .2s ease}',
       '#fotUnifiedFooter a:hover{color:#fff;text-decoration:underline}',
-      '#fotUnifiedFooter .uf-disclosure{font-size:13px;color:#a8b8d0}',
-      '#fotUnifiedFooter .uf-bar{margin-top:34px;padding-top:20px;border-top:1px solid rgba(148,163,184,.28);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#a8b8d0}',
-      '@media(max-width:900px){#fotUnifiedFooter .uf-grid{grid-template-columns:1.5fr 1fr;gap:32px}#fotUnifiedFooter .uf-brand{grid-column:1/-1}}',
-      '@media(max-width:560px){#fotUnifiedFooter .uf-in{padding:34px 20px 20px}#fotUnifiedFooter .uf-grid{grid-template-columns:1fr;gap:26px}#fotUnifiedFooter .uf-brand{grid-column:auto}#fotUnifiedFooter .uf-bar{flex-direction:column}}'
-    ].join('\n');
+      '#fotUnifiedFooter .uf-disclosure{font-size:12px;color:#9fb4d3;margin-top:18px}',
+      '#fotUnifiedFooter .uf-bar{margin-top:42px;padding-top:22px;border-top:1px solid rgba(191,219,254,.22);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:#9fb4d3}',
+      '@media(max-width:900px){#fotUnifiedFooter .uf-grid{grid-template-columns:1.4fr 1fr;gap:34px}#fotUnifiedFooter .uf-brand{grid-column:1/-1}}',
+      '@media(max-width:560px){#fotUnifiedFooter{min-height:0!important}#fotUnifiedFooter .uf-in{padding:36px 22px 22px}#fotUnifiedFooter .uf-top{align-items:flex-start;flex-direction:column;padding-bottom:26px;margin-bottom:30px}#fotUnifiedFooter .uf-grid{grid-template-columns:1fr;gap:28px}#fotUnifiedFooter .uf-brand{grid-column:auto}#fotUnifiedFooter .uf-bar{flex-direction:column;margin-top:30px}}'
+    ].join('\\n');
 
     var html =
-      '<div class="uf-in"><div class="uf-grid">' +
-        '<div class="uf-brand"><h4>FreeOnlineTools203.com</h4>' +
-          '<p>Simple and useful online tools for everyday tasks, including calculators, image tools, PDF utilities, text tools, and SEO helpers.</p>' +
-          '<p class="uf-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>' +
+      '<div class="uf-in">' +
+        '<div class="uf-top"><div><h3>Make Everyday Tasks Easier</h3><p>Explore practical online tools designed to save your time and simplify your work.</p></div>' +
+          '<a class="uf-cta" href="' + base + '/?view=all-tools">Explore All Tools &rarr;</a></div>' +
+        '<div class="uf-grid">' +
+          '<div class="uf-brand"><h4>FreeOnlineTools203.com</h4>' +
+            '<p>Useful online tools for everyday tasks, including calculators, image tools, PDF utilities, text tools, and SEO helpers. Simple to use, right in your browser.</p>' +
+            '<p class="uf-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>' +
+          '</div>' +
+          '<div><h4>Explore</h4><ul>' +
+            '<li><a href="' + base + '/">Home</a></li>' +
+            '<li><a href="' + base + '/?view=all-tools">All Tools</a></li>' +
+            '<li><a href="' + base + '/blog.html">Blog &amp; Guides</a></li>' +
+            '<li><a href="' + base + '/about.html">About Us</a></li>' +
+            '<li><a href="' + base + '/contact.html">Contact Us</a></li></ul></div>' +
+          '<div><h4>Useful Categories</h4><ul>' +
+            '<li><a href="' + base + '/?category=age-calculators">Age Calculators</a></li>' +
+            '<li><a href="' + base + '/?category=pdf-tools">PDF Tools</a></li>' +
+            '<li><a href="' + base + '/?category=image-tools">Image Tools</a></li>' +
+            '<li><a href="' + base + '/?category=seo-tools">SEO Tools</a></li></ul></div>' +
+          '<div><h4>Legal Information</h4><ul>' +
+            '<li><a href="' + base + '/privacy-policy.html">Privacy Policy</a></li>' +
+            '<li><a href="' + base + '/terms-conditions.html">Terms &amp; Conditions</a></li>' +
+            '<li><a href="' + base + '/disclaimer.html">Disclaimer</a></li></ul></div>' +
         '</div>' +
-        '<div><h4>Quick Links</h4><ul>' +
-          '<li><a href="' + base + '/">Home</a></li>' +
-          '<li><a href="' + base + '/?view=all-tools">All Tools</a></li>' +
-          '<li><a href="' + base + '/blog.html">Blog</a></li>' +
-          '<li><a href="' + base + '/about.html">About Us</a></li>' +
-          '<li><a href="' + base + '/contact.html">Contact Us</a></li></ul></div>' +
-        '<div><h4>Policies</h4><ul>' +
-          '<li><a href="' + base + '/privacy-policy.html">Privacy Policy</a></li>' +
-          '<li><a href="' + base + '/terms-conditions.html">Terms &amp; Conditions</a></li>' +
-          '<li><a href="' + base + '/disclaimer.html">Disclaimer</a></li></ul></div>' +
-        '<div><h4>Popular Categories</h4><ul>' +
-          '<li><a href="' + base + '/?category=age-calculators">Age Calculators</a></li>' +
-          '<li><a href="' + base + '/?category=pdf-tools">PDF Tools</a></li>' +
-          '<li><a href="' + base + '/?category=image-tools">Image Tools</a></li>' +
-          '<li><a href="' + base + '/?category=seo-tools">SEO Tools</a></li></ul></div>' +
-      '</div>' +
-      '<div class="uf-bar"><span>&copy; 2026 FreeOnlineTools203.com. All rights reserved.</span>' +
-      '<span>Useful tools for everyday tasks</span></div></div>';
+        '<div class="uf-bar"><span>&copy; 2026 FreeOnlineTools203.com. All rights reserved.</span>' +
+        '<span>Built to make everyday tasks simpler.</span></div>' +
+      '</div>';
 
     function removeOldFooters() {
       document.querySelectorAll('footer').forEach(function (f) {
