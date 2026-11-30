@@ -1530,8 +1530,7 @@ window.getUrl = getUrl;
 })();
 
 /* =====================================================================
-   UNIFIED FOOTER: har page par ek hi jaisa footer
-   (isay script.js ke bilkul aakhir me paste karna hai)
+   UNIFIED FOOTER: same footer across all pages
    ===================================================================== */
 (function fotUnifiedFooter() {
   try {
@@ -1539,80 +1538,98 @@ window.getUrl = getUrl;
     window.__fotUnifiedFooterLoaded = true;
 
     var base = 'https://freeonlinetools203.com';
+
     var css = [
-      '#fotUnifiedFooter{background:#0F172A;border-top:3px solid #2563EB;color:#CBD5E1;font-family:"Inter","Segoe UI",Arial,sans-serif;margin-top:40px;clear:both}',
+      '#fotUnifiedFooter{background:linear-gradient(135deg,#0f172a 0%,#172554 100%);border-top:3px solid #2563eb;color:#cbd5e1;font-family:Inter,"Segoe UI",Arial,sans-serif;margin-top:48px;clear:both;width:100%;}',
       '#fotUnifiedFooter *{box-sizing:border-box}',
-      'body > footer#fotUnifiedFooter{display:block !important;visibility:visible !important;opacity:1 !important;height:auto !important;overflow:visible !important}',
-      '#fotUnifiedFooter .uf-in{max-width:1100px;margin:0 auto;padding:40px 24px 22px}',
-      '#fotUnifiedFooter .uf-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:32px}',
-      '#fotUnifiedFooter h4{margin:0 0 14px;font-size:.95rem;font-weight:800;color:#fff}',
-      '#fotUnifiedFooter p{margin:0 0 10px;font-size:.84rem;line-height:1.6;color:#94A3B8}',
-      '#fotUnifiedFooter p b{color:#E2E8F0}',
+      '#fotUnifiedFooter .uf-in{max-width:1180px;margin:0 auto;padding:42px 24px 20px}',
+      '#fotUnifiedFooter .uf-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}',
+      '#fotUnifiedFooter h4{margin:0 0 15px;font-size:15px;font-weight:800;color:#fff}',
+      '#fotUnifiedFooter p{margin:0 0 12px;font-size:13px;line-height:1.75;color:#cbd5e1}',
       '#fotUnifiedFooter ul{list-style:none;margin:0;padding:0}',
-      '#fotUnifiedFooter li{margin:0 0 9px}',
-      '#fotUnifiedFooter a{color:#94A3B8;text-decoration:none;font-size:.86rem}',
+      '#fotUnifiedFooter li{margin:0 0 10px}',
+      '#fotUnifiedFooter a{color:#cbd5e1;text-decoration:none;font-size:13px;transition:color .2s ease}',
       '#fotUnifiedFooter a:hover{color:#fff;text-decoration:underline}',
-      '#fotUnifiedFooter .uf-bar{margin-top:22px;padding-top:16px;border-top:1px solid #1E293B;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.78rem;color:#64748B}',
-      '@media (min-width:1181px){body:has(#fotHomepageView) #fotUnifiedFooter{zoom:1.4706}}',
-      '@media (max-width:820px){#fotUnifiedFooter .uf-grid{grid-template-columns:1fr 1fr}#fotUnifiedFooter .uf-brand{grid-column:1/-1}}',
-      '@media (max-width:520px){#fotUnifiedFooter .uf-in{padding:30px 16px 18px}#fotUnifiedFooter .uf-grid{grid-template-columns:1fr}}'
+      '#fotUnifiedFooter .uf-disclosure{font-size:12px;color:#94a3b8}',
+      '#fotUnifiedFooter .uf-bar{margin-top:26px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#94a3b8}',
+      '@media(max-width:850px){#fotUnifiedFooter .uf-grid{grid-template-columns:1fr 1fr}#fotUnifiedFooter .uf-brand{grid-column:1/-1}}',
+      '@media(max-width:520px){#fotUnifiedFooter .uf-in{padding:32px 18px 18px}#fotUnifiedFooter .uf-grid{grid-template-columns:1fr;gap:24px}#fotUnifiedFooter .uf-brand{grid-column:auto}#fotUnifiedFooter .uf-bar{flex-direction:column}}'
     ].join('\n');
 
     var html =
       '<div class="uf-in"><div class="uf-grid">' +
         '<div class="uf-brand"><h4>FreeOnlineTools203.com</h4>' +
-          '<p>Free Online Tools \u2022 Fast \u2022 Easy \u2022 100% Free. Browser-based calculators, converters, SEO tools, PDF editors, and generators with zero registration.</p>' +
-          '<p><b>Disclosure:</b> FreeOnlineTools203.com participates in the Amazon Services LLC Associates Program and displays advertisements to keep all tools free.</p></div>' +
+          '<p>Simple and useful online tools for everyday tasks, including calculators, image tools, PDF utilities, text tools, and SEO helpers.</p>' +
+          '<p class="uf-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>' +
+        '</div>' +
         '<div><h4>Quick Links</h4><ul>' +
           '<li><a href="' + base + '/">Home</a></li>' +
           '<li><a href="' + base + '/?view=all-tools">All Tools</a></li>' +
           '<li><a href="' + base + '/blog.html">Blog</a></li>' +
           '<li><a href="' + base + '/about.html">About Us</a></li>' +
           '<li><a href="' + base + '/contact.html">Contact Us</a></li></ul></div>' +
-        '<div><h4>AdSense &amp; Legal Pages</h4><ul>' +
+        '<div><h4>Policies</h4><ul>' +
           '<li><a href="' + base + '/privacy-policy.html">Privacy Policy</a></li>' +
           '<li><a href="' + base + '/terms-conditions.html">Terms &amp; Conditions</a></li>' +
           '<li><a href="' + base + '/disclaimer.html">Disclaimer</a></li></ul></div>' +
-        '<div><h4>Top Categories</h4><ul>' +
+        '<div><h4>Popular Categories</h4><ul>' +
           '<li><a href="' + base + '/?category=age-calculators">Age Calculators</a></li>' +
           '<li><a href="' + base + '/?category=pdf-tools">PDF Tools</a></li>' +
           '<li><a href="' + base + '/?category=image-tools">Image Tools</a></li>' +
           '<li><a href="' + base + '/?category=seo-tools">SEO Tools</a></li></ul></div>' +
       '</div>' +
-      '<div class="uf-bar"><span>\u00A9 2026 FreeOnlineTools203.com. All rights reserved.</span>' +
-      '<span>Free Online Tools \u2022 Fast \u2022 Easy \u2022 100% Free</span></div></div>';
+      '<div class="uf-bar"><span>&copy; 2026 FreeOnlineTools203.com. All rights reserved.</span>' +
+      '<span>Useful tools for everyday tasks</span></div></div>';
 
-    function removeOthers() {
+    function removeOldFooters() {
       document.querySelectorAll('footer').forEach(function (f) {
         if (f.id === 'fotUnifiedFooter') return;
-        var site = f.parentElement === document.body || f.classList.contains('fot-footer') ||
-                   /\u00A9|all rights reserved/i.test(f.textContent || '');
-        if (site) f.remove();
+        var isOldSiteFooter =
+          f.classList.contains('fot-footer') ||
+          f.parentElement === document.body ||
+          /FreeOnlineTools203|all rights reserved/i.test(f.textContent || '');
+        if (isOldSiteFooter) f.remove();
       });
-      Array.prototype.forEach.call(document.body.children, function (el) {
-        if (el.id !== 'fotUnifiedFooter' && /(^|\s)(site-footer|footer)(\s|$)/.test(el.className || '')) el.remove();
+
+      document.querySelectorAll('.simple-links-wrap, .age-calc-related-section').forEach(function (el) {
+        el.remove();
       });
     }
 
-    function build() {
+    function buildFooter() {
       if (!document.getElementById('fotUnifiedFooterStyle')) {
-        var st = document.createElement('style'); st.id = 'fotUnifiedFooterStyle'; st.textContent = css;
-        document.head.appendChild(st);
+        var style = document.createElement('style');
+        style.id = 'fotUnifiedFooterStyle';
+        style.textContent = css;
+        document.head.appendChild(style);
       }
-      var f = document.getElementById('fotUnifiedFooter');
-      if (!f) {
-        f = document.createElement('footer'); f.id = 'fotUnifiedFooter'; f.innerHTML = html;
+
+      var footer = document.getElementById('fotUnifiedFooter');
+      if (!footer) {
+        footer = document.createElement('footer');
+        footer.id = 'fotUnifiedFooter';
+        footer.innerHTML = html;
       }
-      removeOthers();
-      document.body.appendChild(f);
+
+      removeOldFooters();
+      document.body.appendChild(footer);
     }
 
-    function start() {
-      build();
-      // agar doosri script baad me footer laga de to dobara saaf karo (5 second tak)
-      var n = 0, t = setInterval(function () { removeOthers(); if (++n > 10) clearInterval(t); }, 500);
+    function startFooter() {
+      buildFooter();
+      var attempts = 0;
+      var timer = setInterval(function () {
+        removeOldFooters();
+        if (++attempts >= 10) clearInterval(timer);
+      }, 500);
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-    else start();
-  } catch (e) { /* footer na bane to baqi site na ruke */ }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startFooter);
+    } else {
+      startFooter();
+    }
+  } catch (error) {
+    /* Footer error should not stop the rest of the website. */
+  }
 })();
