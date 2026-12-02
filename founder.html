@@ -62,7 +62,7 @@
     .fd-hero h1 span{color:#FFE600}
     .fd-hero p{font-size:1.08rem;font-weight:600;color:#E0EEFF;margin-bottom:22px}
     .fd-btns{display:flex;gap:12px;flex-wrap:wrap}
-    .fd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:.94rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
+    .fd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:.94rem;text-decoration:none;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
     .fd-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.22)}
     .fd-btn.primary{background:linear-gradient(180deg,#FFE53A,#FFB800);color:#0B1F5C;box-shadow:0 5px 0 #C98600,0 10px 18px rgba(0,0,0,.2)}
     .fd-btn.ghost{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.7);color:#fff}
@@ -106,6 +106,14 @@
     .fd-cta h2{font-size:1.55rem;font-weight:900;margin-bottom:8px}
     .fd-cta p{color:#DCE9FF;margin-bottom:20px}
     .fd-cta .fd-btns{justify-content:center}
+
+    .wa-phone-box{display:none;margin:18px auto 0;max-width:360px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff}
+    .wa-phone-box.show{display:block}
+    .wa-phone-num{font-size:1.2rem;font-weight:900;letter-spacing:.5px;color:#FFE600;margin-bottom:10px}
+    .wa-phone-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .wa-mini-btn{padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:800;text-decoration:none;border:none;cursor:pointer}
+    .wa-mini-go{background:#25D366;color:#062312}
+    .wa-mini-cp{background:#fff;color:#0F296E}
 
     @media (max-width:900px){
       .fd-profile{grid-template-columns:1fr}
@@ -210,17 +218,38 @@
     <h2>Have a question or a tool idea?</h2>
     <p>Connect with me directly on WhatsApp, social media, or send a message through the contact page.</p>
     <div class="fd-btns">
-      <a class="fd-btn wa" href="https://wa.me/923221202849" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+      <button type="button" class="fd-btn wa" onclick="toggleWaBox()">💬 WhatsApp</button>
       <a class="fd-btn fb" href="https://www.facebook.com/ZainUddin183/" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
       <a class="fd-btn yt" href="https://www.youtube.com/@freeonlinetools203" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
       <a class="fd-btn ig" href="https://www.instagram.com/freeonlinetools203" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
       <a class="fd-btn primary" href="https://freeonlinetools203.com/contact.html">✉️ Contact Form</a>
       <a class="fd-btn ghost" href="https://freeonlinetools203.com/blog.html">📝 Read the Blog</a>
     </div>
+
+    <div id="waPhoneBox" class="wa-phone-box">
+      <div class="wa-phone-num" id="waNumberText">03221202849</div>
+      <div class="wa-phone-actions">
+        <button type="button" class="wa-mini-btn wa-mini-cp" onclick="copyWaNum()">Copy Number</button>
+        <a class="wa-mini-btn wa-mini-go" href="https://wa.me/923221202849" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+      </div>
+    </div>
   </section>
 
 </main>
 
+<script>
+  function toggleWaBox() {
+    var box = document.getElementById('waPhoneBox');
+    if (box) box.classList.toggle('show');
+  }
+  function copyWaNum() {
+    var num = '03221202849';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num);
+    }
+    alert('Phone number copied: ' + num);
+  }
+</script>
 <script src="https://freeonlinetools203.com/script.js"></script>
 </body>
 </html>
