@@ -1662,13 +1662,11 @@ window.getUrl = getUrl;
     if (window.__fotFooterV2Loaded) return;
     window.__fotFooterV2Loaded = true;
 
-    var CFG = {
+   var CFG = {
       social: {
-        facebook:  '#',   // Apna link lagayein, jaise 'https://www.facebook.com/...'
-        twitter:   '#',   // Apna link lagayein, jaise 'https://x.com/...'
-        linkedin:  '#',   // Apna link lagayein, jaise 'https://www.linkedin.com/in/...'
-        instagram: '#',   // Apna link lagayein, jaise 'https://www.instagram.com/...'
-        youtube:   '#'    // Apna link lagayein, jaise 'https://www.youtube.com/@...'
+        facebook:  'https://www.facebook.com/ZainUddin183/',
+        instagram: 'https://www.instagram.com/freeonlinetools203',
+        youtube:   'https://www.youtube.com/@freeonlinetools203'
       }
     };
 
