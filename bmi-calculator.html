@@ -157,7 +157,7 @@
 }
 </script>
 
-<!-- FAQPage Schema (Updated) -->
+<!-- FAQPage Schema (Matched to Visible FAQs) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -165,10 +165,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is a healthy BMI range?",
+      "name": "What is a healthy BMI range for adults?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A healthy BMI range is between 18.5 and 24.9. Below 18.5 is underweight, 25 to 29.9 is overweight, and 30 or above is obese."
+        "text": "For adults aged 20 and older, a BMI between 18.5 and 24.9 is generally classified as healthy weight. Below 18.5 is underweight, 25.0 to 29.9 is overweight, and 30.0 or above is obesity. These categories are screening guidelines, not a complete assessment of individual health."
       }
     },
     {
@@ -176,7 +176,7 @@
       "name": "How is BMI calculated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "BMI is calculated by dividing your weight in kilograms by your height in meters squared. Formula: BMI = weight(kg) ÷ height(m)². For imperial units: BMI = (weight in lbs ÷ height in inches²) × 703."
+        "text": "BMI is calculated by dividing weight in kilograms by height in meters squared. This online calculator accepts weight in kilograms and height in centimeters, then converts the height to meters automatically."
       }
     },
     {
@@ -184,87 +184,55 @@
       "name": "Is BMI accurate for everyone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "BMI is a good general indicator but may not be accurate for athletes, pregnant women, or elderly people as it doesn't distinguish between muscle and fat mass."
+        "text": "No. BMI is a general screening measure and does not directly measure body fat, muscle mass, or overall health. It may be less informative for athletes with high muscle mass, pregnant individuals, and some older adults. Other health measurements may be needed for a more complete assessment."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the normal BMI for men and women?",
+      "name": "Is the normal BMI range the same for men and women?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The normal BMI range is the same for both men and women: 18.5 to 24.9. However, body fat distribution may differ between genders."
+        "text": "Yes. The standard adult BMI categories are the same for men and women. For both, a BMI from 18.5 to 24.9 is classified as healthy weight. However, BMI does not account for differences in body composition or fat distribution."
       }
     },
     {
       "@type": "Question",
-      "name": "Is this BMI calculator free?",
+      "name": "Is this BMI calculator free to use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! This BMI calculator is completely free with no registration required. Use it unlimited times. No hidden charges."
+        "text": "Yes. This online BMI calculator is free to use and does not require registration. Enter your weight in kilograms and height in centimeters to calculate your BMI and view your result."
       }
     },
     {
       "@type": "Question",
-      "name": "What is BMI for children and teens?",
+      "name": "How is BMI calculated for children and teenagers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For children and teens (ages 2-19), BMI is calculated the same way but interpreted using percentile growth charts. The CDC BMI pediatric calculator is specifically designed for this age group."
+        "text": "BMI is calculated using the same height-and-weight formula, but children and teenagers are assessed differently. Their results are interpreted using age- and sex-specific BMI percentiles rather than standard adult categories. This calculator displays standard adult categories only."
       }
     },
     {
       "@type": "Question",
-      "name": "Can BMI be wrong for athletes?",
+      "name": "Why can BMI be misleading for athletes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, BMI can be misleading for athletes and bodybuilders because muscle weighs more than fat. Athletes may have a high BMI despite having low body fat. A lean BMI calculator or body fat measurement is more accurate for them."
+        "text": "BMI does not distinguish between muscle and fat. Athletes and bodybuilders with greater muscle mass may have a higher BMI even when they have relatively low body fat. Measurements such as body composition and waist circumference may provide additional information."
       }
     },
     {
       "@type": "Question",
-      "name": "What is a dangerously high BMI?",
+      "name": "What does a BMI of 40 or higher mean?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A BMI of 40 or higher is considered extremely obese (Class III obesity) and carries the highest health risk. A BMI between 30-39.9 is also considered high risk and requires medical attention."
+        "text": "For adults, a BMI of 40 or higher falls into Obesity Class III under standard BMI classifications. BMI alone cannot determine an individual's health condition. A healthcare professional can help interpret the result in the context of other health factors."
       }
     },
     {
       "@type": "Question",
-      "name": "Does BMI differ by ethnicity?",
+      "name": "Can I use a standard BMI calculator during pregnancy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, some ethnic groups have different health risk thresholds. For example, people of Asian descent may have higher health risks at lower BMI values. Consult a healthcare provider for personalized assessment."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is a lean BMI calculator?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A lean BMI calculator is designed for athletes and bodybuilders. It provides a more accurate assessment by accounting for higher muscle mass, which can artificially inflate standard BMI results."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is a BMI calculator NHS?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The BMI calculator NHS is the version provided by the UK National Health Service. It uses the standard BMI formula and provides guidance tailored for UK residents."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is a BMI and BSA calculator?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A BMI and BSA calculator calculates both Body Mass Index and Body Surface Area. BSA is commonly used in medical settings for determining drug dosages."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is a BMI dog calculator?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A BMI dog calculator helps pet owners estimate their dog's body condition score. However, dogs have different body compositions, so a veterinary assessment is recommended."
+        "text": "A standard adult BMI calculator does not assess weight status during pregnancy. Healthcare professionals may consider pre-pregnancy BMI, pregnancy stage, and other individual factors when monitoring weight during pregnancy."
       }
     }
   ]
@@ -755,7 +723,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
 <div style="margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 18px;">
     <div style="font-weight: 700; font-size: 18px; color: #1a1a2e; margin-bottom: 8px;">❓ 2. How is BMI calculated?</div>
     <div style="font-size: 15px; line-height: 1.8; color: #374151;">
-        BMI is calculated by dividing weight in kilograms by height in meters squared. The formula is <strong>BMI = weight (kg) ÷ height (m)²</strong>. For imperial measurements, use <strong>BMI = (weight (lbs) ÷ height (in)²) × 703</strong>. Our BMI calculator performs this calculation automatically.
+        BMI is calculated by dividing weight in kilograms by height in meters squared. The formula is <strong>BMI = weight (kg) ÷ height (m)²</strong>. This online calculator accepts weight in kilograms and height in centimeters, then converts the height to meters automatically.
     </div>
 </div>
 
