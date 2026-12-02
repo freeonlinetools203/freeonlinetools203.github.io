@@ -1722,7 +1722,7 @@ window.getUrl = getUrl;
           cat(base + '/?category=pdf-tools', 'pdf-tools', 'PDF Tools') +
           cat(base + '/?category=image-tools', 'image-tools', 'Image Tools') +
           cat(base + '/?category=youtube-tools', 'youtube-tools', 'YouTube Tools') +
-          cat(base + '/spin-the-wheel.html', 'spin-the-wheel', 'Spin The Wheel') +
+          cat(base + '/?category=random-fun', 'spin-the-wheel', 'Spin The Wheel') +
         '</ul></div>' +
       '</div>' +
       '<div class="fx-bar"><span>\u00A9 2026 FreeOnlineTools203.com. All rights reserved.</span>' +
