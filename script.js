@@ -1835,3 +1835,212 @@ window.getUrl = getUrl;
     }
   } catch (e) {}
 })();
+
+
+/* FOT CENTRAL TOOL RATING SYSTEM v1 */
+(function fotCentralToolRating() {
+  'use strict';
+
+  var SUPABASE_URL = 'https://nirsddphrmqugurhtgrv.supabase.co';
+  var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_8_SfYrAcmSR8im2XvK8KXg_EJUgJCwf';
+  var CDN_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+
+  function isToolPage() {
+    var path = (window.location.pathname || '/').toLowerCase();
+    if (!/\.html$/.test(path)) return false;
+    var file = path.split('/').pop();
+    var excluded = [
+      'index.html', 'about.html', 'about-us.html', 'contact.html',
+      'privacy.html', 'privacy-policy.html', 'terms.html',
+      'terms-and-conditions.html', 'terms-conditions.html',
+      'disclaimer.html', 'cookie-policy.html', 'founder.html',
+      'blog.html', '404.html'
+    ];
+    if (excluded.indexOf(file) !== -1 || path.indexOf('/blog/') !== -1) return false;
+    return true;
+  }
+
+  function loadSupabase() {
+    return new Promise(function (resolve, reject) {
+      if (window.supabase && window.supabase.createClient) {
+        resolve(window.supabase);
+        return;
+      }
+      var existing = document.querySelector('script[data-fot-supabase-cdn]');
+      if (existing) {
+        existing.addEventListener('load', function () { resolve(window.supabase); }, { once: true });
+        existing.addEventListener('error', reject, { once: true });
+        return;
+      }
+      var script = document.createElement('script');
+      script.src = CDN_URL;
+      script.async = true;
+      script.setAttribute('data-fot-supabase-cdn', '1');
+      script.onload = function () {
+        if (window.supabase && window.supabase.createClient) resolve(window.supabase);
+        else reject(new Error('Supabase library did not load.'));
+      };
+      script.onerror = function () { reject(new Error('Could not load the rating service.')); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function getRatingSummary(data) {
+    var row = Array.isArray(data) ? data[0] : data;
+    if (!row || typeof row !== 'object') return { average: 0, count: 0 };
+    var average = Number(row.average_rating !== undefined ? row.average_rating :
+      (row.avg_rating !== undefined ? row.avg_rating : row.average));
+    var count = Number(row.total_ratings !== undefined ? row.total_ratings :
+      (row.rating_count !== undefined ? row.rating_count : row.count));
+    return {
+      average: Number.isFinite(average) ? average : 0,
+      count: Number.isFinite(count) ? count : 0
+    };
+  }
+
+  function init() {
+    if (!isToolPage() || document.getElementById('fotCentralRating')) return;
+
+    var slug = (window.location.pathname.split('/').pop() || '')
+      .replace(/\.html$/i, '').toLowerCase();
+    if (!/^[a-z0-9-]{1,100}$/.test(slug)) return;
+
+    var box = document.createElement('section');
+    box.id = 'fotCentralRating';
+    box.setAttribute('aria-label', 'Rate this tool');
+    box.innerHTML =
+      '<div class="fot-rating-inner">' +
+        '<div class="fot-rating-copy">' +
+          '<h2>Rate This Tool</h2>' +
+          '<p>Your feedback helps us improve this free tool.</p>' +
+          '<div class="fot-rating-summary" aria-live="polite">Loading ratings...</div>' +
+        '</div>' +
+        '<div class="fot-rating-controls">' +
+          '<div class="fot-rating-stars" role="group" aria-label="Choose a rating">' +
+            '<button type="button" data-rating="1" aria-label="1 star">★</button>' +
+            '<button type="button" data-rating="2" aria-label="2 stars">★</button>' +
+            '<button type="button" data-rating="3" aria-label="3 stars">★</button>' +
+            '<button type="button" data-rating="4" aria-label="4 stars">★</button>' +
+            '<button type="button" data-rating="5" aria-label="5 stars">★</button>' +
+          '</div>' +
+          '<button type="button" class="fot-rating-submit" disabled>Submit Rating</button>' +
+          '<div class="fot-rating-message" aria-live="polite">Select 1 to 5 stars.</div>' +
+        '</div>' +
+      '</div>';
+
+    var style = document.getElementById('fotCentralRatingStyle');
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'fotCentralRatingStyle';
+      style.textContent =
+        '#fotCentralRating{box-sizing:border-box;width:min(100% - 32px,1100px);margin:32px auto;padding:22px;border:1px solid #dbeafe;border-radius:14px;background:#f8fbff;color:#1e293b;font-family:inherit}' +
+        '#fotCentralRating *{box-sizing:border-box}' +
+        '#fotCentralRating .fot-rating-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}' +
+        '#fotCentralRating h2{margin:0 0 7px;color:#1e3a8a;font-size:21px;line-height:1.3}' +
+        '#fotCentralRating p{margin:0 0 9px;color:#475569;font-size:14px;line-height:1.5}' +
+        '#fotCentralRating .fot-rating-summary{font-size:14px;color:#334155}' +
+        '#fotCentralRating .fot-rating-controls{min-width:210px;text-align:center}' +
+        '#fotCentralRating .fot-rating-stars{display:flex;justify-content:center;gap:5px;margin-bottom:10px}' +
+        '#fotCentralRating .fot-rating-stars button{border:0;background:transparent;color:#cbd5e1;font-size:31px;line-height:1;cursor:pointer;padding:2px}' +
+        '#fotCentralRating .fot-rating-stars button.is-selected{color:#f59e0b}' +
+        '#fotCentralRating .fot-rating-stars button:focus-visible,#fotCentralRating .fot-rating-submit:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}' +
+        '#fotCentralRating .fot-rating-submit{border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;padding:10px 18px;cursor:pointer}' +
+        '#fotCentralRating .fot-rating-submit:disabled{opacity:.5;cursor:not-allowed}' +
+        '#fotCentralRating .fot-rating-message{margin-top:8px;color:#475569;font-size:12px}' +
+        '@media(max-width:600px){#fotCentralRating{padding:18px}#fotCentralRating .fot-rating-inner{display:block}#fotCentralRating .fot-rating-controls{margin-top:16px}}';
+      document.head.appendChild(style);
+    }
+
+    var footer = document.getElementById('fotUnifiedFooter');
+    if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);
+    else document.body.appendChild(box);
+
+    var selectedRating = 0;
+    var starButtons = box.querySelectorAll('[data-rating]');
+    var submitButton = box.querySelector('.fot-rating-submit');
+    var message = box.querySelector('.fot-rating-message');
+    var summaryNode = box.querySelector('.fot-rating-summary');
+
+    function setMessage(text) { message.textContent = text; }
+    function updateStars() {
+      starButtons.forEach(function (button) {
+        var value = Number(button.getAttribute('data-rating'));
+        button.classList.toggle('is-selected', value <= selectedRating);
+        button.setAttribute('aria-pressed', value === selectedRating ? 'true' : 'false');
+      });
+      submitButton.disabled = selectedRating < 1;
+    }
+    starButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        selectedRating = Number(button.getAttribute('data-rating'));
+        updateStars();
+        setMessage('You selected ' + selectedRating + ' out of 5 stars.');
+      });
+    });
+
+    loadSupabase().then(function (sdk) {
+      var client = sdk.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      return client.auth.getSession().then(function (sessionResult) {
+        if (sessionResult.error) throw sessionResult.error;
+        if (sessionResult.data.session) return client;
+        return client.auth.signInAnonymously().then(function (authResult) {
+          if (authResult.error) throw authResult.error;
+          return client;
+        });
+      }).then(function (client) {
+        function refreshSummary() {
+          return client.rpc('get_tool_rating_summary', { p_page_slug: slug }).then(function (result) {
+            if (result.error) throw result.error;
+            var summary = getRatingSummary(result.data);
+            if (summary.count > 0) {
+              summaryNode.textContent = summary.average.toFixed(1) + ' out of 5 (' + summary.count + ' ' +
+                (summary.count === 1 ? 'rating' : 'ratings') + ')';
+            } else {
+              summaryNode.textContent = 'No ratings yet. Be the first to rate this tool.';
+            }
+          });
+        }
+
+        refreshSummary().catch(function () {
+          summaryNode.textContent = 'Ratings are temporarily unavailable.';
+        });
+
+        submitButton.addEventListener('click', function () {
+          if (selectedRating < 1) return;
+          submitButton.disabled = true;
+          setMessage('Submitting your rating...');
+          client.rpc('submit_tool_rating', {
+            p_page_slug: slug,
+            p_rating: selectedRating
+          }).then(function (result) {
+            if (result.error) throw result.error;
+            if (result.data === true) {
+              setMessage('Thank you! Your rating has been submitted.');
+              starButtons.forEach(function (button) { button.disabled = true; });
+              refreshSummary().catch(function () {});
+            } else {
+              setMessage('You have already rated this tool from this browser.');
+            }
+          }).catch(function () {
+            setMessage('Sorry, your rating could not be submitted. Please try again later.');
+            submitButton.disabled = false;
+          });
+        });
+      });
+    }).catch(function () {
+      summaryNode.textContent = 'Rating service is temporarily unavailable.';
+      setMessage('Please try again later.');
+    });
+  }
+
+  function start() {
+    if (document.body) init();
+    else document.addEventListener('DOMContentLoaded', init, { once: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
