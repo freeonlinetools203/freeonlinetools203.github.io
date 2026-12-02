@@ -1654,7 +1654,7 @@ window.getUrl = getUrl;
 })();
 
 /* =====================================================================
-   COMPACT FOOTER V2 + "Founder" menu link
+   COMPACT FOOTER V2 + SOCIAL MEDIA + "Founder" menu link
    Isay script.js ke bilkul aakhir me paste karein.
    ===================================================================== */
 (function fotFooterV2() {
@@ -1664,11 +1664,11 @@ window.getUrl = getUrl;
 
     var CFG = {
       social: {
-        facebook:  '',   // jaise 'https://www.facebook.com/aapkapage'
-        twitter:   '',   // jaise 'https://x.com/aapkaaccount'
-        linkedin:  '',   // jaise 'https://www.linkedin.com/in/aapkaprofile'
-        instagram: '',   // jaise 'https://www.instagram.com/aapkaaccount'
-        youtube:   ''    // jaise 'https://www.youtube.com/@aapkachannel'
+        facebook:  '#',   // Apna link lagayein, jaise 'https://www.facebook.com/...'
+        twitter:   '#',   // Apna link lagayein, jaise 'https://x.com/...'
+        linkedin:  '#',   // Apna link lagayein, jaise 'https://www.linkedin.com/in/...'
+        instagram: '#',   // Apna link lagayein, jaise 'https://www.instagram.com/...'
+        youtube:   '#'    // Apna link lagayein, jaise 'https://www.youtube.com/@...'
       }
     };
 
@@ -1694,8 +1694,10 @@ window.getUrl = getUrl;
     Object.keys(SOC).forEach(function (k) {
       var url = (CFG.social[k] || '').trim();
       if (!url) return;
-      socialHtml += '<a class="fx-soc" style="background:' + SOC[k].c + ';box-shadow:0 0 12px ' + SOC[k].c + '66" href="' + url +
-        '" target="_blank" rel="noopener noreferrer" aria-label="' + SOC[k].l + '"><svg viewBox="0 0 24 24" width="18" height="18">' + SOC[k].svg + '</svg></a>';
+      var isReal = /^https?:\/\//i.test(url);
+      socialHtml += '<a class="fx-soc" style="background:' + SOC[k].c + ';box-shadow:0 0 12px ' + SOC[k].c + '66" href="' + url + '"' +
+        (isReal ? ' target="_blank" rel="noopener noreferrer"' : '') + ' aria-label="' + SOC[k].l + '">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18">' + SOC[k].svg + '</svg></a>';
     });
 
     function li(href, text) { return '<li>' + CHECK + '<a href="' + href + '">' + text + '</a></li>'; }
@@ -1771,10 +1773,10 @@ window.getUrl = getUrl;
     function build() {
       var st = document.getElementById('fotUnifiedFooterStyle');
       if (!st) { st = document.createElement('style'); st.id = 'fotUnifiedFooterStyle'; document.head.appendChild(st); }
-      if (st.getAttribute('data-v') !== '3') { st.textContent = css; st.setAttribute('data-v', '3'); }
+      if (st.getAttribute('data-v') !== '4') { st.textContent = css; st.setAttribute('data-v', '4'); }
       var f = document.getElementById('fotUnifiedFooter');
       if (!f) { f = document.createElement('footer'); f.id = 'fotUnifiedFooter'; }
-      if (f.getAttribute('data-v') !== '3') { f.innerHTML = html; f.setAttribute('data-v', '3'); }
+      if (f.getAttribute('data-v') !== '4') { f.innerHTML = html; f.setAttribute('data-v', '4'); }
       removeOthers();
       if (f.parentElement !== document.body) document.body.appendChild(f);
     }
