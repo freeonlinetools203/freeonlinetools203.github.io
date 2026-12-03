@@ -2113,8 +2113,7 @@ window.getUrl = getUrl;
         if (result.error) throw result.error;
         var summary = getRatingSummary(result.data);
         if (summary.count > 0) {
-          var ratingText = summary.average.toFixed(1) + ' out of 5 · ' + summary.count + ' ' +
-            (summary.count === 1 ? 'rating submitted' : 'ratings submitted');
+          var ratingText = '★ ' + summary.average.toFixed(1) + ' / 5';
           summaryNode.textContent = ratingText;
           exitSummaryNode.textContent = ratingText;
         } else {
