@@ -1991,9 +1991,31 @@ window.getUrl = getUrl;
       document.head.appendChild(style);
     }
 
-    var footer = document.getElementById('fotUnifiedFooter');
-    if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);
-    else document.body.appendChild(box);
+    // Place the rating directly after the tool and before its article.
+    var article = document.querySelector('.seo-article, .article-container, article');
+    if (article && article.parentNode) {
+      article.parentNode.insertBefore(box, article);
+    } else {
+      var toolContent = document.querySelector('.card-content');
+      var articleHeading = null;
+      if (toolContent) {
+        var headings = document.querySelectorAll('h2');
+        for (var h = 0; h < headings.length; h++) {
+          if ((toolContent.compareDocumentPosition(headings[h]) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+              !headings[h].closest('footer, #fotUnifiedFooter')) {
+            articleHeading = headings[h];
+            break;
+          }
+        }
+      }
+      if (articleHeading && articleHeading.parentNode) {
+        articleHeading.parentNode.insertBefore(box, articleHeading);
+      } else {
+        var footer = document.getElementById('fotUnifiedFooter');
+        if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);
+        else document.body.appendChild(box);
+      }
+    }
 
     var starButtons = box.querySelectorAll('[data-rating]');
     var submitButton = box.querySelector('.fot-rating-submit');
