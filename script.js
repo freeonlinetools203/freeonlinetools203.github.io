@@ -2153,6 +2153,7 @@ window.getUrl = getUrl;
       }, function () {
         exitMessage.textContent = 'You have already rated this tool. You can continue.';
         exitSubmit.disabled = true;
+        window.setTimeout(closePopupAndContinue, 650);
       }, function () {
         exitMessage.textContent = 'Could not submit. Please try again.';
         exitSubmit.disabled = false;
