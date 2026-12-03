@@ -2262,3 +2262,38 @@ window.getUrl = getUrl;
     start();
   }
 })();
+
+(function () {
+  var path = window.location.pathname || '';
+  var isToolPage =
+    path.indexOf('/founder') === -1 &&
+    path.indexOf('/blog') === -1 &&
+    path.indexOf('/contact') === -1 &&
+    path.indexOf('/privacy') === -1 &&
+    path.indexOf('/disclaimer') === -1 &&
+    path !== '/' &&
+    path !== '/index.html';
+
+  if (!isToolPage) return;
+
+  // Agar page ke start mein sirf # ya #top / #tool jaisa hash laga ho to history me extra step na bane
+  if (window.location.hash) {
+    try {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (e) {}
+  }
+
+  // Tool ke andar kisi button/link par click karne se agar hash change ho to replaceState use kare
+  document.addEventListener('click', function (ev) {
+    var link = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (href && href.length > 1) {
+      setTimeout(function () {
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search + href);
+        } catch (e) {}
+      }, 0);
+    }
+  }, true);
+})();
