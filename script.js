@@ -2149,11 +2149,11 @@ window.getUrl = getUrl;
       exitMessage.textContent = 'Submitting your rating...';
       submitRating(exitSelected, function () {
         exitMessage.textContent = 'Thank you! Your rating has been submitted.';
-        window.setTimeout(closePopupAndContinue, 650);
+        closePopupAndContinue();
       }, function () {
-        exitMessage.textContent = 'You have already rated this tool. You can continue.';
+        exitMessage.textContent = 'You have already rated this tool. Your rating is already saved.';
         exitSubmit.disabled = true;
-        window.setTimeout(closePopupAndContinue, 650);
+        closePopupAndContinue();
       }, function () {
         exitMessage.textContent = 'Could not submit. Please try again.';
         exitSubmit.disabled = false;
