@@ -1978,7 +1978,8 @@ window.getUrl = getUrl;
         '#fotRatingExitOverlay.is-open{display:flex}' +
         '#fotRatingExitDialog{width:min(100%,420px);padding:26px 22px;border-radius:16px;background:#fff;color:#1e293b;text-align:center;box-shadow:0 18px 55px rgba(0,0,0,.25);font-family:inherit}' +
         '#fotRatingExitDialog h2{margin:0 0 8px;color:#1e3a8a;font-size:22px}' +
-        '#fotRatingExitDialog p{margin:0 0 17px;color:#475569;font-size:14px;line-height:1.5}' +
+        '#fotRatingExitDialog p{margin:0 0 12px;color:#475569;font-size:14px;line-height:1.5}' +
+        '#fotRatingExitDialog .fot-exit-summary{margin:0 0 14px;color:#334155;font-size:13px;font-weight:600}' +
         '#fotRatingExitDialog .fot-exit-stars{display:flex;justify-content:center;gap:7px;margin:8px 0 18px}' +
         '#fotRatingExitDialog .fot-exit-stars button{border:0;background:transparent;color:#cbd5e1;font-size:38px;line-height:1;cursor:pointer;padding:1px}' +
         '#fotRatingExitDialog .fot-exit-stars button.is-selected{color:#f59e0b}' +
@@ -2023,6 +2024,7 @@ window.getUrl = getUrl;
       '<div id="fotRatingExitDialog" role="dialog" aria-modal="true" aria-labelledby="fotRatingExitTitle">' +
         '<h2 id="fotRatingExitTitle">How was your experience?</h2>' +
         '<p>Please rate this tool before you go. Your feedback helps us improve it.</p>' +
+        '<div class="fot-exit-summary" aria-live="polite">Loading real ratings...</div>' +
         '<div class="fot-exit-stars" role="group" aria-label="Choose your rating">' +
           '<button type="button" data-exit-rating="1" aria-label="1 star">★</button>' +
           '<button type="button" data-exit-rating="2" aria-label="2 stars">★</button>' +
@@ -2039,6 +2041,7 @@ window.getUrl = getUrl;
     var exitStars = overlay.querySelectorAll('[data-exit-rating]');
     var exitSubmit = overlay.querySelector('.fot-exit-submit');
     var exitMessage = overlay.querySelector('.fot-exit-message');
+    var exitSummaryNode = overlay.querySelector('.fot-exit-summary');
     var exitSelected = 0;
 
     function updateExitStars() {
@@ -2110,13 +2113,18 @@ window.getUrl = getUrl;
         if (result.error) throw result.error;
         var summary = getRatingSummary(result.data);
         if (summary.count > 0) {
-          summaryNode.textContent = summary.average.toFixed(1) + ' out of 5 (' + summary.count + ' ' +
-            (summary.count === 1 ? 'rating' : 'ratings') + ')';
+          var ratingText = summary.average.toFixed(1) + ' out of 5 · ' + summary.count + ' ' +
+            (summary.count === 1 ? 'rating submitted' : 'ratings submitted');
+          summaryNode.textContent = ratingText;
+          exitSummaryNode.textContent = ratingText;
         } else {
-          summaryNode.textContent = 'No ratings yet. Be the first to rate this tool.';
+          var emptyText = 'No ratings yet. Be the first to rate this tool.';
+          summaryNode.textContent = emptyText;
+          exitSummaryNode.textContent = emptyText;
         }
       }).catch(function () {
         summaryNode.textContent = 'Ratings are temporarily unavailable.';
+        exitSummaryNode.textContent = 'Ratings are temporarily unavailable.';
       });
     }
 
@@ -2216,6 +2224,7 @@ window.getUrl = getUrl;
       exitMessage.textContent = 'Select 1 to 5 stars.';
     }).catch(function () {
       summaryNode.textContent = 'Rating service is temporarily unavailable.';
+      exitSummaryNode.textContent = 'Rating service is temporarily unavailable.';
       exitMessage.textContent = 'Rating service is unavailable right now.';
     });
   }
