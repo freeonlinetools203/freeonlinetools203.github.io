@@ -371,11 +371,14 @@ body {
     transform: translateX(5px);
 }
 .container {
+    width: 100%;
     max-width: 900px;
     margin: 40px auto 0;
     padding: 0 20px;
 }
 .age-card {
+    width: 100%;
+    min-width: 0;
     background: #ffffff;
     border-radius: 24px;
     box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
@@ -543,17 +546,30 @@ body {
 @keyframes slideUp { from { opacity:0; transform: translateX(-50%) translateY(20px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
 .seo-article { background: #ffffff; border-radius: 24px; padding: 40px; margin: 30px auto 0; max-width: 900px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
 @media (max-width: 768px) {
-    .container { margin-top: 20px; padding: 0 16px; }
-    .card-content { padding: 25px 20px; }
-    .card-header h1 { font-size: 24px; }
-    .live-time { font-size: 26px; }
-    .result-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .result-value { font-size: 24px; }
+    .container { width: 100%; margin: 20px auto 0; padding: 0 16px; }
+    .card-content { padding: 25px 20px; min-width: 0; }
+    .card-header { padding: 26px 20px; }
+    .card-header h1 { font-size: 24px; line-height: 1.3; }
+    .card-header p { font-size: 15px; line-height: 1.5; }
+    .live-time { font-size: clamp(20px, 4vw, 26px); letter-spacing: 1px; }
+    .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .result-item { min-width: 0; padding: 15px 8px; }
+    .result-value { font-size: 24px; overflow-wrap: anywhere; }
     .seconds-value { font-size: 28px; }
     .seo-article { padding: 25px 20px; margin: 20px 16px 0; width: auto; }
 }
 @media (max-width: 480px) {
-    .live-time { font-size: 22px; }
+    .container { padding: 0 12px; margin-top: 16px; }
+    .age-card { border-radius: 18px; }
+    .card-header { padding: 22px 16px; }
+    .card-header h1 { font-size: 21px; }
+    .card-header p { font-size: 14px; }
+    .card-content { padding: 20px 14px; }
+    .live-datetime { padding: 16px 10px; border-radius: 16px; }
+    .live-time { font-size: clamp(18px, 5vw, 22px); letter-spacing: 0; }
+    .result-grid { gap: 10px; }
+    .result-item { padding: 13px 6px; border-radius: 12px; }
+    .result-label { font-size: 10px; letter-spacing: 0.4px; }
     .result-value { font-size: 20px; }
     .seconds-value { font-size: 24px; }
     .calc-btn { font-size: 16px; padding: 14px; }
@@ -562,7 +578,10 @@ body {
 <script src="https://freeonlinetools203.com/script.js"></script>
 </head>
 <body>
-  
+
+<!-- ========== AGE CALCULATOR RESPONSIVE CONTAINER START ========== -->
+<div class="container">
+    <div class="age-card">
 <div class="card-header">
     <h1>Free Age Calculator - Exact Age by Date of Birth</h1>
     <p>Enter your date of birth to instantly find your exact age in years, months, days, hours, minutes, and seconds. 100% accurate, no registration required.</p>
