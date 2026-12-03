@@ -1836,7 +1836,7 @@ window.getUrl = getUrl;
 })();
 
 
-/* FOT CENTRAL TOOL RATING SYSTEM v1 */
+/* FOT CENTRAL TOOL RATING SYSTEM v2 - bottom rating + exit popup */
 (function fotCentralToolRating() {
   'use strict';
 
@@ -1904,6 +1904,34 @@ window.getUrl = getUrl;
       .replace(/\.html$/i, '').toLowerCase();
     if (!/^[a-z0-9-]{1,100}$/.test(slug)) return;
 
+    var client = null;
+    var selectedRating = 0;
+    var pendingAction = null;
+    var popupOpen = false;
+    var bypassBackPrompt = false;
+    var usedKey = 'fot_tool_used_' + slug;
+    var ratedKey = 'fot_rated_' + slug;
+    var promptedKey = 'fot_rating_prompt_seen_' + slug;
+
+    function hasUsedTool() {
+      try { return sessionStorage.getItem(usedKey) === '1'; } catch (e) { return false; }
+    }
+    function markToolUsed() {
+      try { sessionStorage.setItem(usedKey, '1'); } catch (e) {}
+    }
+    function hasRated() {
+      try { return localStorage.getItem(ratedKey) === '1'; } catch (e) { return false; }
+    }
+    function markRated() {
+      try { localStorage.setItem(ratedKey, '1'); } catch (e) {}
+    }
+    function wasPrompted() {
+      try { return sessionStorage.getItem(promptedKey) === '1'; } catch (e) { return false; }
+    }
+    function markPrompted() {
+      try { sessionStorage.setItem(promptedKey, '1'); } catch (e) {}
+    }
+
     var box = document.createElement('section');
     box.id = 'fotCentralRating';
     box.setAttribute('aria-label', 'Rate this tool');
@@ -1946,7 +1974,19 @@ window.getUrl = getUrl;
         '#fotCentralRating .fot-rating-submit{border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;padding:10px 18px;cursor:pointer}' +
         '#fotCentralRating .fot-rating-submit:disabled{opacity:.5;cursor:not-allowed}' +
         '#fotCentralRating .fot-rating-message{margin-top:8px;color:#475569;font-size:12px}' +
-        '@media(max-width:600px){#fotCentralRating{padding:18px}#fotCentralRating .fot-rating-inner{display:block}#fotCentralRating .fot-rating-controls{margin-top:16px}}';
+        '#fotRatingExitOverlay{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.62)}' +
+        '#fotRatingExitOverlay.is-open{display:flex}' +
+        '#fotRatingExitDialog{width:min(100%,420px);padding:26px 22px;border-radius:16px;background:#fff;color:#1e293b;text-align:center;box-shadow:0 18px 55px rgba(0,0,0,.25);font-family:inherit}' +
+        '#fotRatingExitDialog h2{margin:0 0 8px;color:#1e3a8a;font-size:22px}' +
+        '#fotRatingExitDialog p{margin:0 0 17px;color:#475569;font-size:14px;line-height:1.5}' +
+        '#fotRatingExitDialog .fot-exit-stars{display:flex;justify-content:center;gap:7px;margin:8px 0 18px}' +
+        '#fotRatingExitDialog .fot-exit-stars button{border:0;background:transparent;color:#cbd5e1;font-size:38px;line-height:1;cursor:pointer;padding:1px}' +
+        '#fotRatingExitDialog .fot-exit-stars button.is-selected{color:#f59e0b}' +
+        '#fotRatingExitDialog .fot-exit-submit{width:100%;border:0;border-radius:9px;background:#2563eb;color:#fff;font-weight:700;padding:12px;cursor:pointer}' +
+        '#fotRatingExitDialog .fot-exit-submit:disabled{opacity:.5;cursor:not-allowed}' +
+        '#fotRatingExitDialog .fot-exit-skip{margin-top:13px;border:0;background:transparent;color:#475569;text-decoration:underline;font-size:13px;cursor:pointer;padding:8px}' +
+        '#fotRatingExitDialog .fot-exit-message{min-height:18px;margin-top:9px;color:#475569;font-size:12px}' +
+        '@media(max-width:600px){#fotCentralRating{padding:18px}#fotCentralRating .fot-rating-inner{display:block}#fotCentralRating .fot-rating-controls{margin-top:16px}#fotRatingExitDialog{padding:23px 18px}}';
       document.head.appendChild(style);
     }
 
@@ -1954,14 +1994,13 @@ window.getUrl = getUrl;
     if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);
     else document.body.appendChild(box);
 
-    var selectedRating = 0;
     var starButtons = box.querySelectorAll('[data-rating]');
     var submitButton = box.querySelector('.fot-rating-submit');
     var message = box.querySelector('.fot-rating-message');
     var summaryNode = box.querySelector('.fot-rating-summary');
 
-    function setMessage(text) { message.textContent = text; }
-    function updateStars() {
+    function setBottomMessage(text) { message.textContent = text; }
+    function updateBottomStars() {
       starButtons.forEach(function (button) {
         var value = Number(button.getAttribute('data-rating'));
         button.classList.toggle('is-selected', value <= selectedRating);
@@ -1969,16 +2008,200 @@ window.getUrl = getUrl;
       });
       submitButton.disabled = selectedRating < 1;
     }
+
     starButtons.forEach(function (button) {
       button.addEventListener('click', function () {
         selectedRating = Number(button.getAttribute('data-rating'));
-        updateStars();
-        setMessage('You selected ' + selectedRating + ' out of 5 stars.');
+        updateBottomStars();
+        setBottomMessage('You selected ' + selectedRating + ' out of 5 stars.');
       });
     });
 
+    var overlay = document.createElement('div');
+    overlay.id = 'fotRatingExitOverlay';
+    overlay.innerHTML =
+      '<div id="fotRatingExitDialog" role="dialog" aria-modal="true" aria-labelledby="fotRatingExitTitle">' +
+        '<h2 id="fotRatingExitTitle">How was your experience?</h2>' +
+        '<p>Please rate this tool before you go. Your feedback helps us improve it.</p>' +
+        '<div class="fot-exit-stars" role="group" aria-label="Choose your rating">' +
+          '<button type="button" data-exit-rating="1" aria-label="1 star">★</button>' +
+          '<button type="button" data-exit-rating="2" aria-label="2 stars">★</button>' +
+          '<button type="button" data-exit-rating="3" aria-label="3 stars">★</button>' +
+          '<button type="button" data-exit-rating="4" aria-label="4 stars">★</button>' +
+          '<button type="button" data-exit-rating="5" aria-label="5 stars">★</button>' +
+        '</div>' +
+        '<button type="button" class="fot-exit-submit" disabled>Submit Rating</button>' +
+        '<div class="fot-exit-message" aria-live="polite">Select 1 to 5 stars.</div>' +
+        '<button type="button" class="fot-exit-skip">Continue without rating</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var exitStars = overlay.querySelectorAll('[data-exit-rating]');
+    var exitSubmit = overlay.querySelector('.fot-exit-submit');
+    var exitMessage = overlay.querySelector('.fot-exit-message');
+    var exitSelected = 0;
+
+    function updateExitStars() {
+      exitStars.forEach(function (button) {
+        var value = Number(button.getAttribute('data-exit-rating'));
+        button.classList.toggle('is-selected', value <= exitSelected);
+        button.setAttribute('aria-pressed', value === exitSelected ? 'true' : 'false');
+      });
+      exitSubmit.disabled = exitSelected < 1 || !client;
+    }
+    exitStars.forEach(function (button) {
+      button.addEventListener('click', function () {
+        exitSelected = Number(button.getAttribute('data-exit-rating'));
+        updateExitStars();
+        exitMessage.textContent = 'You selected ' + exitSelected + ' out of 5 stars.';
+      });
+    });
+
+    function closePopupAndContinue() {
+      if (!popupOpen) return;
+      popupOpen = false;
+      overlay.classList.remove('is-open');
+      markPrompted();
+      var action = pendingAction;
+      pendingAction = null;
+      if (typeof action === 'function') action();
+    }
+
+    function showPopup(action) {
+      if (popupOpen) return;
+      if (!hasUsedTool() || hasRated() || wasPrompted()) {
+        if (typeof action === 'function') action();
+        return;
+      }
+      pendingAction = action || null;
+      popupOpen = true;
+      exitSelected = 0;
+      updateExitStars();
+      exitMessage.textContent = client ? 'Select 1 to 5 stars.' : 'Loading rating service...';
+      overlay.classList.add('is-open');
+      if (exitStars[0]) exitStars[0].focus();
+    }
+
+    function submitRating(value, onSuccess, onAlreadyRated, onError) {
+      if (!client || !value) {
+        if (onError) onError();
+        return;
+      }
+      client.rpc('submit_tool_rating', {
+        p_page_slug: slug,
+        p_rating: value
+      }).then(function (result) {
+        if (result.error) throw result.error;
+        if (result.data === true) {
+          markRated();
+          if (onSuccess) onSuccess();
+          refreshSummary();
+        } else if (onAlreadyRated) {
+          onAlreadyRated();
+        }
+      }).catch(function () {
+        if (onError) onError();
+      });
+    }
+
+    function refreshSummary() {
+      if (!client) return;
+      client.rpc('get_tool_rating_summary', { p_page_slug: slug }).then(function (result) {
+        if (result.error) throw result.error;
+        var summary = getRatingSummary(result.data);
+        if (summary.count > 0) {
+          summaryNode.textContent = summary.average.toFixed(1) + ' out of 5 (' + summary.count + ' ' +
+            (summary.count === 1 ? 'rating' : 'ratings') + ')';
+        } else {
+          summaryNode.textContent = 'No ratings yet. Be the first to rate this tool.';
+        }
+      }).catch(function () {
+        summaryNode.textContent = 'Ratings are temporarily unavailable.';
+      });
+    }
+
+    submitButton.addEventListener('click', function () {
+      if (selectedRating < 1) return;
+      submitButton.disabled = true;
+      setBottomMessage('Submitting your rating...');
+      submitRating(selectedRating, function () {
+        setBottomMessage('Thank you! Your rating has been submitted.');
+        starButtons.forEach(function (button) { button.disabled = true; });
+      }, function () {
+        setBottomMessage('You have already rated this tool from this browser.');
+        starButtons.forEach(function (button) { button.disabled = true; });
+      }, function () {
+        setBottomMessage('Sorry, your rating could not be submitted. Please try again later.');
+        submitButton.disabled = false;
+      });
+    });
+
+    exitSubmit.addEventListener('click', function () {
+      if (exitSelected < 1 || !client) return;
+      exitSubmit.disabled = true;
+      exitMessage.textContent = 'Submitting your rating...';
+      submitRating(exitSelected, function () {
+        exitMessage.textContent = 'Thank you! Your rating has been submitted.';
+        window.setTimeout(closePopupAndContinue, 650);
+      }, function () {
+        exitMessage.textContent = 'You have already rated this tool. You can continue.';
+        exitSubmit.disabled = true;
+      }, function () {
+        exitMessage.textContent = 'Could not submit. Please try again.';
+        exitSubmit.disabled = false;
+      });
+    });
+
+    overlay.querySelector('.fot-exit-skip').addEventListener('click', closePopupAndContinue);
+
+    // Consider the tool used after a visitor interacts with tool controls.
+    document.addEventListener('input', function (event) {
+      if (event.target && event.target.matches('input, select, textarea') &&
+          !event.target.closest('#fotCentralRating, #fotRatingExitOverlay, header, nav, footer')) {
+        markToolUsed();
+      }
+    }, true);
+    document.addEventListener('click', function (event) {
+      var target = event.target && event.target.closest ? event.target.closest('button, input[type="button"], input[type="submit"]') : null;
+      if (!target || target.closest('#fotCentralRating, #fotRatingExitOverlay, header, nav, footer, #fotUnifiedFooter')) return;
+      if (/home|back|go back/i.test(target.textContent || target.value || '')) return;
+      markToolUsed();
+    }, true);
+
+    // Intercept same-site page links (Home, another tool, related tools).
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+      if (!link || link.closest('#fotCentralRating, #fotRatingExitOverlay')) return;
+      if (link.target && link.target !== '_self' || link.hasAttribute('download')) return;
+      var destination;
+      try { destination = new URL(link.href, window.location.href); } catch (e) { return; }
+      if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return;
+      if (!hasUsedTool() || hasRated() || wasPrompted()) return;
+      event.preventDefault();
+      event.stopPropagation();
+      showPopup(function () { window.location.href = destination.href; });
+    }, true);
+
+    // Catch the browser Back button. The extra history entry lets us show the prompt first.
+    try {
+      window.history.pushState({ fotRatingGuard: true }, '', window.location.href);
+      window.addEventListener('popstate', function () {
+        if (bypassBackPrompt) {
+          bypassBackPrompt = false;
+          return;
+        }
+        if (!hasUsedTool() || hasRated() || wasPrompted()) return;
+        window.history.pushState({ fotRatingGuard: true }, '', window.location.href);
+        showPopup(function () {
+          bypassBackPrompt = true;
+          window.history.go(-2);
+        });
+      });
+    } catch (e) {}
+
     loadSupabase().then(function (sdk) {
-      var client = sdk.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      client = sdk.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
       return client.auth.getSession().then(function (sessionResult) {
         if (sessionResult.error) throw sessionResult.error;
         if (sessionResult.data.session) return client;
@@ -1986,49 +2209,14 @@ window.getUrl = getUrl;
           if (authResult.error) throw authResult.error;
           return client;
         });
-      }).then(function (client) {
-        function refreshSummary() {
-          return client.rpc('get_tool_rating_summary', { p_page_slug: slug }).then(function (result) {
-            if (result.error) throw result.error;
-            var summary = getRatingSummary(result.data);
-            if (summary.count > 0) {
-              summaryNode.textContent = summary.average.toFixed(1) + ' out of 5 (' + summary.count + ' ' +
-                (summary.count === 1 ? 'rating' : 'ratings') + ')';
-            } else {
-              summaryNode.textContent = 'No ratings yet. Be the first to rate this tool.';
-            }
-          });
-        }
-
-        refreshSummary().catch(function () {
-          summaryNode.textContent = 'Ratings are temporarily unavailable.';
-        });
-
-        submitButton.addEventListener('click', function () {
-          if (selectedRating < 1) return;
-          submitButton.disabled = true;
-          setMessage('Submitting your rating...');
-          client.rpc('submit_tool_rating', {
-            p_page_slug: slug,
-            p_rating: selectedRating
-          }).then(function (result) {
-            if (result.error) throw result.error;
-            if (result.data === true) {
-              setMessage('Thank you! Your rating has been submitted.');
-              starButtons.forEach(function (button) { button.disabled = true; });
-              refreshSummary().catch(function () {});
-            } else {
-              setMessage('You have already rated this tool from this browser.');
-            }
-          }).catch(function () {
-            setMessage('Sorry, your rating could not be submitted. Please try again later.');
-            submitButton.disabled = false;
-          });
-        });
       });
+    }).then(function () {
+      refreshSummary();
+      updateExitStars();
+      exitMessage.textContent = 'Select 1 to 5 stars.';
     }).catch(function () {
       summaryNode.textContent = 'Rating service is temporarily unavailable.';
-      setMessage('Please try again later.');
+      exitMessage.textContent = 'Rating service is unavailable right now.';
     });
   }
 
