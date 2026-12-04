@@ -84,9 +84,55 @@
     <h2 style="color: #1D4ED8; margin-top: 30px;">Final Thoughts</h2>
     <p>Calculating your exact age manually is simple once you understand the basic subtraction method. You only need your date of birth and today's date.</p>
     <p>However, if you want quick and accurate results without doing the calculations yourself, an online age calculator is a convenient option.</p>
+
+    <!-- Article Rating Box (Before Internal Linking) -->
+    <section aria-label="Article rating" style="margin: 28px 0; padding: 22px 20px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; text-align: center;">
+      <h3 style="color: #0F296E; font-size: 1.15rem; margin: 0 0 8px;">Was this guide helpful?</h3>
+      <p id="ageRatingStatus" style="color: #64748B; font-size: 0.95rem; margin: 0 0 12px;">Tap a star to rate this article.</p>
+      <div id="ageStarGroup" role="radiogroup" aria-label="Rate from 1 to 5 stars" style="display: inline-flex; gap: 8px;">
+        <button type="button" data-star="1" aria-label="1 star" style="background: none; border: none; cursor: pointer; font-size: 1.8rem; color: #CBD5E1; padding: 2px;">★</button>
+        <button type="button" data-star="2" aria-label="2 stars" style="background: none; border: none; cursor: pointer; font-size: 1.8rem; color: #CBD5E1; padding: 2px;">★</button>
+        <button type="button" data-star="3" aria-label="3 stars" style="background: none; border: none; cursor: pointer; font-size: 1.8rem; color: #CBD5E1; padding: 2px;">★</button>
+        <button type="button" data-star="4" aria-label="4 stars" style="background: none; border: none; cursor: pointer; font-size: 1.8rem; color: #CBD5E1; padding: 2px;">★</button>
+        <button type="button" data-star="5" aria-label="5 stars" style="background: none; border: none; cursor: pointer; font-size: 1.8rem; color: #CBD5E1; padding: 2px;">★</button>
+      </div>
+    </section>
+
     <p>Visit <a href="https://freeonlinetools203.com/">freeonlinetools203.com</a> and explore free online tools designed to make everyday calculations faster and easier.</p>
 
   </main>
+
+  <script>
+    (function () {
+      var key = 'fot_rating_blog_age';
+      var btns = document.querySelectorAll('#ageStarGroup button[data-star]');
+      var status = document.getElementById('ageRatingStatus');
+      if (!btns.length || !status) return;
+
+      function paint(val) {
+        btns.forEach(function (btn) {
+          var n = Number(btn.getAttribute('data-star'));
+          btn.style.color = n <= val ? '#F59E0B' : '#CBD5E1';
+        });
+      }
+
+      var saved = 0;
+      try { saved = Number(localStorage.getItem(key) || 0); } catch (e) {}
+      if (saved >= 1 && saved <= 5) {
+        paint(saved);
+        status.textContent = 'You rated this article ' + saved + ' out of 5 stars.';
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = Number(btn.getAttribute('data-star'));
+          paint(val);
+          status.textContent = 'Thank you! You rated this article ' + val + ' out of 5 stars.';
+          try { localStorage.setItem(key, String(val)); } catch (e) {}
+        });
+      });
+    })();
+  </script>
 
   <script src="script.js" defer></script>
 </body>
