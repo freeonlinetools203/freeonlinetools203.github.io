@@ -1036,7 +1036,7 @@ function initUnifiedSiteHeader() {
 
   // Case A: Homepage par .fot-topbar pehle se maujood hai -> sirf ek "Founder" link add karo
   const topbarNav = document.querySelector('.fot-topbar .fot-nav-list');
-  if (topbarNav) {
+  if ((path === '/' || path === '/index.html') && topbarNav) {
     if (!topbarNav.querySelector('[data-fot-founder]')) {
       const blogLi = Array.from(topbarNav.children).find(li => /Blog/i.test(li.textContent || ''));
       const founderLi = document.createElement('li');
@@ -1605,7 +1605,7 @@ window.getUrl = getUrl;
       'disclaimer.html', 'cookie-policy.html', 'founder.html',
       'blog.html', '404.html'
     ];
-    if (excluded.indexOf(file) !== -1 || path.indexOf('/blog/') !== -1) return false;
+    if (excluded.indexOf(file) !== -1 || file.indexOf('blog-') === 0 || path.indexOf('/blog/') !== -1) return false;
     return true;
   }
 
