@@ -20,14 +20,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://freeonlinetools203.com/zakat-calculator.html">
 <meta property="og:image" content="https://freeonlinetools203.com/zakat-calculator-og-image.png">
-<meta property="og:image:alt" content="Free Zakat Calculator – Calculate Your Zakat Online Accurately (2.5%)">
+<meta property="og:image:alt" content="Zakat calculator for estimating 2.5% of qualifying wealth in Pakistani rupees">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Zakat Calculator Pakistan 2026 – Calculate Zakat Online">
 <meta name="twitter:description" content="Estimate your Zakat online in PKR with our free calculator. Calculate 2.5% Zakat using eligible assets and liabilities.">
 <meta name="twitter:image" content="https://freeonlinetools203.com/zakat-calculator-og-image.png">
-<meta name="twitter:image:alt" content="Free Zakat Calculator – Calculate Your Zakat Online">
+<meta name="twitter:image:alt" content="Zakat calculator for estimating 2.5% of qualifying wealth in Pakistani rupees">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQ8DLY7HYN"></script>
@@ -50,6 +50,7 @@
   "@id": "https://freeonlinetools203.com/zakat-calculator.html#webpage",
   "url": "https://freeonlinetools203.com/zakat-calculator.html",
   "name": "Zakat Calculator Pakistan 2026 – Calculate Zakat Online in PKR (2.5%)",
+  "dateModified": "2026-12-04",
   "description": "Calculate your estimated Zakat online in Pakistani rupees. Enter eligible assets, gold, silver Nisab reference, savings, investments and deductible liabilities to estimate Zakat at 2.5%.",
   "inLanguage": "en-PK",
   "isPartOf": {
@@ -896,7 +897,7 @@ body {
     <div class="zakat-card">
         <div class="card-header">
             <h1>🕌 Zakat Calculator</h1>
-            <p>Calculate your Zakat accurately based on Islamic principles – 2.5% of net wealth</p>
+            <p>Estimate 2.5% Zakat on qualifying wealth using your entered assets, liabilities and Nisab reference.</p>
         </div>
         <div class="card-content">
             <div class="bismillah">
@@ -908,20 +909,20 @@ body {
                 <!-- Assets Panel -->
                 <div class="assets-panel">
                     <div class="panel-title"><span>💰</span> Assets (What You Own)</div>
-                    <div class="input-row"><label>Cash in Hand <span>نقدی</span></label><input type="number" id="cashHand" class="input-field" placeholder="0.00" step="0.01"></div>
-                    <div class="input-row"><label>Cash in Bank Accounts <span>بینک</span></label><input type="number" id="cashBank" class="input-field" placeholder="0.00" step="0.01"></div>
-                    <div class="input-row"><label>Gold Value (Market Price) <span>سونا</span></label><input type="number" id="goldValue" class="input-field" placeholder="0.00" step="0.01"></div>
-                    <div class="input-row"><label>Silver Value (Nisab Reference) <span>چاندی</span></label><input type="number" id="silverValue" class="input-field" placeholder="612g silver market value" step="0.01"></div>
-                    <div class="input-row"><label>Investments <span>سرمایہ کاری</span></label><input type="number" id="investments" class="input-field" placeholder="0.00" step="0.01"></div>
-                    <div class="input-row"><label>Business Assets <span>تجارتی مال</span></label><input type="number" id="businessAssets" class="input-field" placeholder="0.00" step="0.01"></div>
-                    <div class="input-row"><label>Other Savings <span>دیگر بچت</span></label><input type="number" id="otherSavings" class="input-field" placeholder="0.00" step="0.01"></div>
+                    <div class="input-row"><label>Cash in Hand <span>نقدی</span></label><input type="number" id="cashHand" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label>Cash in Bank Accounts <span>بینک</span></label><input type="number" id="cashBank" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label>Gold Value (Market Price) <span>سونا</span></label><input type="number" id="goldValue" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label>Silver Value (Nisab Reference) <span>چاندی</span></label><input type="number" id="silverValue" class="input-field" placeholder="612.36g silver market value" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label>Investments <span>سرمایہ کاری</span></label><input type="number" id="investments" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label>Business Assets <span>تجارتی مال</span></label><input type="number" id="businessAssets" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label>Other Savings <span>دیگر بچت</span></label><input type="number" id="otherSavings" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
                 </div>
 
                 <!-- Liabilities Panel -->
                 <div class="liabilities-panel">
                     <div class="panel-title"><span>📋</span> Liabilities (Debts You Owe)</div>
-                    <div class="input-row"><label>Debts (Total Outstanding) <span>قرضے</span></label><input type="number" id="debts" class="input-field" placeholder="0.00" step="0.01"></div>
-                    <div class="input-row"><label>Other Liabilities <span>واجبات</span></label><input type="number" id="liabilities" class="input-field" placeholder="0.00" step="0.01"></div>
+                    <div class="input-row"><label>Debts (Total Outstanding) <span>قرضے</span></label><input type="number" id="debts" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label>Other Liabilities <span>واجبات</span></label><input type="number" id="liabilities" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
                     <div class="action-buttons">
                         <button class="btn btn-primary" id="calculateBtn">🕌 Calculate Zakat</button>
                         <button class="btn btn-secondary" id="resetBtn">⟲ Reset All</button>
@@ -929,6 +930,8 @@ body {
                     <div class="error-message" id="errorMsg">⚠️ Please enter valid values</div>
                 </div>
             </div>
+
+            <p style="font-size:13px;line-height:1.6;color:#4b5563;background:#eff6ff;border-left:4px solid #2563eb;padding:12px 15px;border-radius:8px;margin:0 0 18px;">Enter all amounts in PKR. The Silver Value field is only a Nisab reference and is not counted as an asset. This calculator does not verify the lunar-year (Hawl) requirement or decide personal religious eligibility.</p>
 
             <div class="result-highlight" id="resultBox">
                 <div class="result-grid">
@@ -954,6 +957,7 @@ body {
 
 <!-- ========== ARTICLE TITLE START ========== -->
 <h2>Zakat Calculator Pakistan 2026 – Calculate Zakat Online in PKR (2.5%)</h2>
+<p style="color:#64748b;font-size:14px;margin:8px 0 18px;"><strong>By Zain Uddin</strong> · Updated December 4, 2026</p>
 <!-- ========== ARTICLE TITLE END ============ -->
 
 
@@ -1674,46 +1678,65 @@ function showToast(message, isSuccess = false) {
 }
 
 function calculateZakat() {
-    let cashHand = parseFloat(document.getElementById('cashHand').value) || 0;
-    let cashBank = parseFloat(document.getElementById('cashBank').value) || 0;
-    let goldValue = parseFloat(document.getElementById('goldValue').value) || 0;
-    let silverValue = parseFloat(document.getElementById('silverValue').value) || 0;
-    let investments = parseFloat(document.getElementById('investments').value) || 0;
-    let businessAssets = parseFloat(document.getElementById('businessAssets').value) || 0;
-    let otherSavings = parseFloat(document.getElementById('otherSavings').value) || 0;
-    let debts = parseFloat(document.getElementById('debts').value) || 0;
-    let liabilities = parseFloat(document.getElementById('liabilities').value) || 0;
+    const fieldIds = ['cashHand', 'cashBank', 'goldValue', 'silverValue', 'investments', 'businessAssets', 'otherSavings', 'debts', 'liabilities'];
+    const values = {};
 
-    let totalAssets = cashHand + cashBank + goldValue + investments + businessAssets + otherSavings;
-    let totalDebts = debts + liabilities;
-    let netWealth = totalAssets - totalDebts;
+    for (const id of fieldIds) {
+        const input = document.getElementById(id);
+        const rawValue = input.value.trim();
+        const value = rawValue === '' ? 0 : Number(rawValue);
+
+        if (!Number.isFinite(value) || value < 0) {
+            const error = document.getElementById('errorMsg');
+            error.textContent = 'Please enter zero or a positive number in every field. Negative or invalid values are not allowed.';
+            error.classList.add('show');
+            input.focus();
+            showToast('Please correct the invalid value.');
+            return;
+        }
+        values[id] = value;
+    }
+
+    document.getElementById('errorMsg').classList.remove('show');
+
+    const cashHand = values.cashHand;
+    const cashBank = values.cashBank;
+    const goldValue = values.goldValue;
+    const silverValue = values.silverValue;
+    const investments = values.investments;
+    const businessAssets = values.businessAssets;
+    const otherSavings = values.otherSavings;
+    const debts = values.debts;
+    const liabilities = values.liabilities;
+
+    const totalAssets = cashHand + cashBank + goldValue + investments + businessAssets + otherSavings;
+    const totalDebts = debts + liabilities;
+    const netWealth = totalAssets - totalDebts;
     let zakatPayable = 0;
     let nisabMessage = '';
 
-    // Nisab based on user-provided silver value
     if (silverValue > 0) {
         if (netWealth >= silverValue && netWealth > 0) {
             zakatPayable = netWealth * 0.025;
-            nisabMessage = `✅ Nisab threshold: ${silverValue.toFixed(2)}. Net wealth is above Nisab. Zakat is due.`;
+            nisabMessage = `Nisab reference: PKR ${silverValue.toFixed(2)}. Net wealth meets or exceeds this entered threshold. The estimated amount at 2.5% is shown below, provided the other Zakat conditions are met.`;
         } else {
-            zakatPayable = 0;
-            nisabMessage = `⚠️ Nisab threshold: ${silverValue.toFixed(2)}. Net wealth is below Nisab. No Zakat due.`;
+            nisabMessage = `Nisab reference: PKR ${silverValue.toFixed(2)}. Net wealth is below the entered threshold, so this calculator shows no estimated Zakat.`;
         }
     } else {
-        nisabMessage = '⚠️ Please enter silver value (current market price of 612g silver) to check Nisab threshold.';
-        zakatPayable = 0;
+        nisabMessage = 'Please enter the current PKR value of 612.36 grams of silver to check this Nisab reference.';
     }
+
     if (netWealth < 0) {
         zakatPayable = 0;
-        nisabMessage += ' (Negative net wealth, no Zakat due)';
+        nisabMessage += ' Net wealth is negative after entered liabilities.';
     }
 
     document.getElementById('totalAssetsDisplay').innerText = totalAssets.toFixed(2);
     document.getElementById('totalDebtsDisplay').innerText = totalDebts.toFixed(2);
     document.getElementById('netWealthDisplay').innerText = netWealth.toFixed(2);
     document.getElementById('zakatPayableDisplay').innerText = zakatPayable.toFixed(2);
-    document.getElementById('nisabMessage').innerHTML = nisabMessage;
-    showToast('✅ Zakat calculated successfully!', true);
+    document.getElementById('nisabMessage').textContent = nisabMessage;
+    showToast('Calculation completed. Review the estimate and applicable Zakat conditions.', true);
 }
 
 function resetAll() {
@@ -1723,7 +1746,8 @@ function resetAll() {
     document.getElementById('totalDebtsDisplay').innerText = '0.00';
     document.getElementById('netWealthDisplay').innerText = '0.00';
     document.getElementById('zakatPayableDisplay').innerText = '0.00';
-    document.getElementById('nisabMessage').innerHTML = 'Enter silver value to check Nisab threshold';
+    document.getElementById('nisabMessage').textContent = 'Enter silver value to check Nisab threshold';
+    document.getElementById('errorMsg').classList.remove('show');
     showToast('🔄 All fields reset', true);
 }
 
