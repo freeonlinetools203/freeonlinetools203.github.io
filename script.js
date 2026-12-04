@@ -2012,4 +2012,3 @@ window.getUrl = getUrl;
     start();
   }
 })();
-Processed and analyzed in code
