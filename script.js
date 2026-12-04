@@ -1,13 +1,7 @@
-
-
-
-JS icon
-script
 /* Protected wrapper: tool page ke apne const/let/function names ab is file se clash nahi karenge,
    isliye header, breadcrumb aur related tools hamesha load honge. */
 (function () {
-'use strict';
-// =========================================================================
+'use strict';// =========================================================================
 // 1. CENTRALIZED TOOLS DATABASE & URL MAP (ALL 240+ EXISTING URLS SAFE)
 // =========================================================================
 const toolUrlMap = {
