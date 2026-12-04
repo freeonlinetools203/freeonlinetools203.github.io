@@ -1,3 +1,8 @@
+
+
+
+JS icon
+script
 /* Protected wrapper: tool page ke apne const/let/function names ab is file se clash nahi karenge,
    isliye header, breadcrumb aur related tools hamesha load honge. */
 (function () {
@@ -566,6 +571,8 @@ const categoryPagesDB = {
 };
 
 // =========================================================================
+
+// =========================================================================
 // 3. FEATURED HERO AGE CALCULATOR (REAL WORKING CALCULATION)
 // =========================================================================
 function initHeroAgeCalculator() {
@@ -937,7 +944,7 @@ window.openAllToolsView = function(e) {
 };
 
 // =========================================================================
-// 6. INITIALIZATION, THEME TOGGLE, SUB-PAGE HEADER & SCROLL ANIMATIONS
+// 6. HOMEPAGE INITIALIZATION, THEME TOGGLE & SCROLL ANIMATIONS
 // =========================================================================
 document.addEventListener('DOMContentLoaded', function() {
   initHeroAgeCalculator();
@@ -966,7 +973,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Mobile Menu Toggle
+  // Mobile Menu Toggle (Homepage)
   const mobileBtn = document.getElementById('fotMobileBtn');
   const mainNav = document.getElementById('fotMainNav');
   if (mobileBtn && mainNav) {
@@ -985,54 +992,116 @@ document.addEventListener('DOMContentLoaded', function() {
     window.openAllToolsView(null);
   }
 
-  // Unified header on ALL sub-pages (tool pages + AdSense pages): ek hi header, double nahi
-  (function injectUnifiedHeader() {
-    if (document.querySelector('.fot-topbar')) return;            // homepage ka apna header hai
-    if (document.getElementById('fotSubHeader')) return;          // pehle se laga hai
+  // Subtle Scroll Reveal Animation
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const revealTargets = document.querySelectorAll('.fot-reveal, .section, .reviews-section, .seo-article-wrap');
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fot-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-    // Purane / doosre headers hatao taake double na ho
-    document.querySelectorAll('.navbar, .megamenu-container').forEach(el => el.remove());
-    Array.from(document.body.children).forEach(el => {
-      if (el.tagName === 'HEADER' && el.id !== 'fotSubHeader') {
-        const t = (el.textContent || '');
-        if (/Home/i.test(t) && /(About|Contact|Tools)/i.test(t)) el.remove();
-      }
+    revealTargets.forEach(el => {
+      el.classList.add('fot-reveal');
+      observer.observe(el);
     });
+  }
+});
 
-    const base = 'https://freeonlinetools203.com';
-    const path = location.pathname.replace(/\/+$/, '') || '/';
-    const adPages = [
-      ['/about.html', 'ℹ️ About Us'], ['/contact.html', '📧 Contact Us'],
-      ['/privacy-policy.html', '🔒 Privacy Policy'], ['/terms-conditions.html', '📜 Terms & Conditions'],
-      ['/disclaimer.html', '⚠️ Disclaimer']
-    ];
-    const cats = [
-      ['calculators','🧮 Calculators'],['pdf-tools','📄 PDF Tools'],['image-tools','🖼️ Image Tools'],
-      ['youtube-tools','🎬 YouTube Tools'],['seo-tools','🔍 SEO Tools'],['text-tools','📝 Text Tools'],
-      ['financial-tools','💰 Financial Tools'],['health-tools','❤️ Health Tools'],['age-calculators','📅 Age Calculators'],
-      ['random-fun','🎲 Random & Fun'],['pet-animal','🐾 Pet & Animal Tools'],['date-time','⏰ Date & Time Tools'],
-      ['developer-tools','💻 Developer Tools'],['color-tools','🎨 Color Tools'],['social-media','📱 Social Media Tools'],
-      ['productivity','📗 Productivity & Excel Tools']
-    ];
-    const isAdPage = adPages.some(p => path === p[0]);
-    const isBlogPage = /^\/blog(-[^\/]*)?(\.html)?$/.test(path);
-    const adHtml = adPages.map(p => `<a href="${base}${p[0]}"${path === p[0] ? ' class="cur"' : ''}>${p[1]}</a>`).join('');
-    const catHtml = `<a href="${base}/?view=all-tools" class="all">📂 Browse All 240+ Tools Directory →</a>` +
-      cats.map(c => `<a href="${base}/?category=${c[0]}">${c[1]}</a>`).join('');
+window.addEventListener('popstate', function() {
+  const homeView = document.getElementById('fotHomepageView');
+  const dynView = document.getElementById('fotDynamicViewArea');
+  if (!homeView || !dynView) return;
 
-    const css = `
-#fotSubHeader{background:linear-gradient(180deg,#e6f3ff,#d4e9ff);border-bottom:1px solid #c7ddf5;position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px rgba(15,23,42,.06);font-family:'Inter','Segoe UI',Arial,sans-serif}
+  const params = new URLSearchParams(window.location.search);
+  const catParam = params.get('category');
+  const viewParam = params.get('view');
+
+  if (catParam && categoryPagesDB[catParam]) {
+    window.openCategoryView(null, catParam);
+  } else if (viewParam === 'all-tools') {
+    window.openAllToolsView(null);
+  } else {
+    window.openHomeView(null);
+  }
+});
+
+// =========================================================================
+// 7. SINGLE UNIFIED HEADER & FOUNDER LINK CONTROLLER (ALL PAGES)
+//    - Homepage (.fot-topbar): sirf ek baar "Founder" link add karta hai
+//    - Baqi sab pages (Blogs, Tools, Legal, Founder): ek hi #fotSubHeader
+//      lagata hai jisme Home, All Tools (16 categories dropdown), Blog,
+//      Founder, aur Useful Links (dropdown) shamil hain. Double kabhi nahi hoga!
+// =========================================================================
+function initUnifiedSiteHeader() {
+  const base = 'https://freeonlinetools203.com';
+  const path = (location.pathname.replace(/\/+$/, '') || '/').toLowerCase();
+
+  // Case A: Homepage par .fot-topbar pehle se maujood hai -> sirf ek "Founder" link add karo
+  const topbarNav = document.querySelector('.fot-topbar .fot-nav-list');
+  if (topbarNav) {
+    if (!topbarNav.querySelector('[data-fot-founder]')) {
+      const blogLi = Array.from(topbarNav.children).find(li => /Blog/i.test(li.textContent || ''));
+      const founderLi = document.createElement('li');
+      founderLi.setAttribute('data-fot-founder', '1');
+      founderLi.innerHTML = `<a href="${base}/founder.html" class="fot-nav-link">👤 Founder</a>`;
+      if (blogLi && blogLi.parentNode) {
+        blogLi.parentNode.insertBefore(founderLi, blogLi.nextSibling);
+      } else {
+        topbarNav.appendChild(founderLi);
+      }
+    }
+    return;
+  }
+
+  // Case B: Sub-pages (Tools, Blogs, About, Contact, Legal, Founder)
+  // Purane/extra headers ko safai se hatao taake kabhi double header na bane
+  document.querySelectorAll('header, .navbar, .megamenu-container').forEach(el => {
+    if (el.id !== 'fotSubHeader') el.remove();
+  });
+
+  if (document.getElementById('fotSubHeader')) return;
+
+  const isHome = (path === '/' || path === '/index.html');
+  const isBlog = /^\/blog(-[^\/]*)?(\.html)?$/.test(path);
+  const isFounder = /^\/founder(\.html)?$/.test(path);
+  const adPages = [
+    ['/about.html', 'ℹ️ About Us'],
+    ['/contact.html', '📧 Contact Us'],
+    ['/privacy-policy.html', '🔒 Privacy Policy'],
+    ['/terms-conditions.html', '📜 Terms & Conditions'],
+    ['/disclaimer.html', '⚠️ Disclaimer']
+  ];
+  const isAdPage = adPages.some(p => path === p[0]);
+
+  const cats = [
+    ['calculators', '🧮 Calculators'], ['pdf-tools', '📄 PDF Tools'], ['image-tools', '🖼️ Image Tools'],
+    ['youtube-tools', '🎬 YouTube Tools'], ['seo-tools', '🔍 SEO Tools'], ['text-tools', '📝 Text Tools'],
+    ['financial-tools', '💰 Financial Tools'], ['health-tools', '❤️ Health Tools'], ['age-calculators', '📅 Age Calculators'],
+    ['random-fun', '🎲 Random & Fun'], ['pet-animal', '🐾 Pet & Animal Tools'], ['date-time', '⏰ Date & Time Tools'],
+    ['developer-tools', '💻 Developer Tools'], ['color-tools', '🎨 Color Tools'], ['social-media', '📱 Social Media Tools'],
+    ['productivity', '📗 Productivity & Excel Tools']
+  ];
+
+  const adHtml = adPages.map(p => `<a href="${base}${p[0]}"${path === p[0] ? ' class="cur"' : ''}>${p[1]}</a>`).join('');
+  const catHtml = `<a href="${base}/?view=all-tools" class="all">📂 Browse All 240+ Tools Directory →</a>` +
+    cats.map(c => `<a href="${base}/?category=${c[0]}">${c[1]}</a>`).join('');
+
+  const css = `
+#fotSubHeader{background:linear-gradient(180deg,#e6f3ff,#d4e9ff);border-bottom:1px solid #c7ddf5;position:sticky;top:0;z-index:1005;box-shadow:0 2px 12px rgba(15,23,42,.06);font-family:'Inter','Segoe UI',Arial,sans-serif}
 #fotSubHeader *{box-sizing:border-box}
 #fotSubHeader .sh-in{max-width:1320px;margin:0 auto;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 #fotSubHeader .sh-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-#fotSubHeader .sh-logo img{width:46px;height:46px;object-fit:contain}
-#fotSubHeader .sh-logo strong{display:block;font-size:1.1rem;color:#0F296E;font-weight:800}
+#fotSubHeader .sh-logo img{width:44px;height:44px;object-fit:contain}
+#fotSubHeader .sh-logo strong{display:block;font-size:1.1rem;color:#0F296E;font-weight:800;line-height:1.15}
 #fotSubHeader .sh-logo small{display:block;font-size:.7rem;color:#475569;font-weight:600}
 #fotSubHeader ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 #fotSubHeader li{position:relative}
-#fotSubHeader .sh-link{display:inline-block;padding:8px 14px;border-radius:999px;color:#0F172A;text-decoration:none;font-weight:700;font-size:.9rem;cursor:pointer}
-#fotSubHeader .sh-link:hover{background:rgba(37,99,235,.1);color:#1D4ED8}
-#fotSubHeader .sh-link.home{background:linear-gradient(180deg,#2f7bff,#1546d6);color:#fff;box-shadow:0 4px 10px rgba(21,70,214,.3)}
+#fotSubHeader .sh-link{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:999px;color:#0F172A;text-decoration:none;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s,color .2s}
+#fotSubHeader .sh-link:hover{background:rgba(37,99,235,.12);color:#1D4ED8}
 #fotSubHeader li.active > .sh-link{background:linear-gradient(180deg,#2f7bff,#1546d6);color:#fff;box-shadow:0 4px 10px rgba(21,70,214,.3)}
 #fotSubHeader .sh-menu{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,.18);padding:8px;z-index:1100}
 #fotSubHeader .sh-menu a{display:block;padding:9px 12px;border-radius:8px;color:#0F172A;text-decoration:none;font-weight:600;font-size:.86rem;white-space:nowrap}
@@ -1059,24 +1128,24 @@ document.addEventListener('DOMContentLoaded', function() {
   #fotSubHeader li:hover > .sh-menu{display:none}
   #fotSubHeader li.open > .sh-menu{display:block}
   #fotSubHeader li.open > .sh-menu.mega{display:grid}
-}
 }`;
 
-   const header = `
+  const headerHtml = `
 <header id="fotSubHeader">
   <div class="sh-in">
     <a class="sh-logo" href="${base}/">
       <img src="${base}/logo.png" alt="FreeOnlineTools203.com" onerror="this.style.display='none'">
       <span><strong>FreeOnlineTools203.com</strong><small>240+ Free Online Tools • Fast • Easy • 100% Free</small></span>
     </a>
-    <button class="sh-burger" type="button" aria-label="Menu" aria-expanded="false">\u2630</button>
+    <button class="sh-burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
     <nav><ul>
-      <li><a class="sh-link" href="${base}/">🏠 Home</a></li>
+      <li class="${isHome ? 'active' : ''}"><a class="sh-link" href="${base}/">🏠 Home</a></li>
       <li data-dd>
         <a class="sh-link" href="${base}/?view=all-tools">All Tools ▾</a>
         <div class="sh-menu mega">${catHtml}</div>
       </li>
-      <li><a class="sh-link" href="${base}/blog.html">📝 Blog</a></li>
+      <li class="${isBlog ? 'active' : ''}"><a class="sh-link" href="${base}/blog.html">📝 Blog</a></li>
+      <li class="${isFounder ? 'active' : ''}" data-fot-founder="1"><a class="sh-link" href="${base}/founder.html">👤 Founder</a></li>
       <li class="${isAdPage ? 'active' : ''}" data-dd>
         <a class="sh-link" href="${base}/about.html">Useful Links ▾</a>
         <div class="sh-menu">${adHtml}</div>
@@ -1085,248 +1154,151 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
 </header>`;
 
-    if (!document.getElementById('fotSubHeaderStyle')) {
-      const st = document.createElement('style'); st.id = 'fotSubHeaderStyle'; st.textContent = css;
-      document.head.appendChild(st);
-    }
-    document.body.insertAdjacentHTML('afterbegin', header);
+  if (!document.getElementById('fotSubHeaderStyle')) {
+    const st = document.createElement('style');
+    st.id = 'fotSubHeaderStyle';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+  document.body.insertAdjacentHTML('afterbegin', headerHtml);
 
-    // Mobile/touch: tap se dropdown khule
-    document.querySelectorAll('#fotSubHeader li[data-dd] > a').forEach(a => {
-      a.addEventListener('click', function (e) {
-        if (window.matchMedia('(hover: none)').matches || window.matchMedia('(max-width: 900px)').matches) {
-          const li = a.parentElement;
-          if (!li.classList.contains('open')) {
-            e.preventDefault();
-            document.querySelectorAll('#fotSubHeader li.open').forEach(x => x.classList.remove('open'));
-            li.classList.add('open');
-          }
+  // Mobile/touch dropdown & burger handlers
+  document.querySelectorAll('#fotSubHeader li[data-dd] > a').forEach(a => {
+    a.addEventListener('click', function(e) {
+      if (window.matchMedia('(hover: none)').matches || window.matchMedia('(max-width: 900px)').matches) {
+        const li = a.parentElement;
+        if (!li.classList.contains('open')) {
+          e.preventDefault();
+          document.querySelectorAll('#fotSubHeader li.open').forEach(x => x.classList.remove('open'));
+          li.classList.add('open');
         }
-      });
+      }
     });
-    const burger = document.querySelector('#fotSubHeader .sh-burger');
-    if (burger) burger.addEventListener('click', function () {
+  });
+
+  const burger = document.querySelector('#fotSubHeader .sh-burger');
+  if (burger) {
+    burger.addEventListener('click', function() {
       const hd = document.getElementById('fotSubHeader');
       const open = hd.classList.toggle('nav-open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('#fotSubHeader li[data-dd]')) {
-        document.querySelectorAll('#fotSubHeader li.open').forEach(x => x.classList.remove('open'));
-      }
-    });
-  })();
-
-  // Subtle Scroll Reveal Animation
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const revealTargets = document.querySelectorAll('.fot-reveal, .section, .reviews-section, .seo-article-wrap');
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('fot-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-
-    revealTargets.forEach(el => {
-      el.classList.add('fot-reveal');
-      observer.observe(el);
-    });
   }
-});
 
-window.addEventListener('popstate', function() {
-  // Sirf homepage par navigation code chalayein
-  const homeView = document.getElementById('fotHomepageView');
-  const dynView = document.getElementById('fotDynamicViewArea');
-
-  if (!homeView || !dynView) return;
-
-  const params = new URLSearchParams(window.location.search);
-  const catParam = params.get('category');
-  const viewParam = params.get('view');
-
-  if (catParam && categoryPagesDB[catParam]) {
-    window.openCategoryView(null, catParam);
-  } else if (viewParam === 'all-tools') {
-    window.openAllToolsView(null);
-  } else {
-    window.openHomeView(null);
-  }
-});
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#fotSubHeader li[data-dd]')) {
+      document.querySelectorAll('#fotSubHeader li.open').forEach(x => x.classList.remove('open'));
+    }
+  });
+}
 
 // =========================================================================
-// STAGE 5: INDIVIDUAL TOOL PAGES ENHANCEMENT ENGINE (UPDATED & CLEAN)
+// 8. INDIVIDUAL SUB-PAGES ENHANCEMENT ENGINE (TOOLS, BLOGS, LEGAL, FOUNDER)
 // =========================================================================
-document.addEventListener('DOMContentLoaded', function() {
+function enhanceSubPages() {
   const isHomepage = document.getElementById('fotHomepageView') !== null;
-  const isDynamicView = document.getElementById('fotDynamicViewArea') !== null;
-  
-  if (!isHomepage && !isDynamicView) {
-    // Yeh line ab har tool page (PDF, Image, SEO, Finance waghera) par purane navbars aur footers ko hata degi!
-    const oldElements = document.querySelectorAll('.navbar, .megamenu-container, footer:not(.fot-footer), .footer-old');
-    oldElements.forEach(el => el.remove());
-    
-    enhanceIndividualToolPage();
+  if (isHomepage) return;
+
+  const base = 'https://freeonlinetools203.com';
+  const currentPath = window.location.pathname.split('/').pop() || '';
+  const pathLower = currentPath.toLowerCase();
+
+  // Purane hardcoded category boxes aur extra wrappers ko safai se hatao
+  document.querySelectorAll('.simple-links-wrap, [class$="-related-section"], [class*="-related-section "]').forEach(el => {
+    if (!el.classList.contains('fot-related-tools-section')) el.remove();
+  });
+
+  // 1) Founder Page: clean view (extra breadcrumbs ya related tools box hatao)
+  if (/^founder(\.html)?$/.test(pathLower)) {
+    document.querySelectorAll('.fot-breadcrumbs, .fot-related-tools-section').forEach(el => el.remove());
+    return;
   }
-});
 
-function enhanceIndividualToolPage() {
-  const currentPath = window.location.pathname.split('/').pop();
-  let foundCategoryKey = 'calculators';
-  let foundCategoryTitle = 'Calculators';
-  let toolDisplayName = document.title.split('—')[0].split('|')[0].trim() || "Tool";
-
-  // AdSense / legal pages: inke related me tools nahi, baqi pages dikhenge
+  // 2) AdSense / Legal Pages (about, contact, privacy-policy, terms-conditions, disclaimer)
   const AD_PAGES = {
-    'about.html':          { icon: '\u2139\uFE0F', name: 'About Us',            desc: 'Learn who we are, our mission and why our tools are free.' },
-    'contact.html':        { icon: '\uD83D\uDCE7', name: 'Contact Us',          desc: 'Get in touch for questions, feedback or suggestions.' },
-    'privacy-policy.html': { icon: '\uD83D\uDD12', name: 'Privacy Policy',      desc: 'How we handle your data, cookies and advertising.' },
-    'terms-conditions.html':{ icon: '\uD83D\uDCDC', name: 'Terms & Conditions',  desc: 'The rules for using our website and free tools.' },
-    'disclaimer.html':     { icon: '\u26A0\uFE0F', name: 'Disclaimer',          desc: 'Important notes about the accuracy of our tools.' }
+    'about.html':           { icon: 'ℹ️', name: 'About Us',           desc: 'Learn who we are, our mission and why our tools are free.' },
+    'contact.html':         { icon: '📧', name: 'Contact Us',         desc: 'Get in touch for questions, feedback or suggestions.' },
+    'privacy-policy.html':  { icon: '🔒', name: 'Privacy Policy',     desc: 'How we handle your data, cookies and advertising.' },
+    'terms-conditions.html':{ icon: '📜', name: 'Terms & Conditions', desc: 'The rules for using our website and free tools.' },
+    'disclaimer.html':      { icon: '⚠️', name: 'Disclaimer',         desc: 'Important notes about the accuracy of our tools.' }
   };
-  const adKey = AD_PAGES[currentPath] ? currentPath : (AD_PAGES[currentPath + '.html'] ? currentPath + '.html' : '');
+  const adKey = AD_PAGES[pathLower] ? pathLower : (AD_PAGES[pathLower + '.html'] ? pathLower + '.html' : '');
   const adInfo = adKey ? AD_PAGES[adKey] : null;
 
-  // Blog pages (blog.html + blog-*.html): Blog breadcrumb + related ARTICLES (tools nahi)
-  const BLOG_POSTS = [["blog-age-calculator.html", "🎂", "Age Calculator Guide: How to Calculate Your Exact Age", "Learn how age is worked out in years, months and days, why results can differ between methods, and how to use an online age calculator correctly."], ["blog-bmi.html", "❤️", "What Is BMI? Body Mass Index Explained", "Understand what Body Mass Index measures, how it is calculated, what the categories mean and what BMI cannot tell you about your health."], ["blog-zakat-calculation.html", "🕌", "How to Calculate Zakat: A Simple Guide", "A clear introduction to calculating Zakat, including what counts as wealth, the nisab threshold and how to work out the amount due."], ["blog-percentage-calculation.html", "➗", "How to Calculate Percentages: Simple Methods and Examples", "Easy step-by-step methods for finding percentages, increases, decreases and discounts, with everyday examples."], ["blog-strong-password.html", "🔒", "How to Create a Strong Password", "Practical advice on building passwords that are hard to guess, and the common mistakes that make accounts easy to hack."], ["blog-qr-codes.html", "🔳", "QR Codes Explained: What They Are and How to Use Them", "What QR codes are, how they work, where they are used, and tips for creating and scanning them safely."], ["blog-image-compression.html", "🖼️", "Why Image Compression Matters for Faster Websites", "See how compressing images reduces file size, speeds up page loading and saves storage without a visible loss in quality."], ["blog-pdf-to-jpg.html", "📄", "How to Convert PDF to JPG Images", "A simple walkthrough on turning PDF pages into JPG images, with tips on quality, resolution and when to use this format."], ["blog-pdf-to-word.html", "📝", "How to Convert PDF to Word Documents", "Learn how PDF to Word conversion works, what to expect from the result and how to keep your formatting as intact as possible."], ["blog-youtube-keywords.html", "▶️", "How to Find the Right Keywords for YouTube Videos", "A beginner-friendly guide to YouTube keyword research and using keywords in titles, descriptions and tags."], ["blog-tools-for-students.html", "🎓", "Top 10 Free Online Tools for Students", "A roundup of free online tools that help students calculate, convert, write and study more efficiently."], ["blog-free-vs-paid-tools.html", "💡", "Free vs Paid Online Tools: Which Should You Choose?", "A practical comparison of free and paid online tools, and when free browser-based tools are all you need."], ["blog-mobile-friendly.html", "📱", "Why Mobile-Friendly Websites Matter", "Why most visitors browse on phones, what makes a site mobile-friendly and how it affects user experience."], ["blog-spin-the-wheel.html", "🎡", "Spin the Wheel: Fun Ways to Make Random Choices", "Discover how a spin the wheel works and creative ways to use it for games, classrooms, giveaways and decisions."], ["blog-yes-no-wheel.html", "🎯", "Yes/No Wheel: How to Make Quick Decisions", "How a Yes/No wheel can help with small everyday decisions, and why random choices can break indecision."]];
-  const blogFile = currentPath.endsWith('.html') ? currentPath : currentPath + '.html';
+  if (adInfo) {
+    document.querySelectorAll('.fot-breadcrumbs').forEach(el => el.remove());
+    if (!document.querySelector('.fot-related-tools-section')) {
+      const relPages = Object.keys(AD_PAGES).filter(k => k !== adKey);
+      const relPagesHtml = `
+        <section class="fot-related-tools-section" style="max-width:1320px;margin:40px auto 50px;padding:0 24px;font-family:'Inter',sans-serif;">
+          <div style="background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 100%);border-radius:20px;padding:30px 24px;color:#FFF;box-shadow:0 12px 30px rgba(29,78,216,0.2);">
+            <div style="text-align:center;margin-bottom:22px;">
+              <h3 style="font-size:1.4rem;font-weight:900;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);padding:8px 24px;border-radius:999px;margin:0;">
+                🔗 Related Pages
+              </h3>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
+              ${relPages.map(k => `
+                <div style="background:#FFFFFF;color:#0F172A;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 18px rgba(0,0,0,0.1);">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                      <span style="font-size:1.5rem;">${AD_PAGES[k].icon}</span>
+                      <h4 style="font-size:0.95rem;font-weight:800;color:#0F296E;line-height:1.2;margin:0;">${AD_PAGES[k].name}</h4>
+                    </div>
+                    <p style="font-size:0.78rem;color:#475569;margin:0 0 12px;line-height:1.4;">${AD_PAGES[k].desc}</p>
+                  </div>
+                  <a href="${base}/${k}" style="display:inline-flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;padding:8px 12px;background:linear-gradient(135deg,#2563EB 0%,#1D4ED8 100%);color:#FFFFFF;border-radius:999px;font-size:0.82rem;font-weight:700;text-decoration:none;">Open Page →</a>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>`;
+      const ftr = document.getElementById('fotUnifiedFooter') || document.querySelector('footer');
+      if (ftr) ftr.insertAdjacentHTML('beforebegin', relPagesHtml);
+      else document.body.insertAdjacentHTML('beforeend', relPagesHtml);
+    }
+    return;
+  }
+
+  // 3) Blog Pages (blog.html + blog-*.html)
+  const BLOG_POSTS = [
+    ["blog-age-calculator.html", "🎂", "Age Calculator Guide: How to Calculate Your Exact Age", "Learn how age is worked out in years, months and days, why results can differ between methods, and how to use an online age calculator correctly."],
+    ["blog-bmi.html", "❤️", "What Is BMI? Body Mass Index Explained", "Understand what Body Mass Index measures, how it is calculated, what the categories mean and what BMI cannot tell you about your health."],
+    ["blog-zakat-calculation.html", "🕌", "How to Calculate Zakat: A Simple Guide", "A clear introduction to calculating Zakat, including what counts as wealth, the nisab threshold and how to work out the amount due."],
+    ["blog-percentage-calculation.html", "➗", "How to Calculate Percentages: Simple Methods and Examples", "Easy step-by-step methods for finding percentages, increases, decreases and discounts, with everyday examples."],
+    ["blog-strong-password.html", "🔒", "How to Create a Strong Password", "Practical advice on building passwords that are hard to guess, and the common mistakes that make accounts easy to hack."],
+    ["blog-qr-codes.html", "🔳", "QR Codes Explained: What They Are and How to Use Them", "What QR codes are, how they work, where they are used, and tips for creating and scanning them safely."],
+    ["blog-image-compression.html", "🖼️", "Why Image Compression Matters for Faster Websites", "See how compressing images reduces file size, speeds up page loading and saves storage without a visible loss in quality."],
+    ["blog-pdf-to-jpg.html", "📄", "How to Convert PDF to JPG Images", "A simple walkthrough on turning PDF pages into JPG images, with tips on quality, resolution and when to use this format."],
+    ["blog-pdf-to-word.html", "📝", "How to Convert PDF to Word Documents", "Learn how PDF to Word conversion works, what to expect from the result and how to keep your formatting as intact as possible."],
+    ["blog-youtube-keywords.html", "▶️", "How to Find the Right Keywords for YouTube Videos", "A beginner-friendly guide to YouTube keyword research and using keywords in titles, descriptions and tags."],
+    ["blog-tools-for-students.html", "🎓", "Top 10 Free Online Tools for Students", "A roundup of free online tools that help students calculate, convert, write and study more efficiently."],
+    ["blog-free-vs-paid-tools.html", "💡", "Free vs Paid Online Tools: Which Should You Choose?", "A practical comparison of free and paid online tools, and when free browser-based tools are all you need."],
+    ["blog-mobile-friendly.html", "📱", "Why Mobile-Friendly Websites Matter", "Why most visitors browse on phones, what makes a site mobile-friendly and how it affects user experience."],
+    ["blog-spin-the-wheel.html", "🎡", "Spin the Wheel: Fun Ways to Make Random Choices", "Discover how a spin the wheel works and creative ways to use it for games, classrooms, giveaways and decisions."],
+    ["blog-yes-no-wheel.html", "🎯", "Yes/No Wheel: How to Make Quick Decisions", "How a Yes/No wheel can help with small everyday decisions, and why random choices can break indecision."]
+  ];
+  const blogFile = pathLower.endsWith('.html') ? pathLower : pathLower + '.html';
   const isBlogIndex = blogFile === 'blog.html';
   const isBlogPost = /^blog-.+\.html$/.test(blogFile);
-  const blogMode = isBlogIndex || isBlogPost;
-  if (adInfo) { foundCategoryTitle = 'AdSense Pages'; toolDisplayName = adInfo.name; }
 
-  // Find which category this tool belongs to in categoryPagesDB
-  if (!adInfo && typeof categoryPagesDB !== 'undefined') {
-    for (const [catKey, catObj] of Object.entries(categoryPagesDB)) {
-      const match = catObj.tools.find(t => getUrl(t.name).includes(currentPath));
-      if (match) {
-        foundCategoryKey = catKey;
-        foundCategoryTitle = catObj.title;
-        toolDisplayName = match.name;
-        // "Recently Used Tools" ke liye: visitor ke browser mein is tool ka naam save karo (max 6)
-        try {
-          let recent = JSON.parse(localStorage.getItem('fotRecentTools') || '[]');
-          recent = recent.filter(n => n !== match.name);
-          recent.unshift(match.name);
-          localStorage.setItem('fotRecentTools', JSON.stringify(recent.slice(0, 6)));
-        } catch (e) {}
-        break;
-      }
-    }
-  }
-
-  // AdSense pages par breadcrumb nahi (header me pehle se Home / AdSense Pages hai, double na ho)
-  if (adInfo) document.querySelectorAll('.fot-breadcrumbs').forEach(el => el.remove());
-
-  // 1. Insert Breadcrumbs right below header if not exists (sirf tool pages par)
-  if (!adInfo && !blogMode && !document.querySelector('.fot-breadcrumbs')) {
-    const breadcrumbHtml = `
-      <div class="fot-breadcrumbs" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0;padding:12px 0;font-size:0.86rem;font-family:'Inter',sans-serif;">
-        <div style="max-width:1320px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:8px;color:#475569;font-weight:600;">
-          <a href="https://freeonlinetools203.com/?category=${foundCategoryKey}" onclick="return fotGoBack(event, this.href)" style="display:inline-flex;align-items:center;gap:6px;background:#FACC15;color:#1E293B;text-decoration:none;padding:6px 16px;border-radius:999px;font-weight:800;font-size:0.82rem;box-shadow:0 2px 6px rgba(250,204,21,0.45);">← Back</a>
-          <a href="${adInfo ? 'https://freeonlinetools203.com/about.html' : 'https://freeonlinetools203.com/?category=' + foundCategoryKey}" style="color:#2563EB;text-decoration:none;">${foundCategoryTitle}</a> › 
-          <span style="color:#0F172A;">${toolDisplayName}</span>
-        </div>
-      </div>`;
-    
-    const topbar = document.querySelector('.fot-topbar') || document.querySelector('header');
-    if (topbar) {
-      topbar.insertAdjacentHTML('afterend', breadcrumbHtml);
-    }
-  }
-
-  // 2a. AdSense pages: "Related Pages" (baqi AdSense pages)
-  if (adInfo && !document.querySelector('.fot-related-tools-section')) {
-    const relPages = Object.keys(AD_PAGES).filter(k => k !== adKey);
-    const relPagesHtml = `
-      <section class="fot-related-tools-section" style="max-width:1320px;margin:40px auto 50px;padding:0 24px;font-family:'Inter',sans-serif;">
-        <div style="background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 100%);border-radius:20px;padding:30px 24px;color:#FFF;box-shadow:0 12px 30px rgba(29,78,216,0.2);">
-          <div style="text-align:center;margin-bottom:22px;">
-            <h3 style="font-size:1.4rem;font-weight:900;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);padding:8px 24px;border-radius:999px;">
-              \uD83D\uDD17 Related Pages
-            </h3>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
-            ${relPages.map(k => `
-              <div style="background:#FFFFFF;color:#0F172A;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 18px rgba(0,0,0,0.1);">
-                <div>
-                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-                    <span style="font-size:1.5rem;">${AD_PAGES[k].icon}</span>
-                    <h4 style="font-size:0.95rem;font-weight:800;color:#0F296E;line-height:1.2;margin:0;">${AD_PAGES[k].name}</h4>
-                  </div>
-                  <p style="font-size:0.78rem;color:#475569;margin:0 0 12px;line-height:1.4;">${AD_PAGES[k].desc}</p>
-                </div>
-                <a href="https://freeonlinetools203.com/${k}" style="display:inline-flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;padding:8px 12px;background:linear-gradient(135deg,#2563EB 0%,#1D4ED8 100%);color:#FFFFFF;border-radius:999px;font-size:0.82rem;font-weight:700;text-decoration:none;">Open Page \u2192</a>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      </section>`;
-    const ftr = document.querySelector('footer.fot-footer');
-    if (ftr) ftr.insertAdjacentHTML('beforebegin', relPagesHtml);
-    else document.body.insertAdjacentHTML('beforeend', relPagesHtml);
-  }
-
-  // 2. Append Related Tools Section above footer (sirf tool pages ke liye)
-  if (!adInfo && !blogMode && !document.querySelector('.fot-related-tools-section') && typeof categoryPagesDB !== 'undefined') {
-    const catData = categoryPagesDB[foundCategoryKey];
-    if (catData && catData.tools.length > 1) {
-      const related = catData.tools.filter(t => !getUrl(t.name).includes(currentPath)).slice(0, 4);
-      
-      if (related.length > 0) {
-        const relatedHtml = `
-          <section class="fot-related-tools-section" style="max-width:1320px;margin:40px auto 50px;padding:0 24px;font-family:'Inter',sans-serif;">
-            <div style="background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 100%);border-radius:20px;padding:30px 24px;color:#FFF;box-shadow:0 12px 30px rgba(29,78,216,0.2);">
-              <div style="text-align:center;margin-bottom:22px;">
-                <h3 style="font-size:1.4rem;font-weight:900;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);padding:8px 24px;border-radius:999px;">
-                  🔥 Related Tools in ${catData.title}
-                </h3>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;">
-                ${related.map(t => `
-                  <div style="background:#FFFFFF;color:#0F172A;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 18px rgba(0,0,0,0.1);">
-                    <div>
-                      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-                        <span style="font-size:1.5rem;">${catData.icon}</span>
-                        <h4 style="font-size:0.95rem;font-weight:800;color:#0F296E;line-height:1.2;">${t.name}</h4>
-                      </div>
-                      <p style="font-size:0.78rem;color:#475569;margin-bottom:12px;line-height:1.4;">Fast &amp; accurate online browser tool for your daily needs.</p>
-                    </div>
-                    <a href="${getUrl(t.name)}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;padding:8px 12px;background:linear-gradient(135deg,#2563EB 0%,#1D4ED8 100%);color:#FFFFFF;border-radius:999px;font-size:0.82rem;font-weight:700;text-decoration:none;">Try Now →</a>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </section>`;
-
-        const footer = document.querySelector('footer.fot-footer');
-        if (footer) {
-          footer.insertAdjacentHTML('beforebegin', relatedHtml);
-        } else {
-          document.body.insertAdjacentHTML('beforeend', relatedHtml);
-        }
-      }
-    }
-  }
-
-  // 2b. Blog pages: breadcrumb (Home > Blog > Article) + "More Articles"
-  if (blogMode) {
-    const B = 'https://freeonlinetools203.com/';
+  if (isBlogIndex || isBlogPost) {
+    const toolDisplayName = document.title.split('—')[0].split('|')[0].trim() || "Article";
     if (!document.querySelector('.fot-breadcrumbs')) {
       const cur = BLOG_POSTS.find(p => p[0] === blogFile);
-      const last = isBlogIndex ? '<span style="color:#0F172A;">Blog</span>'
-        : '<a href="' + B + 'blog.html" style="color:#2563EB;text-decoration:none;">Blog</a> › <span style="color:#0F172A;">' + (cur ? cur[2] : toolDisplayName) + '</span>';
+      const last = isBlogIndex
+        ? '<span style="color:#0F172A;">Blog</span>'
+        : `<a href="${base}/blog.html" style="color:#2563EB;text-decoration:none;">Blog</a> › <span style="color:#0F172A;">${cur ? cur[2] : toolDisplayName}</span>`;
       const crumb = `
       <div class="fot-breadcrumbs" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0;padding:12px 0;font-size:0.86rem;font-family:'Inter',sans-serif;">
         <div style="max-width:1320px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#475569;font-weight:600;">
-          <a href="${isBlogIndex ? B : B + 'blog.html'}" onclick="return fotGoBack(event, this.href)" style="display:inline-flex;align-items:center;gap:6px;background:#FACC15;color:#1E293B;text-decoration:none;padding:6px 16px;border-radius:999px;font-weight:800;font-size:0.82rem;box-shadow:0 2px 6px rgba(250,204,21,0.45);">← Back</a> ${last}
+          <a href="${isBlogIndex ? base + '/' : base + '/blog.html'}" onclick="return fotGoBack(event, this.href)" style="display:inline-flex;align-items:center;gap:6px;background:#FACC15;color:#1E293B;text-decoration:none;padding:6px 16px;border-radius:999px;font-weight:800;font-size:0.82rem;box-shadow:0 2px 6px rgba(250,204,21,0.45);">← Back</a> ${last}
         </div>
       </div>`;
-      const hdr = document.querySelector('.fot-topbar') || document.querySelector('header');
+      const hdr = document.getElementById('fotSubHeader') || document.querySelector('header');
       if (hdr) hdr.insertAdjacentHTML('afterend', crumb);
     }
+
     if (isBlogPost && !document.querySelector('.fot-related-tools-section')) {
       const idx = BLOG_POSTS.findIndex(p => p[0] === blogFile);
       const others = BLOG_POSTS.filter(p => p[0] !== blogFile);
@@ -1338,7 +1310,7 @@ function enhanceIndividualToolPage() {
           <div style="font-size:1.6rem;">${p[1]}</div>
           <h4 style="margin:0;font-size:1rem;font-weight:800;color:#0F296E;line-height:1.35;">${p[2]}</h4>
           <p style="margin:0;font-size:0.86rem;color:#475569;flex:1;">${p[3]}</p>
-          <a href="${B}${p[0]}" style="display:block;text-align:center;background:linear-gradient(135deg,#1E3A8A,#2563EB);color:#FFF;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;font-size:0.88rem;">Read Article →</a>
+          <a href="${base}/${p[0]}" style="display:block;text-align:center;background:linear-gradient(135deg,#1E3A8A,#2563EB);color:#FFF;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;font-size:0.88rem;">Read Article →</a>
         </div>`).join('');
       const moreHtml = `
       <section class="fot-related-tools-section" style="max-width:1320px;margin:40px auto 50px;padding:0 24px;font-family:'Inter',sans-serif;">
@@ -1347,174 +1319,228 @@ function enhanceIndividualToolPage() {
             <h3 style="font-size:1.4rem;font-weight:900;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);padding:8px 24px;border-radius:999px;margin:0;">📚 More Articles</h3>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">${cardsHtml}</div>
-          <div style="text-align:center;margin-top:20px;"><a href="${B}blog.html" style="color:#FFF;font-weight:800;text-decoration:underline;">View all articles →</a></div>
+          <div style="text-align:center;margin-top:20px;"><a href="${base}/blog.html" style="color:#FFF;font-weight:800;text-decoration:underline;">View all articles →</a></div>
         </div>
       </section>`;
-      const ftr = document.querySelector('footer.fot-footer');
+      const ftr = document.getElementById('fotUnifiedFooter') || document.querySelector('footer');
       if (ftr) ftr.insertAdjacentHTML('beforebegin', moreHtml);
       else document.body.insertAdjacentHTML('beforeend', moreHtml);
     }
+    return;
   }
 
-  // 3. Ensure unified footer exists on tool pages
-  if (!document.querySelector('.fot-footer')) {
-    const unifiedFooter = `
-      <footer class="fot-footer" style="background:#0F172A;color:#CBD5E1;padding:48px 24px 24px;border-top:4px solid #2563EB;font-family:'Inter',sans-serif;">
-        <div style="max-width:1320px;margin:0 auto;">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-bottom:30px;">
-            <div>
-              <h4 style="color:#FFF;font-size:0.95rem;font-weight:800;margin-bottom:12px;">FreeOnlineTools203.com</h4>
-              <p style="font-size:0.86rem;color:#94A3B8;line-height:1.6;">240+ Free Online Tools • Fast • Easy • 100% Free.</p>
-            </div>
-            <div>
-              <h4>Quick Links</h4>
-              <a href="https://freeonlinetools203.com/" style="color:#94A3B8;text-decoration:none;display:block;padding:4px 0;">Home</a>
-              <a href="https://freeonlinetools203.com/?view=all-tools" style="color:#94A3B8;text-decoration:none;display:block;padding:4px 0;">All Tools (240+)</a>
-              <a href="https://freeonlinetools203.com/blog.html" style="color:#94A3B8;text-decoration:none;display:block;padding:4px 0;">Blog</a>
-            </div>
-            <div>
-              <h4>Legal Pages</h4>
-              <a href="https://freeonlinetools203.com/privacy-policy.html" style="color:#94A3B8;text-decoration:none;display:block;padding:4px 0;">Privacy Policy</a>
-              <a href="https://freeonlinetools203.com/terms-conditions.html" style="color:#94A3B8;text-decoration:none;display:block;padding:4px 0;">Terms &amp; Conditions</a>
-            </div>
-          </div>
-          <div style="border-top:1px solid #1E293B;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:0.8rem;color:#64748B;">
-            <span>© 2026 FreeOnlineTools203.com. All rights reserved.</span>
-            <span>240+ Free Online Tools • Fast • Easy • 100% Free</span>
-          </div>
+  // 4) All Tool Pages (240+ tools)
+  let foundCategoryKey = 'calculators';
+  let foundCategoryTitle = 'Calculators';
+  let toolDisplayName = document.title.split('—')[0].split('|')[0].trim() || "Tool";
+
+  if (typeof categoryPagesDB !== 'undefined') {
+    for (const [catKey, catObj] of Object.entries(categoryPagesDB)) {
+      const match = catObj.tools.find(t => currentPath && getUrl(t.name).toLowerCase().endsWith('/' + pathLower));
+      if (match) {
+        foundCategoryKey = catKey;
+        foundCategoryTitle = catObj.title;
+        toolDisplayName = match.name;
+        try {
+          let recent = JSON.parse(localStorage.getItem('fotRecentTools') || '[]');
+          recent = recent.filter(n => n !== match.name);
+          recent.unshift(match.name);
+          localStorage.setItem('fotRecentTools', JSON.stringify(recent.slice(0, 6)));
+        } catch (e) {}
+        break;
+      }
+    }
+  }
+
+  // Breadcrumb bar on tool pages
+  if (!document.querySelector('.fot-breadcrumbs')) {
+    const breadcrumbHtml = `
+      <div class="fot-breadcrumbs" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0;padding:12px 0;font-size:0.86rem;font-family:'Inter',sans-serif;">
+        <div style="max-width:1320px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#475569;font-weight:600;">
+          <a href="${base}/?category=${foundCategoryKey}" onclick="return fotGoBack(event, this.href)" style="display:inline-flex;align-items:center;gap:6px;background:#FACC15;color:#1E293B;text-decoration:none;padding:6px 16px;border-radius:999px;font-weight:800;font-size:0.82rem;box-shadow:0 2px 6px rgba(250,204,21,0.45);">← Back</a>
+          <a href="${base}/?category=${foundCategoryKey}" style="color:#2563EB;text-decoration:none;">${foundCategoryTitle}</a> › 
+          <span style="color:#0F172A;">${toolDisplayName}</span>
         </div>
-      </footer>`;
-    document.body.insertAdjacentHTML('beforeend', unifiedFooter);
+      </div>`;
+    const topbar = document.getElementById('fotSubHeader') || document.querySelector('header');
+    if (topbar) topbar.insertAdjacentHTML('afterend', breadcrumbHtml);
+  }
+
+  // Related Tools section on tool pages
+  if (!document.querySelector('.fot-related-tools-section') && typeof categoryPagesDB !== 'undefined') {
+    const catData = categoryPagesDB[foundCategoryKey];
+    if (catData && catData.tools.length > 1) {
+      const related = catData.tools.filter(t => !getUrl(t.name).toLowerCase().endsWith('/' + pathLower)).slice(0, 4);
+      if (related.length > 0) {
+        const relatedHtml = `
+          <section class="fot-related-tools-section" style="max-width:1320px;margin:40px auto 50px;padding:0 24px;font-family:'Inter',sans-serif;">
+            <div style="background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 100%);border-radius:20px;padding:30px 24px;color:#FFF;box-shadow:0 12px 30px rgba(29,78,216,0.2);">
+              <div style="text-align:center;margin-bottom:22px;">
+                <h3 style="font-size:1.4rem;font-weight:900;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);padding:8px 24px;border-radius:999px;margin:0;">
+                  🔥 Related Tools in ${catData.title}
+                </h3>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;">
+                ${related.map(t => `
+                  <div style="background:#FFFFFF;color:#0F172A;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 18px rgba(0,0,0,0.1);">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                        <span style="font-size:1.5rem;">${catData.icon}</span>
+                        <h4 style="font-size:0.95rem;font-weight:800;color:#0F296E;line-height:1.2;margin:0;">${t.name}</h4>
+                      </div>
+                      <p style="font-size:0.78rem;color:#475569;margin-bottom:12px;line-height:1.4;">Fast &amp; accurate online browser tool for your daily needs.</p>
+                    </div>
+                    <a href="${getUrl(t.name)}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;padding:8px 12px;background:linear-gradient(135deg,#2563EB 0%,#1D4ED8 100%);color:#FFFFFF;border-radius:999px;font-size:0.82rem;font-weight:700;text-decoration:none;">Try Now →</a>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>`;
+        const footer = document.getElementById('fotUnifiedFooter') || document.querySelector('footer');
+        if (footer) footer.insertAdjacentHTML('beforebegin', relatedHtml);
+        else document.body.insertAdjacentHTML('beforeend', relatedHtml);
+      }
+    }
   }
 }
 
 // =========================================================================
-// UNIVERSAL HARDCODED FOOTER REMOVER (100% CLEANER FOR ALL TOOL PAGES)
+// 9. SINGLE UNIFIED FOOTER CONTROLLER (ALL PAGES: HOME, BLOGS, TOOLS, LEGAL)
 // =========================================================================
-document.addEventListener('DOMContentLoaded', function() {
-  const isHomepage = document.getElementById('fotHomepageView') !== null;
-  const isDynamicView = document.getElementById('fotDynamicViewArea') !== null;
-  
-  if (!isHomepage && !isDynamicView) {
-    // 1. Purane hardcoded footers ko dhoond kar foran hatao
-    const oldFooters = document.querySelectorAll('.simple-links-wrap, .age-calc-related-section');
-    oldFooters.forEach(el => el.remove());
-    
-    // 2. Agar koi aur purana footer ya container bach gaya ho toh use bhi uda do
-    const extraLegacyFooters = document.querySelectorAll('div > .container > style + div');
-    extraLegacyFooters.forEach(el => {
-      if (el.textContent && el.textContent.includes('Age Calculator Tools')) {
-        el.parentElement.remove();
-      }
-    });
-  }
-});
+function initUnifiedSiteFooter() {
+  const base = 'https://freeonlinetools203.com';
 
-// =========================================================================
-// UNIVERSAL HARDCODED FOOTER REMOVER (100% CLEANER FOR ALL TOOL PAGES)
-// =========================================================================
-document.addEventListener('DOMContentLoaded', function() {
-  const isHomepage = document.getElementById('fotHomepageView') !== null;
-  const isDynamicView = document.getElementById('fotDynamicViewArea') !== null;
-  
-  if (!isHomepage && !isDynamicView) {
-    // 1. Purane hardcoded footers ko dhoond kar foran hatao
-    const oldFooters = document.querySelectorAll('.simple-links-wrap, .age-calc-related-section');
-    oldFooters.forEach(el => el.remove());
-    
-    // 2. Agar koi aur purana footer ya container bach gaya ho toh use bhi uda do
-    const extraLegacyFooters = document.querySelectorAll('div > .container > style + div');
-    extraLegacyFooters.forEach(el => {
-      if (el.textContent && el.textContent.includes('Age Calculator Tools')) {
-        el.parentElement.remove();
-      }
-    });
-  }
-});
-
-// =========================================================================
-// OLD CATEGORY FOOTERS REMOVER (ALL TOOL PAGES)
-// Purane hardcoded footers (Age, Colors, Wheel, Basic, etc.) hat jayenge.
-// Naya "Related Tools" (.fot-related-tools-section) aur .fot-footer rahenge.
-// =========================================================================
-(function removeOldCategoryFooters() {
-  function isToolPage() {
-    return !document.getElementById('fotHomepageView') &&
-           !document.getElementById('fotDynamicViewArea');
-  }
-
-  const KEEP = '.fot-related-tools-section, .fot-footer, .fot-breadcrumbs, .fot-topbar';
-  const isProtected = el => !el || el.matches(KEEP) || el.closest(KEEP) || el.querySelector(KEEP);
-
-  function removeEl(el) {
-    if (!el || !el.parentElement || isProtected(el)) return;
-    const parent = el.parentElement;
-    el.remove();
-    // Agar wrapper .container khali reh gaya ho to use bhi hatao
-    if (parent !== document.body && parent.classList.contains('container') &&
-        !parent.textContent.trim() && !parent.querySelector('canvas,input,button,select,textarea,iframe,img')) {
-      parent.remove();
-    }
-  }
-
-  function run() {
-    if (!isToolPage() || !document.body) return;
-
-    // 1) Comment markers: <!-- ... FOOTER START --> ... <!-- ... FOOTER END -->
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_COMMENT);
-    const starts = [];
-    while (walker.nextNode()) {
-      if (/FOOTER\s+START/i.test(walker.currentNode.nodeValue)) starts.push(walker.currentNode);
-    }
-    starts.forEach(startNode => {
-      const toRemove = [];
-      let n = startNode.nextSibling, closed = false;
-      while (n) {
-        if (n.nodeType === 8 && /FOOTER\s+END/i.test(n.nodeValue)) { closed = true; break; }
-        toRemove.push(n);
-        n = n.nextSibling;
-      }
-      if (!closed) return;
-      if (toRemove.some(x => x.nodeType === 1 && isProtected(x))) return;
-      const endNode = n;
-      toRemove.forEach(x => x.remove());
-      startNode.remove();
-      if (endNode) endNode.remove();
-    });
-
-    // 2) Class based: simple-links-wrap, xxx-related-section (age-calc, clr, etc.)
-    document.querySelectorAll('.simple-links-wrap, [class$="-related-section"], [class*="-related-section "]')
-      .forEach(removeEl);
-
-    // 3) Text based: "Total 41 ... Tools" + "Page 1 of 6" wala box (kisi bhi prefix ke sath)
-    const totalRe = /Total\s+\d+\s+[^\n]{0,40}?Tools/i;
-    const pageRe  = /Page\s+\d+\s+of\s+\d+/i;
-    const cands = Array.from(document.querySelectorAll('div, section, aside')).filter(el => {
-      if (isProtected(el) || el.querySelector('footer, nav, header')) return false;
-      const t = el.textContent || '';
-      return totalRe.test(t) && pageRe.test(t);
-    });
-    cands.filter(el => !cands.some(o => o !== el && el.contains(o))).forEach(box => {
-      let prev = box.previousElementSibling;
-      while (prev && (prev.textContent || '').length < 200 &&
-             /Click any|interactive (spinners|tools)/i.test(prev.textContent)) {
-        const r = prev; prev = prev.previousElementSibling; r.remove();
-      }
-      removeEl(box);
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    run();
-    let tries = 0;
-    const timer = setInterval(function () { run(); if (++tries >= 10) clearInterval(timer); }, 500);
-    new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+  // Purane aur extra footers ko safai se hatao taake har page par sirf #fotUnifiedFooter rahe
+  document.querySelectorAll('footer').forEach(f => {
+    if (f.id !== 'fotUnifiedFooter') f.remove();
   });
-})();
+  document.querySelectorAll('.simple-links-wrap, .age-calc-related-section, .fot-pro-footer').forEach(el => el.remove());
 
-// Public API (sirf wahi jo doosre pages ko chahiye)
-// Back button: agar visitor isi site ke kisi page se aaya hai to pichhle page par, warna fallback par
-window.fotGoBack = function (e, fallback) {
+  if (document.getElementById('fotUnifiedFooter')) return;
+
+  var ICON = {
+      'calculators': 'data:image/webp;base64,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',
+      'pdf-tools':   'data:image/webp;base64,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',
+      'image-tools': 'data:image/webp;base64,UklGRpgEAABXRUJQVlA4WAoAAAAQAAAANwAAMQAAQUxQSHAAAAABYNtItpPDl/T1G0SEZJRBObYRf5e/bzKkiDCQts3CNbwaUABuXGRoGR1QoEDTnzJ29g2Kspull5bjK81diUE3ZYy3Bvj7pczxvf2kTwF8mg4yxMhDwTDc/cbk81+H65Fw/ROut8L1XbieDNevwXoZVlA4IAIEAABQFQCdASo4ADIAPlUijkUjoiEWCV8wOAVEtgBOmXHA99r/Df8jPlep79N+8fFNGb7GfyX2q9oDxQP8N6Lv6ze+PzHfsB/sf8d7tfSAfz3/QdY96AHlh+yj+zP7he0ATPX7RitJ1W0Jbahz7DXFHDG6Qn+dt861t5Hd5/NRCySgt2pWwlPlT2uzRWCrzSfo90k6TJ8SiedCtD9ikTuGMQYYUMUU6uxkjbyQDABbJ7nvQT65wAD+/KJu/aP8oweOz/Jpz+q/rBkSaPvL/GGYsKGJZ1PVXyMugeQ0l2dd08KP1+/ZWPM8PAdBn1Nn8d3/5xY+B8v8uOrkJYNFYYNJC97H/70Kw5cuQ7Jr9Or6MTbjiypIMNLMv4KklOyxgSYecJP2L+9B1t4YwXqRROPg5MxdGF38sr3nO+hKTpRVA5ttkiGEb5K6HVnB7BKBEL1Ml7mBOLl5NlHo38O2u7cPneLxhiN8vhCMqANOTqUKlPjBg9P3AcYwkk2qld/3kuXeRK8Ktb3vKFu/EnHfGzgvKDb9Evbq6mUY/9WiCWzYZpS0y8H8uoc5bmAcvpfkVvsTR3t+HrlxwhmIMsqob+xK/1+s5yRP7JEYnBximpo4C9NGlncFhK5IuivDXHM3aUsPJIOuayDmFQLiRsco9VP0qgqlTTFVgu/mv9t2iIvjP0Fwkkzfy3CP+FMJzsb5jcqhzB3rLmAIt4hJGrl+SXQWhq9JA6Y+RbWjTwnC+uHVvoHyvqdkQ9f7ecaMZOmCHFY1BPAwwSRDaNmzKS2SY7knlBZofyM0grSvzg8Xhsyeg/1azItnb49X3oAs4Kn+LdvH9r656La1IbfK1chye83FCxiLusV9c6+2WmZt0XjDHo0e/9uH55eKLTU5XWy3Gz+EypwTUav3f/gfsA7TRQ/GbxpaGHAOCLb+QJxjI31BFIk0tCh5y/YL+yjvPGfVEdUJ5c+bIL3QmSAtCr344iui0T61Q2JqxQN+HaLTuKV/KwIcNdfT7ex5Cjv/z0mnyns6GY1zvD/8pqjcjPD1TsHuCCnxTK9W/f5DJLYnzn4SCLFNKznxZV2vldQp32908b1XnnUNXYxSQ/A502Me9XHnguyx9eKnRUIU2JAKKcBcvYL+uHe5mMjDrVXuE5CNx53eX/YCxqVo3/scmregWAK536VmdzgGo6n+P/7N+ZHrRLSODwcuEs7kI7iX+9e1zq2cNu+//Cw2C8TWIADhjnP3eZ9Yrkf/v5zUBiXYdBi4DI29lIer7YtK3zixvv/8FXJktfLLPHUl0Mi0CF/sGeoViwPjSjCAuUMl2PqJzMmTHklm5/LfG1tMnX5nCmbhSVk1Q9D6sAs+yJfpME4zRb/SYGgAAAA=',
+      'youtube-tools': 'data:image/webp;base64,UklGRjoFAABXRUJQVlA4WAoAAAAQAAAANwAAKAAAQUxQSPMBAAAB7+SgjSRHelffJ/6QL2CIiHxBErKOOHK+vy2rDghZBcEnPiwhIXOO3HLpf0hFmHMYzDCPCUVtGzEd9yx/wrcoRPR/AsxeGvSpIcgIOba2rW30vN8veZiZmXkH0zJPl3UOdTMVl6mGmcEQkvT/34BD+jcQERMAIAeWLl64pFMWtnhBYe6pKgvrhGCywlT3vw7q7qBfN0AgMlSw9tSebSsWBQsWJJMQs/Y4Nfg9OflmzyJi0n/O6pNnzjBTZ1qfiRBDb4xc3In/x7KDG/GEhom5dnAc1/bTB5aANFiw0F2irZZqOssK9GO0ThItlplPfuunB8+M1kuvXnD/N+13691l4zJvn1iyYOGuggxTWLpiJTk6W5YtRRmILYtEnmVsMmlilYUT5XgGoECWwjxlASHmAsqk9lymLGRSd4pMuosWZlIt6qAsrCydLMOCYj5c80Aw8hyklIVNfWsaz8Dpfe9VZNHtvu15BvDpV/fqZmufmqdUI8dQ2zx8SDRnjmfAj0CzdmuZ2oZGMRFX4a3y1HnXBTfWLMeiNCPNwkE+TO4q399DEZz6I8asfZgY6qD/Up3Si8coMfTLzTtbF4WgYIUFBWQyEER3kicjxXowUVXjsfdeWGSoAd9kmC0wK0srg6soLAQ3b2KsqsmkqbGCFDoGWAMAAFZQOCAgAwAAMBIAnQEqOAApAD5VJI9Eo6Ihlqs1JDgFRLYATplZ+2PevyV/DP5LKk/Y/wBwfBYuTP23dr7bW+Jn+wHvIeiLzqupj9DPyzP1N+GT9yPRwKZp5J/o32AP1V30AI/Z3bdiJ+0tgUcs9rO7uHGiHDl2x3HxLNHQAeRZHFNsTeDDxaLIeWE1Za11JkjXz4K0KfRpdCKPe9/ApqCmAAD+4ec2tk8XmgM29qGWWKD98Au5/k2rHT8FFcwUGWKwUa7DX/1POkdYhoe3G6iY07y3eTGMtmx/dtOyqFhwKDk2fwMpctI7c0y/7TftWRNhG19UR7/shP+S+ijmCG1jdNk1jXzdRlPf6jgrtzch+9YRL7R1iH/XDeoirYPt9SEIjU1kdfbUpQhBSRqhjeHu/un1/4vJIsP3/ycrpGPJh3nKJ/QErmyD9LgyNRmGfia/qJpvCORgPk/EtqBDf3Cgm5qjOX5OWF3H3Hxzl3ic/RaW37gj+v+182xvjbnSd7VPRkl3Z43Vih1TiafWQjHcQfeawhI/j0+sSsPKq7pGGRDKCF9fxV68wNQY+hME59T6MzHbYJ+bWUndDHWHvjsnyJ0zXQ76BGWnZ3yzXr/SLupEDXZxxiWZdjZ0CAW0Fp6TeBcJUp5c+5zVKBsXl+MitIMabUoMi+6tF66PPQvFzCcKK6u+UXoI82erZEPQXI99r+w24kOnLJrp/ws7+3y9MfzriVzpkUekSGKvH3qLQhW+z5WY+t+x+tcOo0NXK0FywedgzA0Oy6dgDF/5AHJ+BV8wstlAxUwIt4vIMlH/25TR8KHbeR47zWy1EauYbNoQzmuFuWruz/bP2T5rH7nXqTIDgoxcthFw8XJQOVun+T0VHiUK4/q7MH7LD9nmuPvZaxlPhrTJQl199X6uBnGEmre+inrtRssgPSefkTOeXrnPOCYlpKrVwcemxKcDVeruTzWo9YZ2b/nh82BpO5EKYyQTR4BM2U5AZ48eDUT5IcDYn9wxUNs7Et9YWumSDpH8r5aXW4llqpqMc/sOO/Xg1l7EpKUGA9OFk2C/Qlkmr99OGGgAAAA=',
+      'spin-the-wheel': 'data:image/webp;base64,UklGRpgEAABXRUJQVlA4WAoAAAAQAAAANwAAMQAAQUxQSHAAAAABYNtItpPDl/T1G0SEZJRBObYRf5e/bzKkiDCQts3CNbwaUABuXGRoGR1QoEDTnzJ29g2Kspull5bjK81diUE3ZYy3Bvj7pczxvf2kTwF8mg4yxMhDwTDc/cbk81+H65Fw/ROut8L1XbieDNevwXoZVlA4IAIEAABQFQCdASo4ADIAPlUijkUjoiEWCV8wOAVEtgBOmXHA99r/Df8jPlep79N+8fFNGb7GfyX2q9oDxQP8N6Lv6ze+PzHfsB/sf8d7tfSAfz3/QdY96AHlh+yj+zP7he0ATPX7RitJ1W0Jbahz7DXFHDG6Qn+dt861t5Hd5/NRCySgt2pWwlPlT2uzRWCrzSfo90k6TJ8SiedCtD9ikTuGMQYYUMUU6uxkjbyQDABbJ7nvQT65wAD+/KJu/aP8oweOz/Jpz+q/rBkSaPvL/GGYsKGJZ1PVXyMugeQ0l2dd08KP1+/ZWPM8PAdBn1Nn8d3/5xY+B8v8uOrkJYNFYYNJC97H/70Kw5cuQ7Jr9Or6MTbjiypIMNLMv4KklOyxgSYecJP2L+9B1t4YwXqRROPg5MxdGF38sr3nO+hKTpRVA5ttkiGEb5K6HVnB7BKBEL1Ml7mBOLl5NlHo38O2u7cPneLxhiN8vhCMqANOTqUKlPjBg9P3AcYwkk2qld/3kuXeRK8Ktb3vKFu/EnHfGzgvKDb9Evbq6mUY/9WiCWzYZpS0y8H8uoc5bmAcvpfkVvsTR3t+HrlxwhmIMsqob+xK/1+s5yRP7JEYnBximpo4C9NGlncFhK5IuivDXHM3aUsPJIOuayDmFQLiRsco9VP0qgqlTTFVgu/mv9t2iIvjP0Fwkkzfy3CP+FMJzsb5jcqhzB3rLmAIt4hJGrl+SXQWhq9JA6Y+RbWjTwnC+uHVvoHyvqdkQ9f7ecaMZOmCHFY1BPAwwSRDaNmzKS2SY7knlBZofyM0grSvzg8Xhsyeg/1azItnb49X3oAs4Kn+LdvH9r656La1IbfK1chye83FCxiLusV9c6+2WmZt0XjDHo0e/9uH55eKLTU5XWy3Gz+EypwTUav3f/gfsA7TRQ/GbxpaGHAOCLb+QJxjI31BFIk0tCh5y/YL+yjvPGfVEdUJ5c+bIL3QmSAtCr344iui0T61Q2JqxQN+HaLTuKV/KwIcNdfT7ex5Cjv/z0mnyns6GY1zvD/8pqjcjPD1TsHuCCnxTK9W/f5DJLYnzn4SCLFNKznxZV2vldQp32908b1XnnUNXYxSQ/A502Me9XHnguyx9eKnRUIU2JAKKcBcvYL+uHe5mMjDrVXuE5CNx53eX/YCxqVo3/scmregWAK536VmdzgGo6n+P/7N+ZHrRLSODwcuEs7kI7iX+9e1zq2cNu+//Cw2C8TWIADhjnP3eZ9Yrkf/v5zUBiXYdBi4DI29lIer7YtK3zixvv/8FXJktfLLPHUl0Mi0CF/sGeoViwPjSjCAuUMl2PqJzMmTHklm5/LfG1tMnX5nCmbhSVk1Q9D6sAs+yJfpME4zRb/SYGgAAAA='
+    };
+
+  const CHECK = '<svg class="fx-chk" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4F8CFF"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const socials = [
+    { href: 'https://www.facebook.com/ZainUddin183/', bg: '#1877F2', label: 'Facebook', svg: '<path fill="#fff" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>' },
+    { href: 'https://www.instagram.com/freeonlinetools203', bg: '#E1306C', label: 'Instagram', svg: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/>' },
+    { href: 'https://www.youtube.com/@freeonlinetools203', bg: '#FF0000', label: 'YouTube', svg: '<path d="M22.5 6.4a2.8 2.8 0 0 0-1.9-2C18.9 4 12 4 12 4s-6.9 0-8.6.5a2.8 2.8 0 0 0-1.9 2A29 29 0 0 0 1 11.8a29 29 0 0 0 .5 5.3A2.8 2.8 0 0 0 3.4 19c1.7.5 8.6.5 8.6.5s6.9 0 8.6-.5a2.8 2.8 0 0 0 1.9-2 29 29 0 0 0 .5-5.2 29 29 0 0 0-.5-5.4z" fill="none" stroke="#fff" stroke-width="1.8"/><polygon points="9.75 15 15.5 11.8 9.75 8.5" fill="#fff"/>' }
+  ];
+
+  const socialHtml = socials.map(s =>
+    `<a class="fx-soc" style="background:${s.bg};box-shadow:0 0 12px ${s.bg}66" href="${s.href}" target="_blank" rel="noopener noreferrer" aria-label="${s.label}"><svg viewBox="0 0 24 24" width="18" height="18">${s.svg}</svg></a>`
+  ).join('');
+
+  const li = (href, text) => `<li>${CHECK}<a href="${href}">${text}</a></li>`;
+  const cat = (href, key, text) => `<li><img src="${ICON[key]}" alt="" width="24" height="24"><a href="${href}">${text}</a></li>`;
+
+  const footerCss = `
+#fotUnifiedFooter{display:block !important;visibility:visible !important;opacity:1 !important;height:auto !important;position:relative;overflow:hidden;color:#fff;font-family:"Inter","Segoe UI",Arial,sans-serif;margin-top:36px;clear:both;background:radial-gradient(circle at 88% 8%,rgba(70,130,255,.35),transparent 42%),linear-gradient(135deg,#041a52 0%,#0a2a7a 55%,#0b3bb0 100%)}
+#fotUnifiedFooter *{box-sizing:border-box}
+#fotUnifiedFooter .fx-stripe{height:4px;background:linear-gradient(90deg,#F59E0B,#FFD21F,#F59E0B)}
+#fotUnifiedFooter .fx-shape{position:absolute;right:-60px;top:4px;width:420px;height:240px;background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,0));clip-path:polygon(30% 0,100% 0,100% 100%,0 70%);pointer-events:none}
+#fotUnifiedFooter .fx-in{position:relative;max-width:1180px;margin:0 auto;padding:28px 20px 16px}
+#fotUnifiedFooter .fx-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;align-items:start}
+#fotUnifiedFooter h4{margin:2px 0 12px;font-size:1.05rem;font-weight:700;color:#fff}
+#fotUnifiedFooter ul{list-style:none;margin:0;padding:0}
+#fotUnifiedFooter li{display:flex;align-items:center;gap:9px;margin:0 0 8px}
+#fotUnifiedFooter li a,#fotUnifiedFooter .fx-links a{color:#e2e8f0;text-decoration:none;font-size:0.9rem;font-weight:500;transition:color .2s}
+#fotUnifiedFooter li a:hover,#fotUnifiedFooter .fx-links a:hover{color:#FFD21F}
+#fotUnifiedFooter .fx-chk,#fotUnifiedFooter li img{flex:none}
+#fotUnifiedFooter .fx-logo{display:inline-block;margin-bottom:6px}
+#fotUnifiedFooter .fx-logo img{display:block;width:54px;height:auto}
+#fotUnifiedFooter .fx-name{display:block;color:#fff;font-weight:800;font-size:1.25rem;line-height:1.2;text-decoration:none;margin-bottom:5px}
+#fotUnifiedFooter .fx-tag{margin:0 0 12px;color:#dbeafe;font-size:0.86rem}
+#fotUnifiedFooter .fx-aff{margin:12px 0 0;color:#93c5fd;font-size:0.76rem;line-height:1.4}
+#fotUnifiedFooter .fx-socials{display:flex;gap:10px;flex-wrap:wrap}
+#fotUnifiedFooter .fx-soc{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;transition:transform .2s}
+#fotUnifiedFooter .fx-soc:hover{transform:translateY(-2px)}
+#fotUnifiedFooter .fx-bar{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.84rem;color:#cbd5e1}
+#fotUnifiedFooter .fx-links{display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:860px){#fotUnifiedFooter .fx-grid{grid-template-columns:1fr 1fr;gap:20px}#fotUnifiedFooter .fx-brand{grid-column:1/-1}}
+@media (max-width:520px){#fotUnifiedFooter .fx-in{padding:22px 16px 14px}#fotUnifiedFooter .fx-grid{grid-template-columns:1fr;gap:18px}#fotUnifiedFooter .fx-bar{flex-direction:column;align-items:flex-start;gap:8px}}`;
+
+  const footerHtml = `
+<div class="fx-stripe"></div><div class="fx-shape"></div>
+<div class="fx-in">
+  <div class="fx-grid">
+    <div class="fx-brand">
+      <a href="${base}/" class="fx-logo"><img src="${base}/footer-logo.png" alt="FreeOnlineTools203.com" width="56" height="48" onerror="this.style.display='none'"></a>
+      <a href="${base}/" class="fx-name">FreeOnlineTools203.com</a>
+      <p class="fx-tag">240+ Free Online Tools • Fast • Easy • 100% Free</p>
+      <div class="fx-socials">${socialHtml}</div>
+      <p class="fx-aff">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        ${li(base + '/about.html', 'About Us')}
+        ${li(base + '/founder.html', 'Founder')}
+        ${li(base + '/contact.html', 'Contact')}
+        ${li(base + '/privacy-policy.html', 'Privacy Policy')}
+        ${li(base + '/terms-conditions.html', 'Terms &amp; Conditions')}
+        ${li(base + '/disclaimer.html', 'Disclaimer')}
+        ${li(base + '/blog.html', 'Blog')}
+      </ul>
+    </div>
+    <div>
+      <h4>Popular Categories</h4>
+      <ul>
+        ${cat(base + '/?category=calculators', 'calculators', 'Calculators')}
+        ${cat(base + '/?category=pdf-tools', 'pdf-tools', 'PDF Tools')}
+        ${cat(base + '/?category=image-tools', 'image-tools', 'Image Tools')}
+        ${cat(base + '/?category=youtube-tools', 'youtube-tools', 'YouTube Tools')}
+        ${cat(base + '/?category=random-fun', 'spin-the-wheel', 'Spin The Wheel')}
+      </ul>
+    </div>
+  </div>
+  <div class="fx-bar">
+    <span>© 2026 FreeOnlineTools203.com. All rights reserved.</span>
+    <span class="fx-links">
+      <a href="${base}/cookie-policy.html">Cookie Policy</a>
+      <a href="${base}/sitemap.xml">Sitemap</a>
+    </span>
+  </div>
+</div>`;
+
+  if (!document.getElementById('fotUnifiedFooterStyle')) {
+    const st = document.createElement('style');
+    st.id = 'fotUnifiedFooterStyle';
+    st.textContent = footerCss;
+    document.head.appendChild(st);
+  }
+
+  const footerEl = document.createElement('footer');
+  footerEl.id = 'fotUnifiedFooter';
+  footerEl.className = 'fot-footer';
+  footerEl.innerHTML = footerHtml;
+  document.body.appendChild(footerEl);
+}
+
+// =========================================================================
+// 10. EXECUTE UNIFIED HEADER, SUB-PAGE ENHANCEMENTS & FOOTER CLEANLY
+// =========================================================================
+function bootUnifiedLayout() {
+  initUnifiedSiteHeader();
+  initUnifiedSiteFooter();
+  enhanceSubPages();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootUnifiedLayout);
+} else {
+  bootUnifiedLayout();
+}
+
+// Back button helper
+window.fotGoBack = function(e, fallback) {
   try {
     if (document.referrer && document.referrer.indexOf(location.hostname) !== -1 && history.length > 1) {
       e.preventDefault();
@@ -1524,317 +1550,47 @@ window.fotGoBack = function (e, fallback) {
   } catch (err) {}
   return true;
 };
+
+// Hash navigation history guard for tool pages
+(function() {
+  const path = window.location.pathname || '';
+  const isToolPage =
+    path.indexOf('/founder') === -1 &&
+    path.indexOf('/blog') === -1 &&
+    path.indexOf('/contact') === -1 &&
+    path.indexOf('/about') === -1 &&
+    path.indexOf('/privacy') === -1 &&
+    path.indexOf('/terms') === -1 &&
+    path.indexOf('/disclaimer') === -1 &&
+    path !== '/' &&
+    path !== '/index.html';
+
+  if (!isToolPage) return;
+
+  if (window.location.hash) {
+    try {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (e) {}
+  }
+
+  document.addEventListener('click', function(ev) {
+    const link = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (href && href.length > 1) {
+      setTimeout(function() {
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search + href);
+        } catch (e) {}
+      }, 0);
+    }
+  }, true);
+})();
+
 window.toolUrlMap = toolUrlMap;
 window.categoryPagesDB = categoryPagesDB;
 window.getUrl = getUrl;
 })();
-
-/* ==================== SHARED PROFESSIONAL FOOTER ==================== */
-(function fotUnifiedFooter() {
-  try {
-    if (window.__fotUnifiedFooterLoaded) return;
-    window.__fotUnifiedFooterLoaded = true;
-
-    var base = 'https://freeonlinetools203.com';
-
-   var css = [
-      '#fotUnifiedFooter{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;zoom:1!important;transform:none!important;font-size:16px!important;position:relative!important;z-index:10!important;overflow:hidden!important;clear:both;margin-top:36px;background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 55%,#0F296E 100%);color:#E2E8F0;border-top:3px solid #FBBF24;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}',
-      '#fotUnifiedFooter *{box-sizing:border-box}',
-      '#fotUnifiedFooter .fx-stripe{height:4px;background:linear-gradient(90deg,#F59E0B,#FBBF24,#F59E0B)}',
-      '#fotUnifiedFooter .fx-shape{display:none}',
-      '#fotUnifiedFooter .fx-in{width:100%;max-width:1180px;margin:0 auto;padding:32px 24px 18px}',
-      '#fotUnifiedFooter .fx-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;align-items:start}',
-      '#fotUnifiedFooter h4{color:#fff;font-size:18px!important;font-weight:800;margin:0 0 14px;line-height:1.3}',
-      '#fotUnifiedFooter ul{list-style:none;padding:0;margin:0}',
-      '#fotUnifiedFooter li{display:flex;align-items:center;gap:10px;margin:0 0 10px}',
-      '#fotUnifiedFooter li a{color:#CBD5E1;text-decoration:none;font-size:15px!important;font-weight:500;line-height:1.4;transition:color .25s ease,transform .2s ease;display:inline-block}',
-      '#fotUnifiedFooter li a:hover{color:#FBBF24;transform:translateX(3px)}',
-      '#fotUnifiedFooter .fx-chk,#fotUnifiedFooter li img{flex:none}',
-      '#fotUnifiedFooter .fx-logo{display:inline-block;margin-bottom:8px}',
-      '#fotUnifiedFooter .fx-logo img{display:block;width:60px!important;height:auto}',
-      '#fotUnifiedFooter .fx-name{display:block;color:#fff;font-weight:900;font-size:22px!important;line-height:1.25;text-decoration:none;margin-bottom:6px}',
-      '#fotUnifiedFooter .fx-tag{font-size:14px!important;color:#CBD5E1;line-height:1.5;margin:0 0 14px}',
-      '#fotUnifiedFooter .fx-socials{display:flex;gap:10px;flex-wrap:wrap}',
-      '#fotUnifiedFooter .fx-soc{width:38px;height:38px;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:all .25s ease;border:1px solid rgba(255,255,255,.18)}',
-      '#fotUnifiedFooter .fx-soc:hover{background:#2563EB;transform:translateY(-2px)}',
-      '#fotUnifiedFooter .fx-bar{border-top:1px solid rgba(255,255,255,.16);margin-top:20px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:14px!important;color:#94A3B8}',
-      '#fotUnifiedFooter .fx-links{display:flex;gap:18px;flex-wrap:wrap}',
-      '#fotUnifiedFooter .fx-links a{color:#94A3B8;text-decoration:none;font-size:14px!important}',
-      '#fotUnifiedFooter .fx-links a:hover{color:#fff}',
-      '@media(max-width:860px){#fotUnifiedFooter .fx-grid{grid-template-columns:1fr 1fr;gap:24px}#fotUnifiedFooter .fx-brand{grid-column:1/-1}}',
-      '@media(max-width:560px){#fotUnifiedFooter .fx-in{padding:24px 18px 14px}#fotUnifiedFooter .fx-grid{grid-template-columns:1fr;gap:20px}#fotUnifiedFooter .fx-bar{flex-direction:column;align-items:flex-start;gap:8px}}'
-    ].join('\n');
-
-    var html =
-      '<div class="fot-footer-container">' +
-        '<div class="fot-footer-col brand-col">' +
-          '<div class="fot-footer-logo"><span class="fot-logo-icon">🧰</span><h3>FreeOnlineTools203.com</h3></div>' +
-          '<p class="fot-footer-desc">Useful online tools for everyday tasks. Simple to use, fast to access, and designed to help you save time.</p>' +
-          '<div class="fot-social-links">' +
-            '<a href="https://www.facebook.com/ZainUddin183/" class="fot-social-btn" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">f</a>' +
-            '<a href="https://instagram.com/freeonlinetools203" class="fot-social-btn" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">◎</a>' +
-            '<a href="https://tiktok.com/@freeonlinetools203" class="fot-social-btn" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer">♪</a>' +
-            '<a href="https://youtube.com/@freeonlinetools203" class="fot-social-btn" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer">▶</a>' +
-          '</div>' +
-          '<p class="fot-affiliate-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>' +
-        '</div>' +
-        '<div class="fot-footer-col"><h4>Company</h4><ul class="fot-footer-links">' +
-          '<li><a href="' + base + '/about.html">About Us</a></li>' +
-          '<li><a href="' + base + '/contact.html">Contact</a></li>' +
-          '<li><a href="' + base + '/privacy-policy.html">Privacy Policy</a></li>' +
-          '<li><a href="' + base + '/terms-conditions.html">Terms &amp; Conditions</a></li>' +
-          '<li><a href="' + base + '/blog.html">Blog</a></li>' +
-        '</ul></div>' +
-        '<div class="fot-footer-col"><h4>Popular Categories</h4><ul class="fot-footer-links">' +
-          '<li><a href="' + base + '/?category=calculators">Calculators</a></li>' +
-          '<li><a href="' + base + '/?category=pdf-tools">PDF Tools</a></li>' +
-          '<li><a href="' + base + '/?category=image-tools">Image Tools</a></li>' +
-          '<li><a href="' + base + '/?category=youtube-tools">YouTube Tools</a></li>' +
-          '<li><a href="' + base + '/?category=seo-tools">SEO Tools</a></li>' +
-        '</ul></div>' +
-        '<div class="fot-footer-col"><h4>Stay Connected</h4>' +
-          '<p class="newsletter-sub">Follow our channel for website updates, useful tips, and new tool announcements.</p>' +
-          '<a class="fot-follow-link" href="https://www.youtube.com/@freeonlinetools203" target="_blank" rel="noopener noreferrer">▶ &nbsp; Visit YouTube Channel</a>' +
-        '</div>' +
-      '</div>' +
-      '<div class="fot-footer-bottom"><div class="bottom-container">' +
-        '<span class="copyright-text">&copy; 2026 FreeOnlineTools203.com. All rights reserved.</span>' +
-        '<div class="bottom-policies"><a href="' + base + '/privacy-policy.html">Privacy Policy</a><a href="' + base + '/sitemap.html">Sitemap</a></div>' +
-      '</div></div>';
-
-    function removeOldFooters() {
-      document.querySelectorAll('footer').forEach(function (f) {
-        if (f.id === 'fotUnifiedFooter') return;
-        var isOldSiteFooter = f.classList.contains('fot-footer') ||
-          f.parentElement === document.body ||
-          /FreeOnlineTools203|all rights reserved/i.test(f.textContent || '');
-        if (isOldSiteFooter) f.remove();
-      });
-      document.querySelectorAll('.simple-links-wrap, .age-calc-related-section').forEach(function (el) {
-        el.remove();
-      });
-    }
-
-    function buildFooter() {
-      if (!document.getElementById('fotUnifiedFooterStyle')) {
-        var style = document.createElement('style');
-        style.id = 'fotUnifiedFooterStyle';
-        style.textContent = css;
-        document.head.appendChild(style);
-      }
-      var footer = document.getElementById('fotUnifiedFooter');
-      if (!footer) {
-        footer = document.createElement('footer');
-        footer.id = 'fotUnifiedFooter';
-        footer.className = 'fot-footer';
-      }
-      footer.innerHTML = html;
-      removeOldFooters();
-      document.body.appendChild(footer);
-    }
-
-    function startFooter() {
-      buildFooter();
-      var attempts = 0;
-      var timer = setInterval(function () {
-        removeOldFooters();
-        if (++attempts >= 10) clearInterval(timer);
-      }, 500);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startFooter);
-    } else {
-      startFooter();
-    }
-  } catch (error) {
-    /* Footer error should not stop the rest of the website. */
-  }
-})();
-
-/* =====================================================================
-   COMPACT FOOTER V2 + SOCIAL MEDIA + "Founder" menu link
-   Isay script.js ke bilkul aakhir me paste karein.
-   ===================================================================== */
-(function fotFooterV2() {
-  try {
-    if (window.__fotFooterV2Loaded) return;
-    window.__fotFooterV2Loaded = true;
-
-   var CFG = {
-      social: {
-        facebook:  'https://www.facebook.com/ZainUddin183/',
-        instagram: 'https://www.instagram.com/freeonlinetools203',
-        youtube:   'https://www.youtube.com/@freeonlinetools203'
-      }
-    };
-
-    var base = 'https://freeonlinetools203.com';
-    var ICON = {
-      'calculators': 'data:image/webp;base64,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',
-      'pdf-tools':   'data:image/webp;base64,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',
-      'image-tools': 'data:image/webp;base64,UklGRpgEAABXRUJQVlA4WAoAAAAQAAAANwAAMQAAQUxQSHAAAAABYNtItpPDl/T1G0SEZJRBObYRf5e/bzKkiDCQts3CNbwaUABuXGRoGR1QoEDTnzJ29g2Kspull5bjK81diUE3ZYy3Bvj7pczxvf2kTwF8mg4yxMhDwTDc/cbk81+H65Fw/ROut8L1XbieDNevwXoZVlA4IAIEAABQFQCdASo4ADIAPlUijkUjoiEWCV8wOAVEtgBOmXHA99r/Df8jPlep79N+8fFNGb7GfyX2q9oDxQP8N6Lv6ze+PzHfsB/sf8d7tfSAfz3/QdY96AHlh+yj+zP7he0ATPX7RitJ1W0Jbahz7DXFHDG6Qn+dt861t5Hd5/NRCySgt2pWwlPlT2uzRWCrzSfo90k6TJ8SiedCtD9ikTuGMQYYUMUU6uxkjbyQDABbJ7nvQT65wAD+/KJu/aP8oweOz/Jpz+q/rBkSaPvL/GGYsKGJZ1PVXyMugeQ0l2dd08KP1+/ZWPM8PAdBn1Nn8d3/5xY+B8v8uOrkJYNFYYNJC97H/70Kw5cuQ7Jr9Or6MTbjiypIMNLMv4KklOyxgSYecJP2L+9B1t4YwXqRROPg5MxdGF38sr3nO+hKTpRVA5ttkiGEb5K6HVnB7BKBEL1Ml7mBOLl5NlHo38O2u7cPneLxhiN8vhCMqANOTqUKlPjBg9P3AcYwkk2qld/3kuXeRK8Ktb3vKFu/EnHfGzgvKDb9Evbq6mUY/9WiCWzYZpS0y8H8uoc5bmAcvpfkVvsTR3t+HrlxwhmIMsqob+xK/1+s5yRP7JEYnBximpo4C9NGlncFhK5IuivDXHM3aUsPJIOuayDmFQLiRsco9VP0qgqlTTFVgu/mv9t2iIvjP0Fwkkzfy3CP+FMJzsb5jcqhzB3rLmAIt4hJGrl+SXQWhq9JA6Y+RbWjTwnC+uHVvoHyvqdkQ9f7ecaMZOmCHFY1BPAwwSRDaNmzKS2SY7knlBZofyM0grSvzg8Xhsyeg/1azItnb49X3oAs4Kn+LdvH9r656La1IbfK1chye83FCxiLusV9c6+2WmZt0XjDHo0e/9uH55eKLTU5XWy3Gz+EypwTUav3f/gfsA7TRQ/GbxpaGHAOCLb+QJxjI31BFIk0tCh5y/YL+yjvPGfVEdUJ5c+bIL3QmSAtCr344iui0T61Q2JqxQN+HaLTuKV/KwIcNdfT7ex5Cjv/z0mnyns6GY1zvD/8pqjcjPD1TsHuCCnxTK9W/f5DJLYnzn4SCLFNKznxZV2vldQp32908b1XnnUNXYxSQ/A502Me9XHnguyx9eKnRUIU2JAKKcBcvYL+uHe5mMjDrVXuE5CNx53eX/YCxqVo3/scmregWAK536VmdzgGo6n+P/7N+ZHrRLSODwcuEs7kI7iX+9e1zq2cNu+//Cw2C8TWIADhjnP3eZ9Yrkf/v5zUBiXYdBi4DI29lIer7YtK3zixvv/8FXJktfLLPHUl0Mi0CF/sGeoViwPjSjCAuUMl2PqJzMmTHklm5/LfG1tMnX5nCmbhSVk1Q9D6sAs+yJfpME4zRb/SYGgAAAA=',
-      'youtube-tools': 'data:image/webp;base64,UklGRjoFAABXRUJQVlA4WAoAAAAQAAAANwAAKAAAQUxQSPMBAAAB7+SgjSRHelffJ/6QL2CIiHxBErKOOHK+vy2rDghZBcEnPiwhIXOO3HLpf0hFmHMYzDCPCUVtGzEd9yx/wrcoRPR/AsxeGvSpIcgIOba2rW30vN8veZiZmXkH0zJPl3UOdTMVl6mGmcEQkvT/34BD+jcQERMAIAeWLl64pFMWtnhBYe6pKgvrhGCywlT3vw7q7qBfN0AgMlSw9tSebSsWBQsWJJMQs/Y4Nfg9OflmzyJi0n/O6pNnzjBTZ1qfiRBDb4xc3In/x7KDG/GEhom5dnAc1/bTB5aANFiw0F2irZZqOssK9GO0ThItlplPfuunB8+M1kuvXnD/N+13691l4zJvn1iyYOGuggxTWLpiJTk6W5YtRRmILYtEnmVsMmlilYUT5XgGoECWwjxlASHmAsqk9lymLGRSd4pMuosWZlIt6qAsrCydLMOCYj5c80Aw8hyklIVNfWsaz8Dpfe9VZNHtvu15BvDpV/fqZmufmqdUI8dQ2zx8SDRnjmfAj0CzdmuZ2oZGMRFX4a3y1HnXBTfWLMeiNCPNwkE+TO4q399DEZz6I8asfZgY6qD/Up3Si8coMfTLzTtbF4WgYIUFBWQyEER3kicjxXowUVXjsfdeWGSoAd9kmC0wK0srg6soLAQ3b2KsqsmkqbGCFDoGWAMAAFZQOCAgAwAAMBIAnQEqOAApAD5VJI9Eo6Ihlqs1JDgFRLYATplZ+2PevyV/DP5LKk/Y/wBwfBYuTP23dr7bW+Jn+wHvIeiLzqupj9DPyzP1N+GT9yPRwKZp5J/o32AP1V30AI/Z3bdiJ+0tgUcs9rO7uHGiHDl2x3HxLNHQAeRZHFNsTeDDxaLIeWE1Za11JkjXz4K0KfRpdCKPe9/ApqCmAAD+4ec2tk8XmgM29qGWWKD98Au5/k2rHT8FFcwUGWKwUa7DX/1POkdYhoe3G6iY07y3eTGMtmx/dtOyqFhwKDk2fwMpctI7c0y/7TftWRNhG19UR7/shP+S+ijmCG1jdNk1jXzdRlPf6jgrtzch+9YRL7R1iH/XDeoirYPt9SEIjU1kdfbUpQhBSRqhjeHu/un1/4vJIsP3/ycrpGPJh3nKJ/QErmyD9LgyNRmGfia/qJpvCORgPk/EtqBDf3Cgm5qjOX5OWF3H3Hxzl3ic/RaW37gj+v+182xvjbnSd7VPRkl3Z43Vih1TiafWQjHcQfeawhI/j0+sSsPKq7pGGRDKCF9fxV68wNQY+hME59T6MzHbYJ+bWUndDHWHvjsnyJ0zXQ76BGWnZ3yzXr/SLupEDXZxxiWZdjZ0CAW0Fp6TeBcJUp5c+5zVKBsXl+MitIMabUoMi+6tF66PPQvFzCcKK6u+UXoI82erZEPQXI99r+w24kOnLJrp/ws7+3y9MfzriVzpkUekSGKvH3qLQhW+z5WY+t+x+tcOo0NXK0FywedgzA0Oy6dgDF/5AHJ+BV8wstlAxUwIt4vIMlH/25TR8KHbeR47zWy1EauYbNoQzmuFuWruz/bP2T5rH7nXqTIDgoxcthFw8XJQOVun+T0VHiUK4/q7MH7LD9nmuPvZaxlPhrTJQl199X6uBnGEmre+inrtRssgPSefkTOeXrnPOCYlpKrVwcemxKcDVeruTzWo9YZ2b/nh82BpO5EKYyQTR4BM2U5AZ48eDUT5IcDYn9wxUNs7Et9YWumSDpH8r5aXW4llqpqMc/sOO/Xg1l7EpKUGA9OFk2C/Qlkmr99OGGgAAAA=',
-      'spin-the-wheel': 'data:image/webp;base64,UklGRpgEAABXRUJQVlA4WAoAAAAQAAAANwAAMQAAQUxQSHAAAAABYNtItpPDl/T1G0SEZJRBObYRf5e/bzKkiDCQts3CNbwaUABuXGRoGR1QoEDTnzJ29g2Kspull5bjK81diUE3ZYy3Bvj7pczxvf2kTwF8mg4yxMhDwTDc/cbk81+H65Fw/ROut8L1XbieDNevwXoZVlA4IAIEAABQFQCdASo4ADIAPlUijkUjoiEWCV8wOAVEtgBOmXHA99r/Df8jPlep79N+8fFNGb7GfyX2q9oDxQP8N6Lv6ze+PzHfsB/sf8d7tfSAfz3/QdY96AHlh+yj+zP7he0ATPX7RitJ1W0Jbahz7DXFHDG6Qn+dt861t5Hd5/NRCySgt2pWwlPlT2uzRWCrzSfo90k6TJ8SiedCtD9ikTuGMQYYUMUU6uxkjbyQDABbJ7nvQT65wAD+/KJu/aP8oweOz/Jpz+q/rBkSaPvL/GGYsKGJZ1PVXyMugeQ0l2dd08KP1+/ZWPM8PAdBn1Nn8d3/5xY+B8v8uOrkJYNFYYNJC97H/70Kw5cuQ7Jr9Or6MTbjiypIMNLMv4KklOyxgSYecJP2L+9B1t4YwXqRROPg5MxdGF38sr3nO+hKTpRVA5ttkiGEb5K6HVnB7BKBEL1Ml7mBOLl5NlHo38O2u7cPneLxhiN8vhCMqANOTqUKlPjBg9P3AcYwkk2qld/3kuXeRK8Ktb3vKFu/EnHfGzgvKDb9Evbq6mUY/9WiCWzYZpS0y8H8uoc5bmAcvpfkVvsTR3t+HrlxwhmIMsqob+xK/1+s5yRP7JEYnBximpo4C9NGlncFhK5IuivDXHM3aUsPJIOuayDmFQLiRsco9VP0qgqlTTFVgu/mv9t2iIvjP0Fwkkzfy3CP+FMJzsb5jcqhzB3rLmAIt4hJGrl+SXQWhq9JA6Y+RbWjTwnC+uHVvoHyvqdkQ9f7ecaMZOmCHFY1BPAwwSRDaNmzKS2SY7knlBZofyM0grSvzg8Xhsyeg/1azItnb49X3oAs4Kn+LdvH9r656La1IbfK1chye83FCxiLusV9c6+2WmZt0XjDHo0e/9uH55eKLTU5XWy3Gz+EypwTUav3f/gfsA7TRQ/GbxpaGHAOCLb+QJxjI31BFIk0tCh5y/YL+yjvPGfVEdUJ5c+bIL3QmSAtCr344iui0T61Q2JqxQN+HaLTuKV/KwIcNdfT7ex5Cjv/z0mnyns6GY1zvD/8pqjcjPD1TsHuCCnxTK9W/f5DJLYnzn4SCLFNKznxZV2vldQp32908b1XnnUNXYxSQ/A502Me9XHnguyx9eKnRUIU2JAKKcBcvYL+uHe5mMjDrVXuE5CNx53eX/YCxqVo3/scmregWAK536VmdzgGo6n+P/7N+ZHrRLSODwcuEs7kI7iX+9e1zq2cNu+//Cw2C8TWIADhjnP3eZ9Yrkf/v5zUBiXYdBi4DI29lIer7YtK3zixvv/8FXJktfLLPHUl0Mi0CF/sGeoViwPjSjCAuUMl2PqJzMmTHklm5/LfG1tMnX5nCmbhSVk1Q9D6sAs+yJfpME4zRb/SYGgAAAA='
-    };
-
-    var CHECK = '<svg class="fx-chk" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4F8CFF"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var SOC = {
-      facebook:  {c:'#1877F2', l:'Facebook',  svg:'<path fill="#fff" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'},
-      twitter:   {c:'#1DA1F2', l:'Twitter / X', svg:'<path fill="#fff" d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>'},
-      linkedin:  {c:'#0A66C2', l:'LinkedIn',  svg:'<path fill="#fff" d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect fill="#fff" x="2" y="9" width="4" height="12"/><circle fill="#fff" cx="4" cy="4" r="2"/>'},
-      instagram: {c:'#1B1B25', l:'Instagram', svg:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/>'},
-      youtube:   {c:'#0E0E12', l:'YouTube',   svg:'<path d="M22.5 6.4a2.8 2.8 0 0 0-1.9-2C18.9 4 12 4 12 4s-6.9 0-8.6.5a2.8 2.8 0 0 0-1.9 2A29 29 0 0 0 1 11.8a29 29 0 0 0 .5 5.3A2.8 2.8 0 0 0 3.4 19c1.7.5 8.6.5 8.6.5s6.9 0 8.6-.5a2.8 2.8 0 0 0 1.9-2 29 29 0 0 0 .5-5.2 29 29 0 0 0-.5-5.4z" fill="none" stroke="#fff" stroke-width="1.8"/><polygon points="9.75 15 15.5 11.8 9.75 8.5" fill="#fff"/>'}
-    };
-
-    var socialHtml = '';
-    Object.keys(SOC).forEach(function (k) {
-      var url = (CFG.social[k] || '').trim();
-      if (!url) return;
-      var isReal = /^https?:\/\//i.test(url);
-      socialHtml += '<a class="fx-soc" style="background:' + SOC[k].c + ';box-shadow:0 0 12px ' + SOC[k].c + '66" href="' + url + '"' +
-        (isReal ? ' target="_blank" rel="noopener noreferrer"' : '') + ' aria-label="' + SOC[k].l + '">' +
-        '<svg viewBox="0 0 24 24" width="18" height="18">' + SOC[k].svg + '</svg></a>';
-    });
-
-    function li(href, text) { return '<li>' + CHECK + '<a href="' + href + '">' + text + '</a></li>'; }
-    function cat(href, key, text) { return '<li><img src="' + ICON[key] + '" alt="" width="24" height="24"><a href="' + href + '">' + text + '</a></li>'; }
-
-    var html =
-      '<div class="fx-stripe"></div><div class="fx-shape"></div>' +
-      '<div class="fx-in"><div class="fx-grid">' +
-        '<div class="fx-brand">' +
-          '<a href="' + base + '/" class="fx-logo"><img src="' + base + '/footer-logo.png" alt="" width="56" height="48" onerror="this.style.display=\'none\'"></a>' +
-          '<a href="' + base + '/" class="fx-name">FreeOnlineTools203.com</a>' +
-          '<p class="fx-tag">240+ Free Online Tools \u2022 Fast \u2022 Easy \u2022 100% Free</p>' +
-          (socialHtml ? '<div class="fx-socials">' + socialHtml + '</div>' : '') +
-        '</div>' +
-        '<div><h4>Company</h4><ul>' +
-          li(base + '/about.html', 'About Us') +
-          li(base + '/contact.html', 'Contact') +
-          li(base + '/privacy-policy.html', 'Privacy Policy') +
-          li(base + '/terms-conditions.html', 'Terms &amp; Conditions') +
-          li(base + '/blog.html', 'Blog') +
-        '</ul></div>' +
-        '<div><h4>Popular Categories</h4><ul>' +
-          cat(base + '/?category=calculators', 'calculators', 'Calculators') +
-          cat(base + '/?category=pdf-tools', 'pdf-tools', 'PDF Tools') +
-          cat(base + '/?category=image-tools', 'image-tools', 'Image Tools') +
-          cat(base + '/?category=youtube-tools', 'youtube-tools', 'YouTube Tools') +
-          cat(base + '/?category=random-fun', 'spin-the-wheel', 'Spin The Wheel') +
-        '</ul></div>' +
-      '</div>' +
-      '<div class="fx-bar"><span>\u00A9 2026 FreeOnlineTools203.com. All rights reserved.</span>' +
-      '<span class="fx-links"><a href="' + base + '/cookie-policy.html">Cookie Policy</a><a href="' + base + '/sitemap.xml">Sitemap</a></span></div></div>';
-
-    var css = [
-      '#fotUnifiedFooter{position:relative;overflow:hidden;color:#fff;font-family:"Inter","Segoe UI",Arial,sans-serif;margin-top:28px;clear:both;',
-      ' background:radial-gradient(circle at 88% 8%,rgba(70,130,255,.35),transparent 42%),linear-gradient(135deg,#041a52 0%,#0a2a7a 55%,#0b3bb0 100%)}',
-      '#fotUnifiedFooter *{box-sizing:border-box}',
-      'body > footer#fotUnifiedFooter{display:block !important;visibility:visible !important;opacity:1 !important;height:auto !important;overflow:hidden !important}',
-      '#fotUnifiedFooter .fx-stripe{height:4px;background:linear-gradient(90deg,#F59E0B,#FFD21F,#F59E0B)}',
-      '#fotUnifiedFooter .fx-shape{position:absolute;right:-60px;top:4px;width:420px;height:240px;background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,0));clip-path:polygon(30% 0,100% 0,100% 100%,0 70%);pointer-events:none}',
-      '#fotUnifiedFooter .fx-in{position:relative;max-width:1160px;margin:0 auto;padding:24px 20px 14px}',
-      '#fotUnifiedFooter .fx-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;align-items:start}',
-      '#fotUnifiedFooter h4{margin:2px 0 10px;font-size:1.05rem;font-weight:700;color:#fff}',
-      '#fotUnifiedFooter ul{list-style:none;margin:0;padding:0}',
-      '#fotUnifiedFooter li{display:flex;align-items:center;gap:9px;margin:0 0 7px}',
-      '#fotUnifiedFooter li a,#fotUnifiedFooter .fx-links a{color:#e2e8f0;text-decoration:none;font-size:0.9rem;font-weight:500}',
-      '#fotUnifiedFooter li a:hover,#fotUnifiedFooter .fx-links a:hover{color:#FFD21F}',
-      '#fotUnifiedFooter .fx-chk,#fotUnifiedFooter li img{flex:none}',
-      '#fotUnifiedFooter .fx-logo{display:inline-block;margin-bottom:6px}',
-      '#fotUnifiedFooter .fx-logo img{display:block;width:54px;height:auto}',
-      '#fotUnifiedFooter .fx-name{display:block;color:#fff;font-weight:800;font-size:1.25rem;line-height:1.2;text-decoration:none;margin-bottom:4px}',
-      '#fotUnifiedFooter .fx-tag{margin:0 0 12px;color:#dbeafe;font-size:0.84rem}',
-      '#fotUnifiedFooter .fx-socials{display:flex;gap:8px;flex-wrap:wrap}',
-      '#fotUnifiedFooter .fx-soc{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;transition:transform .2s}',
-      '#fotUnifiedFooter .fx-soc:hover{transform:translateY(-2px)}',
-      '#fotUnifiedFooter .fx-bar{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.84rem;color:#cbd5e1}',
-      '#fotUnifiedFooter .fx-links{display:flex;gap:18px}',
-      '@media (max-width:860px){#fotUnifiedFooter .fx-grid{grid-template-columns:1fr 1fr;gap:20px}#fotUnifiedFooter .fx-brand{grid-column:1/-1}}',
-      '@media (max-width:520px){#fotUnifiedFooter .fx-in{padding:20px 16px 12px}#fotUnifiedFooter .fx-grid{grid-template-columns:1fr;gap:18px}#fotUnifiedFooter .fx-bar{flex-direction:column;align-items:flex-start;gap:8px}}'
-    ].join('\n');
-
-    function removeOthers() {
-      document.querySelectorAll('footer').forEach(function (f) {
-        if (f.id === 'fotUnifiedFooter') return;
-        var site = f.parentElement === document.body || f.classList.contains('fot-footer') ||
-                   /\u00A9|all rights reserved/i.test(f.textContent || '');
-        if (site) f.remove();
-      });
-      Array.prototype.forEach.call(document.body.children, function (el) {
-        if (el.id !== 'fotUnifiedFooter' && /(^|\s)(site-footer|footer)(\s|$)/.test(el.className || '')) el.remove();
-      });
-    }
-
-    function build() {
-      var st = document.getElementById('fotUnifiedFooterStyle');
-      if (!st) { st = document.createElement('style'); st.id = 'fotUnifiedFooterStyle'; document.head.appendChild(st); }
-      if (st.getAttribute('data-v') !== '4') { st.textContent = css; st.setAttribute('data-v', '4'); }
-      var f = document.getElementById('fotUnifiedFooter');
-      if (!f) { f = document.createElement('footer'); f.id = 'fotUnifiedFooter'; }
-      if (f.getAttribute('data-v') !== '4') { f.innerHTML = html; f.setAttribute('data-v', '4'); }
-      removeOthers();
-      if (f.parentElement !== document.body) document.body.appendChild(f);
-    }
-
-    function start() {
-      build();
-      var n = 0, t = setInterval(function () { build(); if (++n > 12) clearInterval(t); }, 500);
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-    else start();
-  } catch (e) {}
-})();
-
-/* =====================================================================
-   "Founder" link: top menu me Blog ke baad (har page par)
-   ===================================================================== */
-(function fotFounderLink() {
-  try {
-    var href = 'https://freeonlinetools203.com/founder.html';
-    function add() {
-      if (document.querySelector('[data-fot-founder]')) return true;
-      var blog = null;
-      document.querySelectorAll('header a').forEach(function (a) {
-        if (!blog && /^\s*(\uD83D\uDCDD)?\s*Blog\s*$/i.test(a.textContent || '')) blog = a;
-      });
-      if (!blog) {
-        document.querySelectorAll('header nav a, header a').forEach(function (a) {
-          if (!blog && /^\s*(\u2139\uFE0F\s*)?About(\s+Us)?\s*$/i.test(a.textContent || '') && a.closest('li')) blog = a;
-        });
-      }
-      if (!blog) return false;
-      var item = blog.closest('li') || blog;
-      var c = item.cloneNode(true);
-      c.removeAttribute('id');
-      c.setAttribute('data-fot-founder', '1');
-      var a = (c.tagName === 'A') ? c : c.querySelector('a');
-      if (!a) return false;
-      a.setAttribute('href', href); a.removeAttribute('onclick'); a.removeAttribute('id');
-      a.classList.remove('active', 'active-pill', 'cur');
-      var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), tn, done = false;
-      while ((tn = w.nextNode())) {
-        if (/Blog/i.test(tn.nodeValue)) { tn.nodeValue = tn.nodeValue.replace(/Blog/i, 'Founder'); done = true; }
-        tn.nodeValue = tn.nodeValue.replace(/\uD83D\uDCDD/, '\uD83D\uDC64');
-      }
-      if (!done) a.textContent = '\uD83D\uDC64 Founder';
-      item.parentNode.insertBefore(c, item.nextSibling);
-      return true;
-    }
-    function run() { add(); }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-    var n = 0, t = setInterval(function () { add(); if (++n > 20) clearInterval(t); }, 400);
-
-    if (/founder\.html$/.test(location.pathname)) {
-      var m = 0, t2 = setInterval(function () {
-        document.querySelectorAll('.fot-breadcrumbs, .fot-related-tools-section').forEach(function (e) { e.remove(); });
-        if (++m > 20) clearInterval(t2);
-      }, 400);
-    }
-  } catch (e) {}
-})();
-
 
 /* FOT CENTRAL TOOL RATING SYSTEM v2 - bottom rating + exit popup */
 (function fotCentralToolRating() {
@@ -2262,233 +2018,4 @@ window.getUrl = getUrl;
     start();
   }
 })();
-
-(function () {
-  var path = window.location.pathname || '';
-  var isToolPage =
-    path.indexOf('/founder') === -1 &&
-    path.indexOf('/blog') === -1 &&
-    path.indexOf('/contact') === -1 &&
-    path.indexOf('/privacy') === -1 &&
-    path.indexOf('/disclaimer') === -1 &&
-    path !== '/' &&
-    path !== '/index.html';
-
-  if (!isToolPage) return;
-
-  // Agar page ke start mein sirf # ya #top / #tool jaisa hash laga ho to history me extra step na bane
-  if (window.location.hash) {
-    try {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-    } catch (e) {}
-  }
-
-  // Tool ke andar kisi button/link par click karne se agar hash change ho to replaceState use kare
-  document.addEventListener('click', function (ev) {
-    var link = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
-    if (!link) return;
-    var href = link.getAttribute('href');
-    if (href && href.length > 1) {
-      setTimeout(function () {
-        try {
-          history.replaceState(null, '', window.location.pathname + window.location.search + href);
-        } catch (e) {}
-      }, 0);
-    }
-  }, true);
-})();
-
-(function () {
-  var path = (window.location.pathname || '').toLowerCase();
-
-  // Founder aur Home page pe pehle se mukammal layout hai, baqi sab pages (jaise blog-*.html) pe sync karein
-  if (path === '/' || path === '/index.html' || path.indexOf('/founder') !== -1) {
-    return;
-  }
-
-  var standardHeaderHTML =
-    '<header id="siteStandardHeader" style="background:#ffffff;border-bottom:1px solid #e2e8f0;padding:12px 20px;position:sticky;top:0;z-index:999;font-family:Inter,Segoe UI,Tahoma,Arial,sans-serif;">' +
-      '<div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">' +
-        '<a href="https://freeonlinetools203.com/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0f172a;">' +
-          '<span style="width:36px;height:36px;border-radius:10px;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;">🔧</span>' +
-          '<span>' +
-            '<strong style="display:block;font-size:1.05rem;line-height:1.1;color:#0f172a;">FreeOnlineTools203.com</strong>' +
-            '<small style="display:block;font-size:.75rem;color:#64748b;">240+ Free Online Tools • Fast • Easy • 100% Free</small>' +
-          '</span>' +
-        '</a>' +
-        '<nav style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:.92rem;font-weight:700;">' +
-          '<a href="https://freeonlinetools203.com/" style="text-decoration:none;color:#0f172a;">🏠 Home</a>' +
-          '<a href="https://freeonlinetools203.com/#categories" style="text-decoration:none;color:#0f172a;">All Tools ▾</a>' +
-          '<a href="https://freeonlinetools203.com/blog.html" style="text-decoration:none;color:#0f172a;">📄 Blog</a>' +
-          '<a href="https://freeonlinetools203.com/founder.html" style="text-decoration:none;color:#0f172a;">👤 Founder</a>' +
-          '<a href="https://freeonlinetools203.com/contact.html" style="text-decoration:none;color:#0f172a;">Useful Links ▾</a>' +
-        '</nav>' +
-      '</div>' +
-    '</header>';
-
-  var standardFooterHTML =
-    '<footer id="siteStandardFooter" style="background:linear-gradient(180deg,#0b2b5c,#071b3d);color:#ffffff;margin-top:40px;border-top:4px solid #1e40af;font-family:Inter,Segoe UI,Tahoma,Arial,sans-serif;">' +
-      '<div style="max-width:1180px;margin:0 auto;padding:36px 20px 22px;">' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.15);">' +
-          '<div>' +
-            '<div style="font-size:1.3rem;font-weight:900;margin-bottom:6px;">FreeOnlineTools203.com</div>' +
-            '<div style="font-size:.88rem;color:#cbd5e1;margin-bottom:14px;">240+ Free Online Tools • Fast • Easy • 100% Free</div>' +
-            '<div style="display:flex;gap:10px;">' +
-              '<a href="https://www.facebook.com/ZainUddin183/" target="_blank" rel="noopener noreferrer" style="width:34px;height:34px;border-radius:50%;background:#1e40af;color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;">f</a>' +
-              '<a href="https://www.instagram.com/freeonlinetools203" target="_blank" rel="noopener noreferrer" style="width:34px;height:34px;border-radius:50%;background:#1e40af;color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;">◎</a>' +
-              '<a href="https://www.youtube.com/@freeonlinetools203" target="_blank" rel="noopener noreferrer" style="width:34px;height:34px;border-radius:50%;background:#1e40af;color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;">▶</a>' +
-            '</div>' +
-          '</div>' +
-          '<div>' +
-            '<div style="font-weight:800;font-size:1rem;margin-bottom:10px;">Company</div>' +
-            '<ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.9rem;">' +
-              '<li><a href="https://freeonlinetools203.com/founder.html" style="color:#e2e8f0;text-decoration:none;">About Us</a></li>' +
-              '<li><a href="https://freeonlinetools203.com/contact.html" style="color:#e2e8f0;text-decoration:none;">Contact</a></li>' +
-              '<li><a href="https://freeonlinetools203.com/privacy-policy.html" style="color:#e2e8f0;text-decoration:none;">Privacy Policy</a></li>' +
-              '<li><a href="https://freeonlinetools203.com/disclaimer.html" style="color:#e2e8f0;text-decoration:none;">Terms &amp; Conditions</a></li>' +
-              '<li><a href="https://freeonlinetools203.com/blog.html" style="color:#e2e8f0;text-decoration:none;">Blog</a></li>' +
-            '</ul>' +
-          '</div>' +
-          '<div>' +
-            '<div style="font-weight:800;font-size:1rem;margin-bottom:10px;">Popular Categories</div>' +
-            '<ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.9rem;">' +
-              '<li><a href="https://freeonlinetools203.com/?category=calculators" style="color:#e2e8f0;text-decoration:none;">Calculators</a></li>' +
-              '<li><a href="https://freeonlinetools203.com/?category=pdf-tools" style="color:#e2e8f0;text-decoration:none;">PDF Tools</a></li>' +
-              '<li><a href="https://freeonlinetools203.com/?category=image-tools" style="color:#e2e8f0;text-decoration:none;">Image Tools</a></li>' +
-              '<li><a href="https://freeonlinetools203.com/?category=youtube-tools" style="color:#e2e8f0;text-decoration:none;">YouTube Tools</a></li>' +
-              '<li><a href="https://freeonlinetools203.com/?category=random-fun" style="color:#e2e8f0;text-decoration:none;">Spin The Wheel</a></li>' +
-            '</ul>' +
-          '</div>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:16px;font-size:.85rem;color:#cbd5e1;">' +
-          '<div>© 2026 FreeOnlineTools203.com. All rights reserved.</div>' +
-          '<div style="display:flex;gap:16px;">' +
-            '<a href="https://freeonlinetools203.com/privacy-policy.html" style="color:#e2e8f0;text-decoration:none;">Cookie Policy</a>' +
-            '<a href="https://freeonlinetools203.com/sitemap.xml" style="color:#e2e8f0;text-decoration:none;">Sitemap</a>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-    '</footer>';
-
-  function applyStandardLayout() {
-    if (!document.body) return;
-
-    var existingHeader = document.querySelector('header');
-    if (existingHeader) {
-      existingHeader.outerHTML = standardHeaderHTML;
-    } else {
-      document.body.insertAdjacentHTML('afterbegin', standardHeaderHTML);
-    }
-
-    var existingFooter = document.querySelector('footer');
-    if (existingFooter) {
-      existingFooter.outerHTML = standardFooterHTML;
-    } else {
-      document.body.insertAdjacentHTML('beforeend', standardFooterHTML);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyStandardLayout);
-  } else {
-    applyStandardLayout();
-  }
-})();
-
-/* =====================================================================
-   FINAL HEADER & FOOTER SYNC FOR ALL PAGES (INCLUDING BLOG PAGES)
-   Isay script.js ke bilkul aakhir me (sabse neeche wale })(); ke baad) rakhein
-   ===================================================================== */
-(function fotFinalHeaderFooterSync() {
-  var base = 'https://freeonlinetools203.com';
-
-  var topMenuHTML =
-    '<header id="fotFinalTopMenu" style="background:linear-gradient(180deg,#e6f3ff,#d4e9ff);border-bottom:1px solid #c7ddf5;position:sticky;top:0;z-index:1005;box-shadow:0 2px 12px rgba(15,23,42,.08);font-family:Inter,Segoe UI,Tahoma,Arial,sans-serif;">' +
-      '<div style="max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">' +
-        '<a href="' + base + '/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F296E;">' +
-          '<img src="' + base + '/logo.png" alt="FreeOnlineTools203.com" style="width:42px;height:42px;object-fit:contain;" onerror="this.style.display=\'none\'">' +
-          '<span>' +
-            '<strong style="display:block;font-size:1.08rem;line-height:1.15;font-weight:800;color:#0F296E;">FreeOnlineTools203.com</strong>' +
-            '<small style="display:block;font-size:.72rem;color:#475569;font-weight:600;">240+ Free Online Tools • Fast • Easy • 100% Free</small>' +
-          '</span>' +
-        '</a>' +
-        '<nav style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem;font-weight:700;">' +
-          '<a href="' + base + '/" style="padding:8px 14px;border-radius:999px;text-decoration:none;background:linear-gradient(180deg,#2f7bff,#1546d6);color:#fff;">🏠 Home</a>' +
-          '<a href="' + base + '/?view=all-tools" style="padding:8px 14px;border-radius:999px;text-decoration:none;color:#0F172A;">All Tools ▾</a>' +
-          '<a href="' + base + '/blog.html" style="padding:8px 14px;border-radius:999px;text-decoration:none;color:#0F172A;">📝 Blog</a>' +
-          '<a href="' + base + '/founder.html" style="padding:8px 14px;border-radius:999px;text-decoration:none;color:#0F172A;">👤 Founder</a>' +
-          '<a href="' + base + '/contact.html" style="padding:8px 14px;border-radius:999px;text-decoration:none;color:#0F172A;">Useful Links ▾</a>' +
-        '</nav>' +
-      '</div>' +
-    '</header>';
-
-  var founderStyleFooterHTML =
-    '<footer id="fotFinalFounderFooter" style="position:relative;overflow:hidden;color:#fff;font-family:Inter,Segoe UI,Arial,sans-serif;margin-top:36px;clear:both;background:radial-gradient(circle at 88% 8%,rgba(70,130,255,.35),transparent 42%),linear-gradient(135deg,#041a52 0%,#0a2a7a 55%,#0b3bb0 100%);border-top:4px solid #FBBF24;">' +
-      '<div style="max-width:1180px;margin:0 auto;padding:34px 20px 18px;">' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;align-items:start;">' +
-          '<div>' +
-            '<a href="' + base + '/" style="display:inline-block;margin-bottom:8px;"><img src="' + base + '/footer-logo.png" alt="FreeOnlineTools203.com" style="width:54px;height:auto;display:block;" onerror="this.style.display=\'none\'"></a>' +
-            '<a href="' + base + '/" style="display:block;color:#fff;font-weight:800;font-size:1.25rem;line-height:1.2;text-decoration:none;margin-bottom:6px;">FreeOnlineTools203.com</a>' +
-            '<p style="margin:0 0 12px;color:#dbeafe;font-size:0.86rem;">240+ Free Online Tools • Fast • Easy • 100% Free</p>' +
-            '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-              '<a href="https://www.facebook.com/ZainUddin183/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="width:36px;height:36px;border-radius:50%;background:#1877F2;color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;">f</a>' +
-              '<a href="https://www.instagram.com/freeonlinetools203" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="width:36px;height:36px;border-radius:50%;background:#E1306C;color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;">◎</a>' +
-              '<a href="https://www.youtube.com/@freeonlinetools203" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="width:36px;height:36px;border-radius:50%;background:#FF0000;color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;">▶</a>' +
-            '</div>' +
-          '</div>' +
-          '<div>' +
-            '<h4 style="margin:0 0 12px;font-size:1.05rem;font-weight:700;color:#fff;">Company</h4>' +
-            '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:0.9rem;">' +
-              '<li><a href="' + base + '/about.html" style="color:#e2e8f0;text-decoration:none;">About Us</a></li>' +
-              '<li><a href="' + base + '/contact.html" style="color:#e2e8f0;text-decoration:none;">Contact</a></li>' +
-              '<li><a href="' + base + '/privacy-policy.html" style="color:#e2e8f0;text-decoration:none;">Privacy Policy</a></li>' +
-              '<li><a href="' + base + '/terms-conditions.html" style="color:#e2e8f0;text-decoration:none;">Terms &amp; Conditions</a></li>' +
-              '<li><a href="' + base + '/blog.html" style="color:#e2e8f0;text-decoration:none;">Blog</a></li>' +
-            '</ul>' +
-          '</div>' +
-          '<div>' +
-            '<h4 style="margin:0 0 12px;font-size:1.05rem;font-weight:700;color:#fff;">Popular Categories</h4>' +
-            '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:0.9rem;">' +
-              '<li><a href="' + base + '/?category=calculators" style="color:#e2e8f0;text-decoration:none;">Calculators</a></li>' +
-              '<li><a href="' + base + '/?category=pdf-tools" style="color:#e2e8f0;text-decoration:none;">PDF Tools</a></li>' +
-              '<li><a href="' + base + '/?category=image-tools" style="color:#e2e8f0;text-decoration:none;">Image Tools</a></li>' +
-              '<li><a href="' + base + '/?category=youtube-tools" style="color:#e2e8f0;text-decoration:none;">YouTube Tools</a></li>' +
-              '<li><a href="' + base + '/?category=random-fun" style="color:#e2e8f0;text-decoration:none;">Spin The Wheel</a></li>' +
-            '</ul>' +
-          '</div>' +
-        '</div>' +
-        '<div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.85rem;color:#cbd5e1;">' +
-          '<span>© 2026 FreeOnlineTools203.com. All rights reserved.</span>' +
-          '<span style="display:flex;gap:18px;"><a href="' + base + '/cookie-policy.html" style="color:#e2e8f0;text-decoration:none;">Cookie Policy</a><a href="' + base + '/sitemap.xml" style="color:#e2e8f0;text-decoration:none;">Sitemap</a></span>' +
-        '</div>' +
-      '</div>' +
-    '</footer>';
-
-  function syncAllPages() {
-    if (!document.body) return;
-
-    // Sirf un pages par jahan apna dedicated homepage layout na ho
-    if (!document.getElementById('fotHomepageView')) {
-      document.querySelectorAll('header').forEach(function (h) {
-        if (h.id !== 'fotFinalTopMenu') h.remove();
-      });
-      if (!document.getElementById('fotFinalTopMenu')) {
-        document.body.insertAdjacentHTML('afterbegin', topMenuHTML);
-      }
-    }
-
-    document.querySelectorAll('footer').forEach(function (f) {
-      if (f.id !== 'fotFinalFounderFooter') f.remove();
-    });
-    if (!document.getElementById('fotFinalFounderFooter')) {
-      document.body.insertAdjacentHTML('beforeend', founderStyleFooterHTML);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', syncAllPages);
-  } else {
-    syncAllPages();
-  }
-  setTimeout(syncAllPages, 800);
-})();
+Processed and analyzed in code
