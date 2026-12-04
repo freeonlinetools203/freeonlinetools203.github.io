@@ -2394,3 +2394,101 @@ window.getUrl = getUrl;
     applyStandardLayout();
   }
 })();
+
+/* =====================================================================
+   FINAL HEADER & FOOTER SYNC FOR ALL PAGES (INCLUDING BLOG PAGES)
+   Isay script.js ke bilkul aakhir me (sabse neeche wale })(); ke baad) rakhein
+   ===================================================================== */
+(function fotFinalHeaderFooterSync() {
+  var base = 'https://freeonlinetools203.com';
+
+  var topMenuHTML =
+    '<header id="fotFinalTopMenu" style="background:linear-gradient(180deg,#e6f3ff,#d4e9ff);border-bottom:1px solid #c7ddf5;position:sticky;top:0;z-index:1005;box-shadow:0 2px 12px rgba(15,23,42,.08);font-family:Inter,Segoe UI,Tahoma,Arial,sans-serif;">' +
+      '<div style="max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">' +
+        '<a href="' + base + '/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F296E;">' +
+          '<img src="' + base + '/logo.png" alt="FreeOnlineTools203.com" style="width:42px;height:42px;object-fit:contain;" onerror="this.style.display=\'none\'">' +
+          '<span>' +
+            '<strong style="display:block;font-size:1.08rem;line-height:1.15;font-weight:800;color:#0F296E;">FreeOnlineTools203.com</strong>' +
+            '<small style="display:block;font-size:.72rem;color:#475569;font-weight:600;">240+ Free Online Tools • Fast • Easy • 100% Free</small>' +
+          '</span>' +
+        '</a>' +
+        '<nav style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem;font-weight:700;">' +
+          '<a href="' + base + '/" style="padding:8px 14px;border-radius:999px;text-decoration:none;background:linear-gradient(180deg,#2f7bff,#1546d6);color:#fff;">🏠 Home</a>' +
+          '<a href="' + base + '/?view=all-tools" style="padding:8px 14px;border-radius:999px;text-decoration:none;color:#0F172A;">All Tools ▾</a>' +
+          '<a href="' + base + '/blog.html" style="padding:8px 14px;border-radius:999px;text-decoration:none;color:#0F172A;">📝 Blog</a>' +
+          '<a href="' + base + '/founder.html" style="padding:8px 14px;border-radius:999px;text-decoration:none;color:#0F172A;">👤 Founder</a>' +
+          '<a href="' + base + '/contact.html" style="padding:8px 14px;border-radius:999px;text-decoration:none;color:#0F172A;">Useful Links ▾</a>' +
+        '</nav>' +
+      '</div>' +
+    '</header>';
+
+  var founderStyleFooterHTML =
+    '<footer id="fotFinalFounderFooter" style="position:relative;overflow:hidden;color:#fff;font-family:Inter,Segoe UI,Arial,sans-serif;margin-top:36px;clear:both;background:radial-gradient(circle at 88% 8%,rgba(70,130,255,.35),transparent 42%),linear-gradient(135deg,#041a52 0%,#0a2a7a 55%,#0b3bb0 100%);border-top:4px solid #FBBF24;">' +
+      '<div style="max-width:1180px;margin:0 auto;padding:34px 20px 18px;">' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;align-items:start;">' +
+          '<div>' +
+            '<a href="' + base + '/" style="display:inline-block;margin-bottom:8px;"><img src="' + base + '/footer-logo.png" alt="FreeOnlineTools203.com" style="width:54px;height:auto;display:block;" onerror="this.style.display=\'none\'"></a>' +
+            '<a href="' + base + '/" style="display:block;color:#fff;font-weight:800;font-size:1.25rem;line-height:1.2;text-decoration:none;margin-bottom:6px;">FreeOnlineTools203.com</a>' +
+            '<p style="margin:0 0 12px;color:#dbeafe;font-size:0.86rem;">240+ Free Online Tools • Fast • Easy • 100% Free</p>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+              '<a href="https://www.facebook.com/ZainUddin183/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="width:36px;height:36px;border-radius:50%;background:#1877F2;color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;">f</a>' +
+              '<a href="https://www.instagram.com/freeonlinetools203" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="width:36px;height:36px;border-radius:50%;background:#E1306C;color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;">◎</a>' +
+              '<a href="https://www.youtube.com/@freeonlinetools203" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="width:36px;height:36px;border-radius:50%;background:#FF0000;color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;">▶</a>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<h4 style="margin:0 0 12px;font-size:1.05rem;font-weight:700;color:#fff;">Company</h4>' +
+            '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:0.9rem;">' +
+              '<li><a href="' + base + '/about.html" style="color:#e2e8f0;text-decoration:none;">About Us</a></li>' +
+              '<li><a href="' + base + '/contact.html" style="color:#e2e8f0;text-decoration:none;">Contact</a></li>' +
+              '<li><a href="' + base + '/privacy-policy.html" style="color:#e2e8f0;text-decoration:none;">Privacy Policy</a></li>' +
+              '<li><a href="' + base + '/terms-conditions.html" style="color:#e2e8f0;text-decoration:none;">Terms &amp; Conditions</a></li>' +
+              '<li><a href="' + base + '/blog.html" style="color:#e2e8f0;text-decoration:none;">Blog</a></li>' +
+            '</ul>' +
+          '</div>' +
+          '<div>' +
+            '<h4 style="margin:0 0 12px;font-size:1.05rem;font-weight:700;color:#fff;">Popular Categories</h4>' +
+            '<ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:0.9rem;">' +
+              '<li><a href="' + base + '/?category=calculators" style="color:#e2e8f0;text-decoration:none;">Calculators</a></li>' +
+              '<li><a href="' + base + '/?category=pdf-tools" style="color:#e2e8f0;text-decoration:none;">PDF Tools</a></li>' +
+              '<li><a href="' + base + '/?category=image-tools" style="color:#e2e8f0;text-decoration:none;">Image Tools</a></li>' +
+              '<li><a href="' + base + '/?category=youtube-tools" style="color:#e2e8f0;text-decoration:none;">YouTube Tools</a></li>' +
+              '<li><a href="' + base + '/?category=random-fun" style="color:#e2e8f0;text-decoration:none;">Spin The Wheel</a></li>' +
+            '</ul>' +
+          '</div>' +
+        '</div>' +
+        '<div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.85rem;color:#cbd5e1;">' +
+          '<span>© 2026 FreeOnlineTools203.com. All rights reserved.</span>' +
+          '<span style="display:flex;gap:18px;"><a href="' + base + '/cookie-policy.html" style="color:#e2e8f0;text-decoration:none;">Cookie Policy</a><a href="' + base + '/sitemap.xml" style="color:#e2e8f0;text-decoration:none;">Sitemap</a></span>' +
+        '</div>' +
+      '</div>' +
+    '</footer>';
+
+  function syncAllPages() {
+    if (!document.body) return;
+
+    // Sirf un pages par jahan apna dedicated homepage layout na ho
+    if (!document.getElementById('fotHomepageView')) {
+      document.querySelectorAll('header').forEach(function (h) {
+        if (h.id !== 'fotFinalTopMenu') h.remove();
+      });
+      if (!document.getElementById('fotFinalTopMenu')) {
+        document.body.insertAdjacentHTML('afterbegin', topMenuHTML);
+      }
+    }
+
+    document.querySelectorAll('footer').forEach(function (f) {
+      if (f.id !== 'fotFinalFounderFooter') f.remove();
+    });
+    if (!document.getElementById('fotFinalFounderFooter')) {
+      document.body.insertAdjacentHTML('beforeend', founderStyleFooterHTML);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncAllPages);
+  } else {
+    syncAllPages();
+  }
+  setTimeout(syncAllPages, 800);
+})();
