@@ -45,7 +45,7 @@
   <main class="bmi-blog-main">
     <article>
       <h1>Understanding BMI: Formula, Adult Categories and Practical Examples</h1>
-      <p class="bmi-blog-meta">Updated: December 3, 2026 · Written by <a href="https://freeonlinetools203.com/about.html">Zain Uddin</a></p>
+      <p class="bmi-blog-meta">Updated: December 4, 2026 · Written by <a href="https://freeonlinetools203.com/about.html">Zain Uddin</a></p>
 
       <p>Body Mass Index (BMI) is a number calculated from a person's weight and height. It is commonly used as a starting point to screen for weight categories in adults. This guide explains the calculation, shows how to work through an example, and describes what the result can and cannot tell you.</p>
 
@@ -145,51 +145,125 @@
     </article>
   </main>
 
-  <!-- Article Rating Box -->
-  <section aria-label="Article rating" style="max-width: 900px; margin: 24px auto 40px; padding: 24px 28px; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,.05); text-align: center; color: #263244;">
-    <h2 style="color: #0f296e; font-size: 1.25rem; margin: 0 0 8px;">Was this guide helpful?</h2>
-    <p id="bmiRatingStatus" style="color: #64748b; font-size: 0.95rem; margin: 0 0 14px;">Tap a star to rate this article.</p>
-    <div id="bmiStarGroup" role="radiogroup" aria-label="Rate from 1 to 5 stars" style="display: inline-flex; gap: 8px; font-size: 1.8rem;">
-      <button type="button" data-star="1" aria-label="1 star" style="background: none; border: none; cursor: pointer; font-size: 1.8rem; color: #cbd5e1; padding: 2px;">★</button>
-      <button type="button" data-star="2" aria-label="2 stars" style="background: none; border: none; cursor: pointer; font-size: 1.8rem; color: #cbd5e1; padding: 2px;">★</button>
-      <button type="button" data-star="3" aria-label="3 stars" style="background: none; border: none; cursor: pointer; font-size: 1.8rem; color: #cbd5e1; padding: 2px;">★</button>
-      <button type="button" data-star="4" aria-label="4 stars" style="background: none; border: none; cursor: pointer; font-size: 1.8rem; color: #cbd5e1; padding: 2px;">★</button>
-      <button type="button" data-star="5" aria-label="5 stars" style="background: none; border: none; cursor: pointer; font-size: 1.8rem; color: #cbd5e1; padding: 2px;">★</button>
-    </div>
-  </section>
+<!-- Real Article Rating - Direct Star Submission -->
+    <section id="fotArticleRating" data-rating-slug="blog-bmi" aria-label="Article rating" style="margin:28px 0;padding:22px 20px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;text-align:center;">
+      <h3 style="color:#0F296E;font-size:1.15rem;margin:0 0 8px;">Was this guide helpful?</h3>
+      <p id="fotArticleRatingSummary" style="color:#64748B;font-size:.95rem;margin:0 0 12px;" aria-live="polite">Loading article rating...</p>
+      <div id="fotArticleStarGroup" role="group" aria-label="Rate this article from 1 to 5 stars" style="display:inline-flex;justify-content:center;gap:8px;">
+        <button type="button" data-article-star="1" aria-label="1 star" style="background:none;border:0;cursor:pointer;font-size:1.8rem;color:#CBD5E1;padding:2px;">★</button>
+        <button type="button" data-article-star="2" aria-label="2 stars" style="background:none;border:0;cursor:pointer;font-size:1.8rem;color:#CBD5E1;padding:2px;">★</button>
+        <button type="button" data-article-star="3" aria-label="3 stars" style="background:none;border:0;cursor:pointer;font-size:1.8rem;color:#CBD5E1;padding:2px;">★</button>
+        <button type="button" data-article-star="4" aria-label="4 stars" style="background:none;border:0;cursor:pointer;font-size:1.8rem;color:#CBD5E1;padding:2px;">★</button>
+        <button type="button" data-article-star="5" aria-label="5 stars" style="background:none;border:0;cursor:pointer;font-size:1.8rem;color:#CBD5E1;padding:2px;">★</button>
+      </div>
+      <p id="fotArticleRatingMessage" aria-live="polite" style="color:#64748B;font-size:.9rem;margin:10px 0 0;">Tap a star to submit your rating.</p>
+    </section>
+    <p>Visit <a href="https://freeonlinetools203.com/">freeonlinetools203.com</a> and explore free online tools designed to make everyday calculations faster and easier.</p>
+
+  </main>
 
   <script>
+    /* Real Supabase article rating - direct star submission */
     (function () {
-      var key = 'fot_rating_blog_bmi';
-      var btns = document.querySelectorAll('#bmiStarGroup button[data-star]');
-      var status = document.getElementById('bmiRatingStatus');
-      if (!btns.length || !status) return;
-
-      function paint(val) {
-        btns.forEach(function (btn) {
-          var n = Number(btn.getAttribute('data-star'));
-          btn.style.color = n <= val ? '#f59e0b' : '#cbd5e1';
+      'use strict';
+      var box = document.getElementById("fotArticleRating");
+      if (!box) return;
+      var slug = box.getAttribute("data-rating-slug");
+      var summary = document.getElementById("fotArticleRatingSummary");
+      var message = document.getElementById("fotArticleRatingMessage");
+      var buttons = box.querySelectorAll("[data-article-star]");
+      if (!slug || !summary || !message || !buttons.length) return;
+      var SUPABASE_URL = "https://nirsddphrmqugurhtgrv.supabase.co";
+      var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8_SfYrAcmSR8im2XvK8KXg_EJUgJCwf";
+      var CDN_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+      var client = null;
+      var submitting = false;
+      var completed = false;
+      function paint(value) {
+        buttons.forEach(function (button) {
+          var active = Number(button.getAttribute("data-article-star")) <= value;
+          button.style.color = active ? "#F59E0B" : "#CBD5E1";
+          button.setAttribute("aria-pressed", active ? "true" : "false");
         });
       }
-
-      var saved = 0;
-      try { saved = Number(localStorage.getItem(key) || 0); } catch (e) {}
-      if (saved >= 1 && saved <= 5) {
-        paint(saved);
-        status.textContent = 'You rated this article ' + saved + ' out of 5 stars.';
+      function getSummary(data) {
+        var row = Array.isArray(data) ? data[0] : data;
+        if (!row || typeof row !== "object") return { average: 0, count: 0 };
+        var average = Number(row.average_rating !== undefined ? row.average_rating : (row.avg_rating !== undefined ? row.avg_rating : row.average));
+        var count = Number(row.total_ratings !== undefined ? row.total_ratings : (row.rating_count !== undefined ? row.rating_count : row.count));
+        return { average: Number.isFinite(average) ? average : 0, count: Number.isFinite(count) ? count : 0 };
       }
-
-      btns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var val = Number(btn.getAttribute('data-star'));
-          paint(val);
-          status.textContent = 'Thank you! You rated this article ' + val + ' out of 5 stars.';
-          try { localStorage.setItem(key, String(val)); } catch (e) {}
+      function refreshSummary() {
+        return client.rpc("get_tool_rating_summary", { p_page_slug: slug }).then(function (result) {
+          if (result.error) throw result.error;
+          var data = getSummary(result.data);
+          summary.textContent = data.count > 0 ? "★ " + data.average.toFixed(1) + " / 5" : "Be the first to rate this article.";
         });
+      }
+      function loadSupabase() {
+        return new Promise(function (resolve, reject) {
+          if (window.supabase && window.supabase.createClient) { resolve(window.supabase); return; }
+          var existing = document.querySelector("script[data-fot-supabase-cdn]");
+          if (existing) {
+            existing.addEventListener("load", function () {
+              if (window.supabase && window.supabase.createClient) resolve(window.supabase);
+              else reject(new Error("Supabase library unavailable."));
+            }, { once: true });
+            existing.addEventListener("error", reject, { once: true });
+            return;
+          }
+          var script = document.createElement("script");
+          script.src = CDN_URL;
+          script.async = true;
+          script.setAttribute("data-fot-supabase-cdn", "1");
+          script.onload = function () {
+            if (window.supabase && window.supabase.createClient) resolve(window.supabase);
+            else reject(new Error("Supabase library unavailable."));
+          };
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (!client || submitting || completed) return;
+          var rating = Number(button.getAttribute("data-article-star"));
+          if (rating < 1 || rating > 5) return;
+          submitting = true;
+          buttons.forEach(function (item) { item.disabled = true; });
+          paint(rating);
+          message.textContent = "Submitting your rating...";
+          client.rpc("submit_tool_rating", { p_page_slug: slug, p_rating: rating }).then(function (result) {
+            if (result.error) throw result.error;
+            completed = true;
+            if (result.data === true) message.textContent = "Thank you! Your rating has been submitted.";
+            else message.textContent = "You have already rated this article.";
+            return refreshSummary();
+          }).catch(function () {
+            submitting = false;
+            buttons.forEach(function (item) { item.disabled = false; });
+            message.textContent = "Your rating could not be submitted. Please try again.";
+          });
+        });
+      });
+      loadSupabase().then(function (sdk) {
+        client = sdk.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        return client.auth.getSession().then(function (sessionResult) {
+          if (sessionResult.error) throw sessionResult.error;
+          if (sessionResult.data.session) return;
+          return client.auth.signInAnonymously().then(function (authResult) {
+            if (authResult.error) throw authResult.error;
+          });
+        });
+      }).then(function () { return refreshSummary(); }).then(function () {
+        message.textContent = "Tap a star to submit your rating.";
+      }).catch(function () {
+        summary.textContent = "Ratings are temporarily unavailable.";
+        message.textContent = "Please try again later.";
       });
     })();
   </script>
 
-  <script src="script.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
