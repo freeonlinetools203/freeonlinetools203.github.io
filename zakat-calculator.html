@@ -909,20 +909,20 @@ body {
                 <!-- Assets Panel -->
                 <div class="assets-panel">
                     <div class="panel-title"><span>💰</span> Assets (What You Own)</div>
-                    <div class="input-row"><label>Cash in Hand <span>نقدی</span></label><input type="number" id="cashHand" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
-                    <div class="input-row"><label>Cash in Bank Accounts <span>بینک</span></label><input type="number" id="cashBank" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
-                    <div class="input-row"><label>Gold Value (Market Price) <span>سونا</span></label><input type="number" id="goldValue" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
-                    <div class="input-row"><label>Silver Value (Nisab Reference) <span>چاندی</span></label><input type="number" id="silverValue" class="input-field" placeholder="612.36g silver market value" step="0.01" min="0" inputmode="decimal"></div>
-                    <div class="input-row"><label>Investments <span>سرمایہ کاری</span></label><input type="number" id="investments" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
-                    <div class="input-row"><label>Business Assets <span>تجارتی مال</span></label><input type="number" id="businessAssets" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
-                    <div class="input-row"><label>Other Savings <span>دیگر بچت</span></label><input type="number" id="otherSavings" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label for="cashHand">Cash in Hand <span>نقدی</span></label><input type="number" id="cashHand" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label for="cashBank">Cash in Bank Accounts <span>بینک</span></label><input type="number" id="cashBank" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label for="goldValue">Gold Value (Market Price) <span>سونا</span></label><input type="number" id="goldValue" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label for="silverValue">Silver Value (Nisab Reference) <span>چاندی</span></label><input type="number" id="silverValue" class="input-field" placeholder="612.36g silver market value" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label for="investments">Investments <span>سرمایہ کاری</span></label><input type="number" id="investments" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label for="businessAssets">Business Assets <span>تجارتی مال</span></label><input type="number" id="businessAssets" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label for="otherSavings">Other Savings <span>دیگر بچت</span></label><input type="number" id="otherSavings" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
                 </div>
 
                 <!-- Liabilities Panel -->
                 <div class="liabilities-panel">
                     <div class="panel-title"><span>📋</span> Liabilities (Debts You Owe)</div>
-                    <div class="input-row"><label>Debts (Total Outstanding) <span>قرضے</span></label><input type="number" id="debts" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
-                    <div class="input-row"><label>Other Liabilities <span>واجبات</span></label><input type="number" id="liabilities" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label for="debts">Debts (Total Outstanding) <span>قرضے</span></label><input type="number" id="debts" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
+                    <div class="input-row"><label for="liabilities">Other Liabilities <span>واجبات</span></label><input type="number" id="liabilities" class="input-field" placeholder="0.00" step="0.01" min="0" inputmode="decimal"></div>
                     <div class="action-buttons">
                         <button class="btn btn-primary" id="calculateBtn">🕌 Calculate Zakat</button>
                         <button class="btn btn-secondary" id="resetBtn">⟲ Reset All</button>
@@ -931,7 +931,7 @@ body {
                 </div>
             </div>
 
-            <p style="font-size:13px;line-height:1.6;color:#4b5563;background:#eff6ff;border-left:4px solid #2563eb;padding:12px 15px;border-radius:8px;margin:0 0 18px;">Enter all amounts in PKR. The Silver Value field is only a Nisab reference and is not counted as an asset. This calculator does not verify the lunar-year (Hawl) requirement or decide personal religious eligibility.</p>
+            <p style="font-size:13px;line-height:1.6;color:#4b5563;background:#eff6ff;border-left:4px solid #2563eb;padding:12px 15px;border-radius:8px;margin:0 0 18px;">Enter all amounts in PKR. This calculator compares your net wealth with the silver Nisab value you enter; it does not provide a gold-Nisab option. The Silver Value field is only a reference and is not counted as an asset. The calculator does not verify the lunar-year (Hawl) requirement or decide personal religious eligibility.</p>
 
             <div class="result-highlight" id="resultBox">
                 <div class="result-grid">
