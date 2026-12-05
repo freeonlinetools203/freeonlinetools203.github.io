@@ -645,6 +645,7 @@ function calcRenderTools() {
   const pageTools = filtered.slice(start, end);
 
   const grid = document.getElementById('calcToolsGrid');
+  if (!grid) return;
   grid.innerHTML = pageTools.map(tool => `
     <div class="calc-tool-card">
       <a href="${tool.url}">
@@ -661,7 +662,8 @@ function calcRenderTools() {
     </div>
   `).join('');
 
-  document.getElementById('calcPageInfo').innerHTML = `📄 Page ${calcCurrentPage} of ${totalPages} | 🎯 ${filtered.length} tools | 🔍 Filter: ${calcCurrentFilter === 'all' ? 'All Tools' : calcCurrentFilter}`;
+  const pageInfo = document.getElementById('calcPageInfo');
+  if (pageInfo) pageInfo.innerHTML = `📄 Page ${calcCurrentPage} of ${totalPages} | 🎯 ${filtered.length} tools | 🔍 Filter: ${calcCurrentFilter === 'all' ? 'All Tools' : calcCurrentFilter}`;
   calcRenderPageNumbers();
   calcUpdateButtons();
 }
