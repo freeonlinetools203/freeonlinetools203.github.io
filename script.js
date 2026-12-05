@@ -2010,4 +2010,3 @@ window.getUrl = getUrl;
     start();
   }
 })();
-```[cite: 4]
