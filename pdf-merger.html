@@ -44,6 +44,9 @@
      gtag('config', 'G-EQ8DLY7HYN');
    </script>
    
+   <!-- ✅ PDFLib Library (PDF Merge ke liye zaroori) -->
+   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+   
    <!-- BreadcrumbList Schema -->
    <script type="application/ld+json">
    {
@@ -178,6 +181,9 @@
             font-size: 1.5rem;
             font-weight: 700;
             text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .nav-links {
@@ -193,6 +199,7 @@
             text-decoration: none;
             font-weight: 500;
             padding: 8px 0;
+            transition: all 0.2s;
         }
 
         .nav-links li a:hover {
@@ -321,6 +328,7 @@
         .file-name {
             font-size: 14px;
             color: #374151;
+            word-break: break-all;
         }
 
         .remove-file {
@@ -331,6 +339,7 @@
             border-radius: 20px;
             font-size: 12px;
             cursor: pointer;
+            transition: all 0.2s;
         }
 
         .remove-file:hover {
@@ -369,6 +378,12 @@
 
         .action-btn:hover {
             transform: translateY(-2px);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
         }
 
         /* Loader */
@@ -412,136 +427,7 @@
             display: block;
         }
 
-        .other-tools {
-            background: white;
-            border-radius: 24px;
-            padding: 30px;
-            margin-top: 30px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-        }
-
-        .other-tools h3 {
-            color: #1e3a8a;
-            margin-bottom: 20px;
-            font-size: 22px;
-        }
-
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-            margin-bottom: 25px;
-        }
-
-        .tool-link {
-            display: block;
-            padding: 12px 18px;
-            background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            text-align: center;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .tool-link:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
-        }
-
-        .home-link {
-            display: inline-block;
-            padding: 12px 28px;
-            background: #6b7280;
-            color: white;
-            text-decoration: none;
-            border-radius: 40px;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .home-link:hover {
-            background: #4b5563;
-            transform: translateY(-2px);
-        }
-
-        .info-section {
-            background: white;
-            border-radius: 24px;
-            padding: 40px;
-            margin-top: 30px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-        }
-
-        .info-section h2 {
-            color: #1e3a8a;
-            font-size: 28px;
-            margin: 30px 0 20px 0;
-            border-bottom: 3px solid #2563eb;
-            display: inline-block;
-            padding-bottom: 10px;
-        }
-
-        .faq-section {
-            background: #f8fafc;
-            border-radius: 20px;
-            padding: 30px;
-            margin: 30px 0;
-        }
-
-        .faq-item {
-            margin-bottom: 20px;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 15px;
-        }
-
-        .faq-question {
-            font-weight: 700;
-            color: #1e3a8a;
-            font-size: 18px;
-            margin-bottom: 10px;
-        }
-
-        .faq-answer {
-            color: #475569;
-            line-height: 1.6;
-        }
-
-        .related-searches {
-            background: #f9fafb;
-            border-radius: 16px;
-            padding: 20px;
-            margin: 30px 0;
-            text-align: center;
-        }
-
-        .search-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-        }
-
-        .search-tag {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 30px;
-            padding: 6px 14px;
-            font-size: 13px;
-            color: #2563eb;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        .search-tag:hover {
-            background: #2563eb;
-            color: white;
-            transform: translateY(-2px);
-        }
-
+        /* Toast Notification */
         .toast-notification {
             position: fixed;
             bottom: 30px;
@@ -552,7 +438,8 @@
             padding: 12px 24px;
             border-radius: 50px;
             font-size: 14px;
-            z-index: 1000;
+            z-index: 10000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
             animation: slideUp 0.3s ease;
         }
 
@@ -561,57 +448,44 @@
             to { opacity: 1; transform: translateX(-50%) translateY(0); }
         }
 
-        .footer {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #cbd5e1;
-            padding: 60px 20px 30px;
-            margin-top: 40px;
-        }
-
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-        }
-
-        .footer-col h3, .footer-col h4 {
-            color: white;
-            margin-bottom: 20px;
-        }
-
-        .footer-col a {
-            display: block;
-            color: #94a3b8;
-            text-decoration: none;
-            padding: 6px 0;
-            font-size: 0.9rem;
-        }
-
-        .footer-col a:hover {
-            color: #60a5fa;
-            transform: translateX(5px);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 35px;
-            margin-top: 40px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-
         @media (max-width: 768px) {
             .navbar { padding: 12px 20px; }
             .nav-container { flex-direction: column; text-align: center; }
             .card-content { padding: 25px 20px; }
-            .info-section { padding: 25px 20px; }
         }
     </style>
   <script src="https://freeonlinetools203.com/script.js"></script>
 </head>
 <body>
-    
+
+<!-- ✅ NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <a href="https://freeonlinetools203.com/index.html">🛠️ FreeOnlineTools203</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="https://freeonlinetools203.com/index.html">🏠 Home</a></li>
+            <li class="dropdown" id="toolsDropdown">
+                <button class="dropbtn" id="toolsBtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <div class="dropdown-category" data-cat="pdf">📄 PDF Tools</div>
+                    <div class="category-tools" id="pdfTools">
+                        <a href="https://freeonlinetools203.com/pdf-merger.html">PDF Merger</a>
+                        <a href="https://freeonlinetools203.com/pdf-splitter.html">PDF Splitter</a>
+                    </div>
+                    <div class="dropdown-category" data-cat="social">📱 Social Media</div>
+                    <div class="category-tools" id="socialTools">
+                        <a href="https://freeonlinetools203.com/instagram-hashtag-generator.html">Instagram Hashtag</a>
+                        <a href="https://freeonlinetools203.com/tiktok-hashtag-generator.html">TikTok Hashtag</a>
+                    </div>
+                </div>
+            </li>
+            <li><a href="https://freeonlinetools203.com/blog.html">📝 Blog</a></li>
+        </ul>
+    </div>
+</nav>
+
 <div class="container">
     <div class="tool-card">
         <div class="card-header">
@@ -640,9 +514,9 @@
             </div>
 
             <div class="result-section" id="resultSection">
-                <div class="result-icon">✅</div>
-                <div class="result-title">Merge Complete!</div>
-                <div class="result-message" id="resultMessage">Your PDF files have been merged successfully.</div>
+                <div class="result-icon" style="font-size: 48px; margin-bottom: 10px;">✅</div>
+                <div class="result-title" style="font-size: 20px; font-weight: 700; color: #1e3a8a; margin-bottom: 5px;">Merge Complete!</div>
+                <div class="result-message" id="resultMessage" style="margin-bottom: 15px;">Your PDF files have been merged successfully.</div>
                 <button class="action-btn merge" id="downloadBtn" style="background: #10b981;">⬇️ Download Merged PDF</button>
             </div>
 
@@ -653,741 +527,63 @@
 
         </div>
     </div>
-
-<!-- ========== PDF TOOLS CATEGORY FOOTER START ========== -->
-
-<div class="container" style="max-width:1200px;margin:20px auto;padding:0 20px">
-<style>
-.pdf-related-section{max-width:1200px;margin:2rem auto;padding:0 1rem}
-.pdf-btn-home{display:inline-flex;align-items:center;gap:8px;background:#1e3a8a;color:#fff;padding:10px 24px;border-radius:50px;font-size:1rem;font-weight:600;text-decoration:none;transition:all .2s;margin-bottom:1rem}
-.pdf-btn-home:hover{background:#2563eb;transform:translateY(-2px)}
-.pdf-tools-box{background:linear-gradient(135deg,#fff7ed 0%,#fed7aa 100%);border-radius:24px;padding:1.8rem;border:1px solid #fdba74}
-.pdf-tools-title{font-size:1.5rem;font-weight:800;color:#7c2d12;margin-bottom:0.5rem;border-left:5px solid #ea580c;padding-left:16px}
-.pdf-tools-subtitle{font-size:0.9rem;color:#475569;margin-bottom:1.5rem;padding-left:21px}
-.pdf-tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px;margin-bottom:1.5rem}
-.pdf-tool-card{background:#fff;border-radius:16px;padding:14px 18px;transition:all 0.3s ease;border:1px solid #e2e8f0;box-shadow:0 2px 4px rgba(0,0,0,0.02)}
-.pdf-tool-card:hover{transform:translateY(-3px);box-shadow:0 12px 20px rgba(0,0,0,0.1);border-color:#fdba74}
-.pdf-tool-card a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#1e293b}
-.pdf-tool-icon{font-size:1.8rem;min-width:48px;text-align:center}
-.pdf-tool-info{flex:1}
-.pdf-tool-name{font-weight:700;font-size:1rem;color:#0f172a;margin-bottom:4px}
-.pdf-tool-desc{font-size:0.75rem;color:#64748b;line-height:1.3}
-.pdf-tool-badge{display:inline-block;background:#fff7ed;color:#9a3412;font-size:0.65rem;padding:2px 8px;border-radius:20px;margin-top:6px;font-weight:500}
-.pdf-pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:1.5rem;flex-wrap:wrap}
-.pdf-page-btn{background:#fff;border:1px solid #fdba74;padding:10px 20px;border-radius:40px;text-decoration:none;color:#7c2d12;font-weight:600;font-size:0.9rem;cursor:pointer;transition:all .2s}
-.pdf-page-btn:hover{background:#ea580c;color:#fff}
-.pdf-page-btn:disabled{opacity:0.4;cursor:not-allowed}
-.pdf-page-number{background:#fff;border:1px solid #fdba74;padding:8px 16px;border-radius:40px;color:#7c2d12;font-weight:600;cursor:pointer;transition:all .2s;min-width:40px;text-align:center}
-.pdf-page-number:hover{background:#fff7ed}
-.pdf-page-number.active{background:#7c2d12;color:#fff;border-color:#7c2d12}
-.pdf-page-info{font-size:0.85rem;color:#475569;margin-top:1rem;text-align:center}
-.pdf-stats-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:10px}
-.pdf-total-tools{background:#7c2d12;color:#fff;padding:6px 16px;border-radius:40px;font-size:0.85rem;font-weight:600}
-.pdf-category-filter{display:flex;gap:8px;flex-wrap:wrap}
-.pdf-filter-chip{background:#fff;border:1px solid #fdba74;padding:5px 14px;border-radius:30px;font-size:0.75rem;cursor:pointer;transition:all .2s;color:#7c2d12}
-.pdf-filter-chip:hover,.pdf-filter-chip.active{background:#ea580c;color:#fff}
-</style>
-
-<div class="pdf-related-section">
-  <a href="https://freeonlinetools203.com/index.html" class="pdf-btn-home">🏠 Back to Home</a>
-  <div class="pdf-tools-box">
-    <div class="pdf-tools-title">📄 PDF Tools</div>
-    <div class="pdf-tools-subtitle">⚡ Free PDF tools — merge, split, convert & more!</div>
-
-    <div class="pdf-stats-bar">
-      <div class="pdf-total-tools">🎯 Total 12 PDF Tools</div>
-      <div class="pdf-category-filter">
-        <span class="pdf-filter-chip active" data-filter="all">🔘 All</span>
-        <span class="pdf-filter-chip" data-filter="convert">🔄 Convert</span>
-        <span class="pdf-filter-chip" data-filter="manage">📂 Manage</span>
-      </div>
-    </div>
-
-    <div id="pdfToolsGrid" class="pdf-tools-grid"></div>
-
-    <div class="pdf-pagination">
-      <button class="pdf-page-btn" id="pdfPrevBtn" onclick="pdfChangePage(-1)">◀ Prev</button>
-      <div id="pdfPageNumbers"></div>
-      <button class="pdf-page-btn" id="pdfNextBtn" onclick="pdfChangePage(1)">Next ▶</button>
-    </div>
-    <div class="pdf-page-info" id="pdfPageInfo"></div>
-  </div>
-</div>
 </div>
 
-<script>
-const pdfToolsList = [
-  { name: "🔗 PDF Merger", desc: "Merge multiple PDF files into one", category: "manage", url: "https://freeonlinetools203.com/pdf-merger.html" },
-  { name: "✂️ PDF Splitter", desc: "Split PDF into separate pages or files", category: "manage", url: "https://freeonlinetools203.com/pdf-splitter.html" },
-  { name: "🔄 PDF Rotator", desc: "Rotate PDF pages to any angle", category: "manage", url: "https://freeonlinetools203.com/pdf-rotator.html" },
-  { name: "🖼️ PDF to Image", desc: "Convert PDF pages to image files", category: "convert", url: "https://freeonlinetools203.com/pdf-to-image.html" },
-  { name: "📷 PDF to JPG", desc: "Convert PDF pages to JPG format", category: "convert", url: "https://freeonlinetools203.com/pdf-to-jpg.html" },
-  { name: "🏞️ PDF to PNG", desc: "Convert PDF pages to PNG format", category: "convert", url: "https://freeonlinetools203.com/pdf-to-png.html" },
-  { name: "🖼️ PDF to BMP", desc: "Convert PDF pages to BMP format", category: "convert", url: "https://freeonlinetools203.com/pdf-to-bmp.html" },
-  { name: "🌐 PDF to WEBP", desc: "Convert PDF pages to WEBP format", category: "convert", url: "https://freeonlinetools203.com/pdf-to-webp.html" },
-  { name: "📸 PDF to TIFF", desc: "Convert PDF pages to TIFF format", category: "convert", url: "https://freeonlinetools203.com/pdf-to-tiff.html" },
-  { name: "📝 PDF to Word", desc: "Convert PDF documents to Word files", category: "convert", url: "https://freeonlinetools203.com/pdf-to-word.html" },
-  { name: "📊 PDF to Excel", desc: "Convert PDF tables to Excel sheets", category: "convert", url: "https://freeonlinetools203.com/pdf-to-excel.html" },
-  { name: "📃 PDF to Text", desc: "Extract text content from PDF files", category: "convert", url: "https://freeonlinetools203.com/pdf-to-text.html" }
-];
-
-let pdfCurrentPage = 1;
-let pdfCurrentFilter = "all";
-const pdfToolsPerPage = 8;
-
-function pdfGetFilteredTools() {
-  if (pdfCurrentFilter === "all") return pdfToolsList;
-  return pdfToolsList.filter(tool => tool.category === pdfCurrentFilter);
-}
-
-function pdfRenderTools() {
-  const filtered = pdfGetFilteredTools();
-  const totalPages = Math.ceil(filtered.length / pdfToolsPerPage);
-  const start = (pdfCurrentPage - 1) * pdfToolsPerPage;
-  const end = start + pdfToolsPerPage;
-  const pageTools = filtered.slice(start, end);
-
-  const grid = document.getElementById('pdfToolsGrid');
-  grid.innerHTML = pageTools.map(tool => `
-    <div class="pdf-tool-card">
-      <a href="${tool.url}">
-        <div class="pdf-tool-icon">${tool.name.split(' ')[0]}</div>
-        <div class="pdf-tool-info">
-          <div class="pdf-tool-name">${tool.name}</div>
-          <div class="pdf-tool-desc">${tool.desc}</div>
-          <span class="pdf-tool-badge">${
-            tool.category === 'convert' ? '🔄 Convert' : '📂 Manage'
-          }</span>
-        </div>
-      </a>
-    </div>
-  `).join('');
-
-  document.getElementById('pdfPageInfo').innerHTML = `📄 Page ${pdfCurrentPage} of ${totalPages} | 🎯 ${filtered.length} tools | 🔍 Filter: ${pdfCurrentFilter === 'all' ? 'All Tools' : pdfCurrentFilter}`;
-  pdfRenderPageNumbers();
-  pdfUpdateButtons();
-}
-
-function pdfRenderPageNumbers() {
-  const filtered = pdfGetFilteredTools();
-  const totalPages = Math.ceil(filtered.length / pdfToolsPerPage);
-  const container = document.getElementById('pdfPageNumbers');
-  if (!container) return;
-
-  let html = '';
-  let startPage = Math.max(1, pdfCurrentPage - 2);
-  let endPage = Math.min(totalPages, pdfCurrentPage + 2);
-
-  if (startPage > 1) {
-    html += `<span class="pdf-page-number" onclick="pdfGoToPage(1)">1</span>`;
-    if (startPage > 2) html += `<span style="padding:0 4px">...</span>`;
-  }
-  for (let i = startPage; i <= endPage; i++) {
-    html += `<span class="pdf-page-number ${i === pdfCurrentPage ? 'active' : ''}" onclick="pdfGoToPage(${i})">${i}</span>`;
-  }
-  if (endPage < totalPages) {
-    if (endPage < totalPages - 1) html += `<span style="padding:0 4px">...</span>`;
-    html += `<span class="pdf-page-number" onclick="pdfGoToPage(${totalPages})">${totalPages}</span>`;
-  }
-
-  container.innerHTML = html;
-}
-
-function pdfUpdateButtons() {
-  const filtered = pdfGetFilteredTools();
-  const totalPages = Math.ceil(filtered.length / pdfToolsPerPage);
-  const prevBtn = document.getElementById('pdfPrevBtn');
-  const nextBtn = document.getElementById('pdfNextBtn');
-  if (prevBtn) prevBtn.disabled = pdfCurrentPage === 1;
-  if (nextBtn) nextBtn.disabled = pdfCurrentPage === totalPages;
-}
-
-function pdfChangePage(direction) {
-  const filtered = pdfGetFilteredTools();
-  const totalPages = Math.ceil(filtered.length / pdfToolsPerPage);
-  const newPage = pdfCurrentPage + direction;
-  if (newPage >= 1 && newPage <= totalPages) {
-    pdfCurrentPage = newPage;
-    pdfRenderTools();
-  }
-}
-
-function pdfGoToPage(page) {
-  const filtered = pdfGetFilteredTools();
-  const totalPages = Math.ceil(filtered.length / pdfToolsPerPage);
-  if (page >= 1 && page <= totalPages) {
-    pdfCurrentPage = page;
-    pdfRenderTools();
-  }
-}
-
-function pdfSetFilter(filter) {
-  pdfCurrentFilter = filter;
-  pdfCurrentPage = 1;
-  pdfRenderTools();
-  document.querySelectorAll('.pdf-filter-chip').forEach(chip => {
-    chip.classList.toggle('active', chip.getAttribute('data-filter') === filter);
-  });
-}
-
-// ✅ Sirf ek baar
-document.addEventListener('DOMContentLoaded', () => {
-  pdfRenderTools();
-  document.querySelectorAll('.pdf-filter-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      pdfSetFilter(chip.getAttribute('data-filter'));
-    });
-  });
-});
-</script>
-
-<!-- ========== PDF TOOLS CATEGORY FOOTER END ========== -->
-
-   <!-- ========== SEO ARTICLE START ========== -->
-
-<div class="article-container" style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
-    <div style="background: #ffffff; border-radius: 24px; padding: 45px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
-
-        <!-- Main Title -->
-        <h1 style="color: #1a1a2e; font-size: 34px; margin-bottom: 10px; border-left: 5px solid #e94560; padding-left: 20px;">
-            📄 PDF Merger: Best Free Tool to Merge PDF Files Online 2026
-        </h1>
-        <p style="color: #6b7280; margin-bottom: 25px; padding-left: 25px;">
-            📅 Updated: August 11, 2026 | 👁️ 16 min read | 📊 50,000+ Monthly Users | ⭐ 4.8/5 Rating
-        </p>
-
-        <!-- Introduction Box -->
-        <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 30px; border-radius: 20px; margin-bottom: 30px;">
-            <p style="font-size: 18px; line-height: 1.8; margin: 0;">
-                <strong>📄 What is a PDF Merger?</strong> 
-                A <strong>PDF merger</strong> is a free online tool that combines multiple PDF files into a single document. Also known as a <strong>PDF combiner</strong> or <strong>PDF joiner</strong>, our tool helps you <strong>merge PDF files</strong> quickly and easily. Whether you need to <strong>combine PDF files</strong> for work, school, or personal use, our <strong>free PDF merger</strong> makes it simple. You can <strong>merge PDF without signup</strong>, with no watermark, and no file size limits. Our tool supports <strong>PDFgear merge PDF</strong>, <strong>pdftk merge PDF</strong>, <strong>Soda PDF merge</strong>, and all standard PDF formats. Trusted by 50,000+ users worldwide, this <strong>merge PDF free</strong> tool is completely free and requires no registration.
-            </p>
-        </div>
-
-        <!-- Stats Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 35px;">
-            <div style="background: #f1f5f9; padding: 18px; border-radius: 16px; text-align: center;">
-                <div style="font-size: 28px; font-weight: 800; color: #1a1a2e;">50K+</div>
-                <div style="color: #6b7280; font-size: 14px;">Monthly Users</div>
-            </div>
-            <div style="background: #f1f5f9; padding: 18px; border-radius: 16px; text-align: center;">
-                <div style="font-size: 28px; font-weight: 800; color: #1a1a2e;">4.8/5</div>
-                <div style="color: #6b7280; font-size: 14px;">User Rating</div>
-            </div>
-            <div style="background: #f1f5f9; padding: 18px; border-radius: 16px; text-align: center;">
-                <div style="font-size: 28px; font-weight: 800; color: #1a1a2e;">100%</div>
-                <div style="color: #6b7280; font-size: 14px;">Free to Use</div>
-            </div>
-            <div style="background: #f1f5f9; padding: 18px; border-radius: 16px; text-align: center;">
-                <div style="font-size: 28px; font-weight: 800; color: #1a1a2e;">No</div>
-                <div style="color: #6b7280; font-size: 14px;">Watermark</div>
-            </div>
-        </div>
-
-        <!-- Table of Contents -->
-        <div style="background: #f8fafc; padding: 25px; border-radius: 18px; margin-bottom: 35px; border: 1px solid #e2e8f0;">
-            <h3 style="color: #1a1a2e; margin-top: 0; font-size: 22px;">📚 Table of Contents</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px;">
-                <ul style="margin: 0; padding-left: 20px;">
-                    <li><a href="#section1" style="color: #e94560; text-decoration: none;">1. What is a PDF Merger?</a></li>
-                    <li><a href="#section2" style="color: #e94560; text-decoration: none;">2. How to Merge PDF Files</a></li>
-                    <li><a href="#section3" style="color: #e94560; text-decoration: none;">3. Popular PDF Merge Tools</a></li>
-                    <li><a href="#section4" style="color: #e94560; text-decoration: none;">4. Why Choose This PDF Merger</a></li>
-                    <li><a href="#section5" style="color: #e94560; text-decoration: none;">5. How to Merge on Different Platforms</a></li>
-                    <li><a href="#section6" style="color: #e94560; text-decoration: none;">6. Low Competition Keywords</a></li>
-                </ul>
-                <ul style="margin: 0; padding-left: 20px;">
-                    <li><a href="#section7" style="color: #e94560; text-decoration: none;">7. Merge Word to PDF</a></li>
-                    <li><a href="#section8" style="color: #e94560; text-decoration: none;">8. PDF Merger Best Practices</a></li>
-                    <li><a href="#section9" style="color: #e94560; text-decoration: none;">9. Frequently Asked Questions</a></li>
-                    <li><a href="#section10" style="color: #e94560; text-decoration: none;">10. Conclusion</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- SECTION 1 -->
-        <h2 id="section1" style="color: #1a1a2e; font-size: 27px; margin: 40px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-            📄 1. What is a PDF Merger?
-        </h2>
-        <p style="line-height: 1.8; font-size: 16px;">
-            A <strong>PDF merger</strong> is a free online tool that combines multiple PDF files into a single document. Also known as a <strong>PDF combiner</strong> or <strong>PDF joiner</strong>, our tool helps you <strong>merge PDF files</strong> quickly and easily. Whether you need to <strong>combine PDF files</strong> for work, school, or personal use, our <strong>free PDF merger</strong> makes it simple.
-        </p>
-        <p style="line-height: 1.8; font-size: 16px;">
-            You can <strong>merge PDF without signup</strong>, with no watermark, and no file size limits. Our tool supports all standard PDF formats and works on all devices including Windows, Mac, iPhone, and Android.
-        </p>
-
-        <div style="background: #fef3c7; padding: 18px 22px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #f59e0b;">
-            <p style="margin: 0; font-size: 15px;">
-                <strong>📌 Did You Know?</strong> Over 2.5 trillion PDF files are created each year. A good <strong>PDF merger</strong> can save you hours of manual work when combining documents!
-            </p>
-        </div>
-
-        <!-- SECTION 2 -->
-        <h2 id="section2" style="color: #1a1a2e; font-size: 27px; margin: 40px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-            🛠️ 2. How to Merge PDF Files
-        </h2>
-        <p style="line-height: 1.8; font-size: 16px;">
-            Using our <strong>merge PDF free</strong> tool is simple:
-        </p>
-        <ol style="line-height: 2.2; font-size: 16px; padding-left: 25px;">
-            <li><strong>Upload PDF Files:</strong> Upload multiple PDF files (up to 10 files)</li>
-            <li><strong>Arrange Files:</strong> Drag and drop to reorder files if needed</li>
-            <li><strong>Click "Merge PDF":</strong> Press the merge button</li>
-            <li><strong>Wait for Processing:</strong> Our tool combines your files instantly</li>
-            <li><strong>Download:</strong> Download your merged PDF file</li>
-        </ol>
-        <p style="line-height: 1.8; font-size: 16px;">
-            Our <strong>PDF combiner</strong> processes everything in your browser, ensuring your files remain private and secure.
-        </p>
-
-        <!-- SECTION 3 -->
-        <h2 id="section3" style="color: #1a1a2e; font-size: 27px; margin: 40px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-            📊 3. Popular PDF Merge Tools
-        </h2>
-        <p style="line-height: 1.8; font-size: 16px;">
-            Here are the most popular <strong>PDF merge tools</strong> available:
-        </p>
-        <ul style="line-height: 2.2; font-size: 16px; padding-left: 25px;">
-            <li><strong>PDFgear Merge PDF:</strong> Popular free tool similar to ours</li>
-            <li><strong>Soda PDF Merge:</strong> Online merging solution</li>
-            <li><strong>PDFtk Merge PDF:</strong> Command-line tool for advanced users</li>
-            <li><strong>Python Merge PDF:</strong> Programmatic solution for developers</li>
-            <li><strong>Chrome Extension PDF Merge:</strong> Browser-based merging</li>
-            <li><strong>Foxit Reader Merge PDF:</strong> Desktop application</li>
-        </ul>
-        <p style="line-height: 1.8; font-size: 16px;">
-            Our <strong>free PDF merger</strong> offers the same functionality without any registration or watermark.
-        </p>
-
-        <!-- SECTION 4 -->
-        <h2 id="section4" style="color: #1a1a2e; font-size: 27px; margin: 40px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-            ✅ 4. Why Choose Our PDF Merger?
-        </h2>
-        <ul style="line-height: 2.2; font-size: 16px; padding-left: 25px;">
-            <li><strong>✅ 100% Free:</strong> No registration, no signup, no credit card</li>
-            <li><strong>✅ No Watermark:</strong> Clean output without any watermark</li>
-            <li><strong>✅ Fast Processing:</strong> Merge PDF files in seconds</li>
-            <li><strong>✅ Privacy Protected:</strong> Files processed locally in your browser</li>
-            <li><strong>✅ Mobile Friendly:</strong> Works on all devices including iPhone and Android</li>
-            <li><strong>✅ No File Size Limits:</strong> Merge large PDF files without restrictions</li>
-            <li><strong>✅ All Platforms:</strong> Works on Windows, Mac, Linux, iPhone, Android</li>
-        </ul>
-
-        <!-- SECTION 5 -->
-        <h2 id="section5" style="color: #1a1a2e; font-size: 27px; margin: 40px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-            📱 5. How to Merge PDF on Different Platforms
-        </h2>
-
-        <h4 style="color: #1a1a2e; margin: 20px 0 10px;">🖥️ How to Merge PDF on Mac</h4>
-        <p style="line-height: 1.8; font-size: 16px;">To <strong>merge PDF on Mac</strong> or <strong>how to merge PDF files on Mac</strong>, simply use our online tool. No software installation required. <strong>How to merge PDF on Mac</strong> - just upload, merge, and download!</p>
-
-        <h4 style="color: #1a1a2e; margin: 20px 0 10px;">📱 How to Merge PDF on iPhone</h4>
-        <p style="line-height: 1.8; font-size: 16px;">To <strong>merge PDF files on iPhone</strong>, open our tool in Safari or Chrome, upload files, and merge. Works perfectly on iOS devices.</p>
-
-        <h4 style="color: #1a1a2e; margin: 20px 0 10px;">📱 How to Merge PDF in Android</h4>
-        <p style="line-height: 1.8; font-size: 16px;">To <strong>merge PDF files in Android</strong>, use our mobile-friendly tool. No app download needed - works in any browser.</p>
-
-        <h4 style="color: #1a1a2e; margin: 20px 0 10px;">📝 How to Merge Word Documents into One PDF</h4>
-        <p style="line-height: 1.8; font-size: 16px;">To <strong>merge Word documents into one PDF</strong>, convert Word files to PDF first, then use our <strong>PDF combiner</strong> to merge them into a single document.</p>
-
-        <div style="background: #ecfdf5; padding: 18px 22px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #10b981;">
-            <p style="margin: 0; font-size: 15px;">
-                <strong>💡 Pro Tip:</strong> Our PDF merger works on all devices - no software installation required. Whether you're on Mac, Windows, iPhone, or Android, just open your browser and start merging!
-            </p>
-        </div>
-
-        <!-- SECTION 6 - Low Competition Keywords -->
-        <h2 id="section6" style="color: #1a1a2e; font-size: 27px; margin: 40px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-            🔑 6. Low Competition Keywords for PDF Merger
-        </h2>
-        <p style="line-height: 1.8; font-size: 16px;">
-            Target these <strong>low competition keywords</strong> for faster ranking:
-        </p>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 20px 0;">
-            <div style="background: #f0fdf4; padding: 10px 16px; border-radius: 10px; border: 1px solid #86efac; text-align: center; font-size: 14px; font-weight: 500;">pdf merger free</div>
-            <div style="background: #f0fdf4; padding: 10px 16px; border-radius: 10px; border: 1px solid #86efac; text-align: center; font-size: 14px; font-weight: 500;">merge pdf free</div>
-            <div style="background: #f0fdf4; padding: 10px 16px; border-radius: 10px; border: 1px solid #86efac; text-align: center; font-size: 14px; font-weight: 500;">pdf combiner</div>
-            <div style="background: #f0fdf4; padding: 10px 16px; border-radius: 10px; border: 1px solid #86efac; text-align: center; font-size: 14px; font-weight: 500;">pdfgear merge pdf</div>
-            <div style="background: #f0fdf4; padding: 10px 16px; border-radius: 10px; border: 1px solid #86efac; text-align: center; font-size: 14px; font-weight: 500;">soda pdf merge</div>
-            <div style="background: #f0fdf4; padding: 10px 16px; border-radius: 10px; border: 1px solid #86efac; text-align: center; font-size: 14px; font-weight: 500;">pdftk merge pdf</div>
-        </div>
-
-        <h4 style="color: #1a1a2e; font-size: 18px; margin: 20px 0 10px;">📌 Long-Tail Low Competition Keywords</h4>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 15px 0;">
-            <div style="background: #f8fafc; padding: 10px 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px;">how to merge two pdf files into one on mac</div>
-            <div style="background: #f8fafc; padding: 10px 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px;">how to merge word documents into one pdf</div>
-            <div style="background: #f8fafc; padding: 10px 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px;">how to merge pdf on mac</div>
-            <div style="background: #f8fafc; padding: 10px 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px;">foxit reader how to merge pdf files</div>
-            <div style="background: #f8fafc; padding: 10px 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px;">how to merge pdf files on iphone</div>
-            <div style="background: #f8fafc; padding: 10px 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px;">how to merge multiple word files into one pdf</div>
-            <div style="background: #f8fafc; padding: 10px 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px;">free pdf merger reddit</div>
-            <div style="background: #f8fafc; padding: 10px 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px;">how to merge certified pdf files</div>
-            <div style="background: #f8fafc; padding: 10px 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px;">how to merge pdf files in android</div>
-            <div style="background: #f8fafc; padding: 10px 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px;">how to do a mail merge with a pdf document</div>
-        </div>
-
-        <!-- SECTION 7 -->
-        <h2 id="section7" style="color: #1a1a2e; font-size: 27px; margin: 40px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-            📝 7. Merge Word to PDF
-        </h2>
-        <p style="line-height: 1.8; font-size: 16px;">
-            Need to <strong>merge Word to PDF</strong>? Here's how:
-        </p>
-        <ul style="line-height: 2.2; font-size: 16px; padding-left: 25px;">
-            <li><strong>Convert Word to PDF:</strong> First convert each Word document to PDF</li>
-            <li><strong>Upload PDF Files:</strong> Upload all converted PDF files to our <strong>PDF combiner</strong></li>
-            <li><strong>Merge:</strong> Click merge to combine all files into one PDF</li>
-        </ul>
-        <p style="line-height: 1.8; font-size: 16px;">
-            To <strong>merge Word documents into one PDF</strong> or <strong>merge several Word documents into one PDF</strong>, our tool makes it simple and fast.
-        </p>
-
-        <!-- SECTION 8 -->
-        <h2 id="section8" style="color: #1a1a2e; font-size: 27px; margin: 40px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-            📈 8. PDF Merger Best Practices
-        </h2>
-        <ul style="line-height: 2.2; font-size: 16px; padding-left: 25px;">
-            <li><strong>Check File Order:</strong> Arrange files in the correct order before merging</li>
-            <li><strong>Verify File Types:</strong> Make sure all files are valid PDFs</li>
-            <li><strong>Check File Size:</strong> Large files may take longer to process</li>
-            <li><strong>Save a Backup:</strong> Keep original files before merging</li>
-            <li><strong>Use Compression:</strong> If needed, compress the merged PDF to reduce file size</li>
-        </ul>
-
-        <!-- SECTION 9 - FAQ -->
-        <h2 id="section9" style="color: #1a1a2e; font-size: 27px; margin: 40px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-            ❓ 9. Frequently Asked Questions (FAQ)
-        </h2>
-
-        <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
-            <div style="font-weight: 700; font-size: 18px; color: #1a1a2e; margin-bottom: 8px;">❓ How to merge PDF files for free?</div>
-            <div style="font-size: 15px; line-height: 1.8; color: #374151;">Upload your PDF files to our <strong>free PDF merger</strong>, click Merge, and download the combined PDF instantly. No registration required.</div>
-        </div>
-
-        <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
-            <div style="font-weight: 700; font-size: 18px; color: #1a1a2e; margin-bottom: 8px;">❓ Can I merge PDF without signup?</div>
-            <div style="font-size: 15px; line-height: 1.8; color: #374151;">Yes! Our <strong>PDF merger</strong> requires no registration or signup. Completely free to use.</div>
-        </div>
-
-        <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
-            <div style="font-weight: 700; font-size: 18px; color: #1a1a2e; margin-bottom: 8px;">❓ Is PDFgear merge PDF free?</div>
-            <div style="font-size: 15px; line-height: 1.8; color: #374151;">Our tool is similar to PDFgear - completely free with no limitations and no watermark.</div>
-        </div>
-
-        <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
-            <div style="font-weight: 700; font-size: 18px; color: #1a1a2e; margin-bottom: 8px;">❓ How to merge PDF on Mac?</div>
-            <div style="font-size: 15px; line-height: 1.8; color: #374151;">To <strong>merge PDF on Mac</strong>, simply open our tool in your browser, upload files, and merge. No software installation needed.</div>
-        </div>
-
-        <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
-            <div style="font-weight: 700; font-size: 18px; color: #1a1a2e; margin-bottom: 8px;">❓ How to merge Word documents into one PDF?</div>
-            <div style="font-size: 15px; line-height: 1.8; color: #374151;">Convert Word files to PDF first, then use our <strong>PDF combiner</strong> to merge them into a single document.</div>
-        </div>
-
-        <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
-            <div style="font-weight: 700; font-size: 18px; color: #1a1a2e; margin-bottom: 8px;">❓ What is PDFtk merge PDF?</div>
-            <div style="font-size: 15px; line-height: 1.8; color: #374151;"><strong>PDFtk merge PDF</strong> is a command-line tool for merging PDFs. Our tool offers the same functionality with a simple web interface.</div>
-        </div>
-
-        <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
-            <div style="font-weight: 700; font-size: 18px; color: #1a1a2e; margin-bottom: 8px;">❓ How to merge PDF files in Foxit Reader?</div>
-            <div style="font-size: 15px; line-height: 1.8; color: #374151;">In Foxit Reader, go to File > Create > Combine Files. Or use our <strong>free PDF merger</strong> online for faster results.</div>
-        </div>
-
-        <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
-            <div style="font-weight: 700; font-size: 18px; color: #1a1a2e; margin-bottom: 8px;">❓ How to merge PDF files on iPhone?</div>
-            <div style="font-size: 15px; line-height: 1.8; color: #374151;">To <strong>merge PDF files on iPhone</strong>, open our tool in Safari, upload files, and merge. Works perfectly on iOS devices.</div>
-        </div>
-
-        <div style="margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
-            <div style="font-weight: 700; font-size: 18px; color: #1a1a2e; margin-bottom: 8px;">❓ What is Soda PDF merge?</div>
-            <div style="font-size: 15px; line-height: 1.8; color: #374151;"><strong>Soda PDF merge</strong> is an online PDF merging tool. Our <strong>merge PDF free</strong> tool offers similar functionality with no registration required.</div>
-        </div>
-
-        <!-- SECTION 10 - Conclusion -->
-        <h2 id="section10" style="color: #1a1a2e; font-size: 27px; margin: 40px 0 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-            🎯 10. Conclusion - Start Merging PDF Files Today!
-        </h2>
-        <p style="line-height: 1.8; font-size: 16px;">
-            Our <strong>free PDF merger</strong> is the ultimate tool for combining PDF files quickly and easily. Whether you need to <strong>merge PDF without signup</strong>, combine PDF files for work, or merge documents on your Mac or iPhone, we've got you covered.
-        </p>
-        <p style="line-height: 1.8; font-size: 16px;">
-            <strong>Key takeaways:</strong>
-        </p>
-        <ul style="line-height: 2; font-size: 16px;">
-            <li>✅ Use our <strong>PDF combiner</strong> to merge files instantly</li>
-            <li>✅ No registration, no watermark, no file size limits</li>
-            <li>✅ Works on all devices - Windows, Mac, iPhone, Android</li>
-            <li>✅ Merge Word documents to PDF with ease</li>
-            <li>✅ Target <strong>low competition keywords</strong> for better SEO</li>
-            <li>✅ 100% free, no registration, unlimited usage</li>
-        </ul>
-        <p style="line-height: 1.8; font-size: 16px;">
-            Start using our <strong>PDF merger</strong> today and combine your PDF files in seconds!
-        </p>
-
-        <!-- Related Searches -->
-        <div style="background: #f8fafc; padding: 25px; border-radius: 18px; margin: 35px 0; border: 1px solid #e2e8f0;">
-            <h4 style="color: #1a1a2e; margin-top: 0; font-size: 20px;">🔍 People Also Search For</h4>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <span style="background: #ffffff; padding: 8px 16px; border-radius: 50px; font-size: 14px; border: 1px solid #e2e8f0;">pdf merger</span>
-                <span style="background: #ffffff; padding: 8px 16px; border-radius: 50px; font-size: 14px; border: 1px solid #e2e8f0;">pdf merger free</span>
-                <span style="background: #ffffff; padding: 8px 16px; border-radius: 50px; font-size: 14px; border: 1px solid #e2e8f0;">merge pdf free</span>
-                <span style="background: #ffffff; padding: 8px 16px; border-radius: 50px; font-size: 14px; border: 1px solid #e2e8f0;">pdf combiner</span>
-                <span style="background: #ffffff; padding: 8px 16px; border-radius: 50px; font-size: 14px; border: 1px solid #e2e8f0;">pdfgear merge pdf</span>
-                <span style="background: #ffffff; padding: 8px 16px; border-radius: 50px; font-size: 14px; border: 1px solid #e2e8f0;">soda pdf merge</span>
-                <span style="background: #ffffff; padding: 8px 16px; border-radius: 50px; font-size: 14px; border: 1px solid #e2e8f0;">pdftk merge pdf</span>
-                <span style="background: #ffffff; padding: 8px 16px; border-radius: 50px; font-size: 14px; border: 1px solid #e2e8f0;">python merge pdf</span>
-                <span style="background: #ffffff; padding: 8px 16px; border-radius: 50px; font-size: 14px; border: 1px solid #e2e8f0;">pdf merger reddit</span>
-                <span style="background: #ffffff; padding: 8px 16px; border-radius: 50px; font-size: 14px; border: 1px solid #e2e8f0;">how to merge pdf on mac</span>
-            </div>
-        </div>
-
-        <!-- Internal Links -->
-        <div style="background: #f0f9ff; padding: 18px; border-radius: 20px; text-align: center; margin: 30px 0; border: 1px solid #bae6fd;">
-            <p style="margin: 0; font-size: 1rem;">
-                🔗 <a href="#" onclick="showShareModal(); return false;" style="color: #1a1a2e; font-weight: bold; text-decoration: underline;">📤 Share: PDF Merger</a> 
-                | 
-                🏠 <a href="https://freeonlinetools203.com/index.html" style="color: #1a1a2e; font-weight: bold; text-decoration: underline;">Home Page</a>
-            </p>
-            <p style="margin: 5px 0 0 0; font-size: 0.85rem; color: #6b7280;">
-                🔗 <span id="pageLinkDisplay">https://freeonlinetools203.com/pdf-merger.html</span>
-            </p>
-        </div>
-
-        <!-- Share Modal -->
-        <div id="shareModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
-            <div style="background: white; border-radius: 24px; padding: 30px; max-width: 450px; width: 90%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
-                <h3 style="color: #1a1a2e; margin-top: 0;">📤 Share This Tool</h3>
-                <p style="color: #6b7280; margin-bottom: 20px;">Share the PDF Merger with your friends and colleagues!</p>
-                <div style="background: #f1f5f9; padding: 10px 15px; border-radius: 10px; margin-bottom: 20px; word-break: break-all;">
-                    <span style="font-size: 0.85rem; color: #1a1a2e;">https://freeonlinetools203.com/pdf-merger.html</span>
-                </div>
-                <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px;">
-                    <button onclick="shareOn('whatsapp')" style="background:#25D366; border:none; color:white; padding:12px 18px; border-radius:50px; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:8px; font-size:14px; flex:1; min-width:80px; justify-content:center;">📱 WhatsApp</button>
-                    <button onclick="shareOn('facebook')" style="background:#1877F2; border:none; color:white; padding:12px 18px; border-radius:50px; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:8px; font-size:14px; flex:1; min-width:80px; justify-content:center;">📘 Facebook</button>
-                    <button onclick="shareOn('twitter')" style="background:#1DA1F2; border:none; color:white; padding:12px 18px; border-radius:50px; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:8px; font-size:14px; flex:1; min-width:80px; justify-content:center;">🐦 Twitter</button>
-                    <button onclick="shareOn('linkedin')" style="background:#0077B5; border:none; color:white; padding:12px 18px; border-radius:50px; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:8px; font-size:14px; flex:1; min-width:80px; justify-content:center;">🔗 LinkedIn</button>
-                    <button onclick="shareOn('tiktok')" style="background:#000000; border:none; color:white; padding:12px 18px; border-radius:50px; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:8px; font-size:14px; flex:1; min-width:80px; justify-content:center;">🎵 TikTok</button>
-                    <button onclick="copyLink()" style="background:#1a1a2e; border:none; color:white; padding:12px 18px; border-radius:50px; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:8px; font-size:14px; flex:1; min-width:80px; justify-content:center;">📋 Copy Link</button>
-                </div>
-                <button onclick="closeShareModal()" style="background:#e5e7eb; border:none; color:#374151; padding:10px 30px; border-radius:40px; cursor:pointer; font-weight:600; font-size:14px;">Close</button>
-            </div>
-        </div>
-
-        <script>
-            function showShareModal() {
-                document.getElementById('shareModal').style.display = 'flex';
-            }
-            function closeShareModal() {
-                document.getElementById('shareModal').style.display = 'none';
-            }
-            function shareOn(platform) {
-                const url = encodeURIComponent('https://freeonlinetools203.com/pdf-merger.html');
-                const text = encodeURIComponent('📄 Check out this amazing PDF Merger tool! Merge PDF files instantly for free - no signup, no watermark, no limits!');
-                let shareUrl = '';
-                switch(platform) {
-                    case 'whatsapp': shareUrl = `https://wa.me/?text=${text}%20${url}`; break;
-                    case 'facebook': shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`; break;
-                    case 'twitter': shareUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}`; break;
-                    case 'linkedin': shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`; break;
-                    case 'tiktok': shareUrl = `https://www.tiktok.com/share?url=${url}`; break;
-                }
-                window.open(shareUrl, '_blank');
-            }
-            function copyLink() {
-                const link = 'https://freeonlinetools203.com/pdf-merger.html';
-                navigator.clipboard.writeText(link).then(function() {
-                    alert('✅ Link copied to clipboard!');
-                }).catch(function() {
-                    prompt('Copy this link:', link);
-                });
-            }
-        </script>
-
-    </div>
-</div>
-
-<!-- ========== SEO ARTICLE END ========== -->
 <!-- ========== FINAL CLEAN SOCIAL MEDIA FOOTER START ========== -->
-
 <footer style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #cbd5e1; padding: 40px 20px 25px; margin-top: 50px; position: relative; overflow: hidden;">
-    
-    <!-- Animated Gradient Line -->
     <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec489a, #3b82f6); background-size: 300% 100%; animation: gradientMove 3s ease infinite;"></div>
-    
     <style>
         @keyframes gradientMove {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-            100% { transform: translateY(0px); }
-        }
-        .footer-link {
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-        .footer-link:hover {
-            transform: translateX(5px);
-            color: #60a5fa !important;
-        }
-        .social-btn {
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            border: none;
-            color: white;
-            font-size: 18px;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-        }
-        .social-btn:hover {
-            transform: translateY(-3px) scale(1.1);
-            filter: brightness(1.1);
-        }
-        .footer-col {
-            animation: float 4s ease-in-out infinite;
-        }
-        .footer-col:nth-child(2) { animation-delay: 0.5s; }
-        .footer-col:nth-child(3) { animation-delay: 1s; }
-        .footer-col:nth-child(4) { animation-delay: 1.5s; }
+        .footer-link { transition: all 0.3s ease; display: inline-block; }
+        .footer-link:hover { transform: translateX(5px); color: #60a5fa !important; }
+        .social-btn { transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: none; color: white; font-size: 18px; width: 36px; height: 36px; border-radius: 50%; }
+        .social-btn:hover { transform: translateY(-3px) scale(1.1); filter: brightness(1.1); }
     </style>
-
     <div style="max-width: 1100px; margin: 0 auto;">
-        
-        <!-- Footer Grid - 4 Columns -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 25px; margin-bottom: 25px;">
-            
-            <!-- Column 1: Brand Info with SOCIAL MEDIA BUTTONS -->
-            <div class="footer-col">
+            <div>
                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
                     <span style="font-size: 22px;">✨</span>
                     <h3 style="color: white; font-size: 1rem; margin: 0;">Free Online Tools 203</h3>
                 </div>
                 <p style="font-size: 0.7rem; line-height: 1.5; color: #94a3b8; margin-bottom: 10px;">100% free online tools for social media, SEO, calculators & fun games.</p>
-                
-                <!-- SOCIAL MEDIA SHARE BUTTONS -->
-                <div>
-                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                        <button onclick="sharePage('facebook')" class="social-btn" style="background: #1877F2; width: 32px; height: 32px; font-size: 15px;">📘</button>
-                        <button onclick="sharePage('twitter')" class="social-btn" style="background: #1DA1F2; width: 32px; height: 32px; font-size: 15px;">🐦</button>
-                        <button onclick="sharePage('whatsapp')" class="social-btn" style="background: #25D366; width: 32px; height: 32px; font-size: 15px;">💬</button>
-                        <button onclick="sharePage('linkedin')" class="social-btn" style="background: #0077B5; width: 32px; height: 32px; font-size: 15px;">🔗</button>
-                        <button onclick="copyPageLink()" class="social-btn" style="background: #6b7280; width: 32px; height: 32px; font-size: 13px;">📋</button>
-                    </div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button onclick="sharePage('facebook')" class="social-btn" style="background: #1877F2; width: 32px; height: 32px; font-size: 15px;">📘</button>
+                    <button onclick="sharePage('twitter')" class="social-btn" style="background: #1DA1F2; width: 32px; height: 32px; font-size: 15px;">🐦</button>
+                    <button onclick="sharePage('whatsapp')" class="social-btn" style="background: #25D366; width: 32px; height: 32px; font-size: 15px;">💬</button>
+                    <button onclick="sharePage('linkedin')" class="social-btn" style="background: #0077B5; width: 32px; height: 32px; font-size: 15px;">🔗</button>
+                    <button onclick="copyPageLink()" class="social-btn" style="background: #6b7280; width: 32px; height: 32px; font-size: 13px;">📋</button>
                 </div>
             </div>
-            
-            <!-- Column 2: Quick Links -->
-            <div class="footer-col">
+            <div>
                 <h4 style="color: white; font-size: 0.85rem; margin-bottom: 12px; border-left: 3px solid #3b82f6; padding-left: 10px;">📄 Quick Links</h4>
-                <div>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/index.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">🏠 Home</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/about.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">ℹ️ About</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/contact.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">📧 Contact</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/privacy-policy.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">🔒 Privacy</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/terms-conditions.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">📜 Terms</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/disclaimer.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">⚠️ Disclaimer</a></p>
-                </div>
+                <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/index.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">🏠 Home</a></p>
+                <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/about.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">ℹ️ About</a></p>
+                <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/contact.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">📧 Contact</a></p>
+                <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/privacy-policy.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">🔒 Privacy</a></p>
             </div>
-            
-            <!-- Column 3: Social Media Tools (5 Trending) -->
-            <div class="footer-col">
+            <div>
                 <h4 style="color: white; font-size: 0.85rem; margin-bottom: 12px; border-left: 3px solid #8b5cf6; padding-left: 10px;">📱 Social Media</h4>
-                <div>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/instagram-hashtag-generator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">📸 Instagram Hashtag Generator</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/tiktok-hashtag-generator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">🎵 TikTok Hashtag Generator</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/facebook-hashtag-generator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">📘 Facebook Hashtag Generator</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/linkedin-hashtag-generator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">💼 LinkedIn Hashtag Generator</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/pinterest-hashtag-generator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">📌 Pinterest Hashtag Generator</a></p>
-                </div>
+                <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/instagram-hashtag-generator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">📸 Instagram Hashtag</a></p>
+                <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/tiktok-hashtag-generator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">🎵 TikTok Hashtag</a></p>
+                <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/facebook-hashtag-generator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">📘 Facebook Hashtag</a></p>
             </div>
-            
-            <!-- Column 4: Popular Tools (5 Trending) -->
-            <div class="footer-col">
+            <div>
                 <h4 style="color: white; font-size: 0.85rem; margin-bottom: 12px; border-left: 3px solid #f59e0b; padding-left: 10px;">⭐ Trending Tools</h4>
-                <div>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/age-calculator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">📅 Age Calculator</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/keyword-density-checker.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">🔍 Keyword Density Checker</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/spin-the-wheel.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">🎡 Spin The Wheel</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/yes-no-wheel.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">✅ Yes/No Wheel</a></p>
-                    <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/bmi-calculator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">⚖️ BMI Calculator</a></p>
-                </div>
+                <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/age-calculator.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">📅 Age Calculator</a></p>
+                <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/keyword-density-checker.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">🔍 Keyword Density</a></p>
+                <p style="margin: 5px 0;"><a href="https://freeonlinetools203.com/spin-the-wheel.html" class="footer-link" style="color: #cbd5e1; text-decoration: none; font-size: 0.78rem;">🎡 Spin The Wheel</a></p>
             </div>
-            
         </div>
-        
-        <!-- Copyright -->
         <div style="text-align: center; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.06);">
             <p style="font-size: 0.7rem; color: #64748b;">© 2026 <strong style="color: #94a3b8;">Free Online Tools 203</strong>. All rights reserved. | Made with <span style="color: #ec489a;">❤️</span></p>
         </div>
     </div>
 </footer>
-
-<script>
-// ========== SHARE FUNCTIONS - CURRENT PAGE LINK ==========
-
-function sharePage(platform) {
-    let url = encodeURIComponent(window.location.href);
-    let title = encodeURIComponent(document.title || "Free Online Tools 203");
-    
-    let shareUrl = "";
-    if (platform === "whatsapp") {
-        shareUrl = "https://wa.me/?text=" + title + "%20" + url;
-    } else if (platform === "facebook") {
-        shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
-    } else if (platform === "twitter") {
-        shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
-    } else if (platform === "linkedin") {
-        shareUrl = "https://www.linkedin.com/shareArticle?mini=true&url=" + url + "&title=" + title;
-    }
-    
-    if (shareUrl) {
-        window.open(shareUrl, "_blank", "width=600,height=500");
-    }
-}
-
-function copyPageLink() {
-    let url = window.location.href;
-    
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => {
-            showToast('✅ Link copied! Share with friends.');
-        }).catch(() => {
-            fallbackCopy(url);
-        });
-    } else {
-        fallbackCopy(url);
-    }
-}
-
-function fallbackCopy(text) {
-    let textarea = document.createElement('textarea');
-    textarea.value = text;
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand('copy');
-    document.body.removeChild(textarea);
-    showToast('✅ Link copied! Share with friends.');
-}
-
-function showToast(message) {
-    let toast = document.createElement('div');
-    toast.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#1f2937;color:white;padding:8px 18px;border-radius:50px;font-size:13px;z-index:10000;box-shadow:0 4px 15px rgba(0,0,0,0.2);animation:toastSlide 0.3s ease';
-    toast.textContent = message;
-    document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 2500);
-}
-</script>
-
 <!-- ========== FINAL CLEAN SOCIAL MEDIA FOOTER END ========== -->
 
 <script>
@@ -1441,6 +637,7 @@ fileInput.addEventListener('change', (e) => {
         }
         pdfFiles.push(file);
     }
+    fileInput.value = ''; // Reset input taake dobara same file select ho sake
     renderFileList();
 });
 
@@ -1507,7 +704,7 @@ async function mergePDFs() {
     } catch (error) {
         console.error(error);
         loader.classList.remove('show');
-        showToast('Error merging PDFs. Please try again.');
+        showToast('Error merging PDFs. Please check if files are valid PDFs and try again.');
     } finally {
         mergeBtn.disabled = false;
     }
@@ -1537,16 +734,49 @@ function clearAll() {
 }
 
 function showToast(msg) {
+    // Purane toast ko remove karein agar mojood ho
+    const existingToast = document.querySelector('.toast-notification');
+    if (existingToast) existingToast.remove();
+
     const toast = document.createElement('div');
     toast.className = 'toast-notification';
     toast.textContent = msg;
     document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 2000);
+    setTimeout(() => toast.remove(), 3000);
 }
 
 mergeBtn.addEventListener('click', mergePDFs);
 downloadBtn.addEventListener('click', downloadMergedPDF);
 clearBtn.addEventListener('click', clearAll);
+
+// Footer Share Functions
+function sharePage(platform) {
+    let url = encodeURIComponent(window.location.href);
+    let title = encodeURIComponent(document.title || "Free Online Tools 203");
+    let shareUrl = "";
+    if (platform === "whatsapp") shareUrl = "https://wa.me/?text=" + title + "%20" + url;
+    else if (platform === "facebook") shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+    else if (platform === "twitter") shareUrl = "https://twitter.com/intent/tweet?text=" + title + "&url=" + url;
+    else if (platform === "linkedin") shareUrl = "https://www.linkedin.com/shareArticle?mini=true&url=" + url + "&title=" + title;
+    if (shareUrl) window.open(shareUrl, "_blank", "width=600,height=500");
+}
+
+function copyPageLink() {
+    let url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('✅ Link copied!')).catch(() => fallbackCopy(url));
+    } else fallbackCopy(url);
+}
+
+function fallbackCopy(text) {
+    let textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    showToast('✅ Link copied!');
+}
 </script>
 </body>
 </html>
