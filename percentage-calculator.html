@@ -217,7 +217,8 @@ body {
 
 /* ========== ORIGINAL PERCENTAGE CALCULATOR STYLES (NO CHANGES) ========== */
 .container {
-    max-width: 750px;
+    width: 100%;
+    max-width: 920px;
     margin: 40px auto 0;
     padding: 0 20px;
 }
@@ -470,8 +471,14 @@ body {
 /* Responsive */
 @media (max-width: 600px) {
     .container {
+        width: 100%;
         padding: 0 15px;
         margin-top: 20px;
+    }
+    .info-section {
+        width: calc(100% - 30px);
+        padding: 20px;
+        margin-top: 22px;
     }
     
     .card-content {
@@ -493,13 +500,12 @@ body {
 
 /* SEO Article Styles */
 .info-section {
+    width: 100%;
+    max-width: 920px;
     background: #ffffff;
     border-radius: 14px;
     padding: 35px;
-    margin-top: 30px;
-    max-width: 750px;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 30px auto 0;
     box-shadow: 0 5px 20px rgba(0,0,0,0.05);
 }
 
