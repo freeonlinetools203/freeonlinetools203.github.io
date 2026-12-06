@@ -31,52 +31,225 @@
 
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
+<!-- ============================================================ -->
+<!-- ========== PDF MERGER - SCHEMA MARKUP START ================ -->
+<!-- ============================================================ -->
+<!-- 1. SoftwareApplication Schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
+  "@id": "https://freeonlinetools203.com/pdf-merger.html#app",
   "name": "Free PDF Merger",
+  "description": "Merge multiple PDF files into one document instantly with our free online PDF merger. Combine PDFs without signup, no watermark, and no limits. 100% free and secure.",
   "applicationCategory": "UtilityApplication",
+  "applicationSubCategory": "PDF Merger",
   "operatingSystem": "All",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-  "description": "Free PDF merger tool. Merge multiple PDF files into one document instantly. Combine PDFs without signup, no watermark, no limits.",
+  "browserRequirements": "Requires modern browser with JavaScript enabled",
   "url": "https://freeonlinetools203.com/pdf-merger.html",
-  "image": "https://freeonlinetools203.com/og-pdf-merger.jpg"
+  "inLanguage": "en-US",
+  "isAccessibleForFree": true,
+  "datePublished": "2025-01-15",
+  "dateModified": "2025-02-01",
+  "author": {
+    "@type": "Person",
+    "name": "Zain Uddin",
+    "url": "https://freeonlinetools203.com/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Free Online Tools 203",
+    "url": "https://freeonlinetools203.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://freeonlinetools203.com/logo.png"
+    }
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "featureList": [
+    "Merge multiple PDF files into one document instantly",
+    "No signup or registration required",
+    "No watermark on merged PDF",
+    "100% free with no file size limits",
+    "All processing happens locally in your browser",
+    "Works on all devices including Windows, Mac, iPhone, and Android",
+    "Supports up to 10 PDF files at once",
+    "Mobile responsive design"
+  ],
+  "screenshot": "https://freeonlinetools203.com/og-pdf-merger.jpg"
 }
 </script>
 
+<!-- 2. HowTo Schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "HowTo",
+  "@id": "https://freeonlinetools203.com/pdf-merger.html#howto",
   "name": "How to Merge PDF Files Online",
-  "description": "Step-by-step guide to merge multiple PDF files into one document using our free PDF merger.",
+  "description": "Step-by-step guide to merge multiple PDF files into one document using our free online PDF merger.",
+  "totalTime": "PT1M",
+  "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": "0"
+  },
   "step": [
-    {"@type": "HowToStep", "name": "Open the Tool", "text": "Open the Free PDF Merger on FreeOnlineTools203.com."},
-    {"@type": "HowToStep", "name": "Upload PDF Files", "text": "Click the upload area and select up to 10 PDF files (5MB each)."},
-    {"@type": "HowToStep", "name": "Arrange the Order", "text": "Review the file list and remove any unwanted files."},
-    {"@type": "HowToStep", "name": "Click Merge", "text": "Press the Merge PDF Files button to combine the documents."},
-    {"@type": "HowToStep", "name": "Download", "text": "Download the merged PDF file to your device."}
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Open the Tool",
+      "text": "Open the Free PDF Merger on FreeOnlineTools203.com. No registration required."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Upload PDF Files",
+      "text": "Click the upload area and select up to 10 PDF files (5MB each). You can also drag and drop files."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Arrange the Order",
+      "text": "Review the file list and remove any unwanted files. The order in the list determines the final merged PDF order."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Click Merge",
+      "text": "Press the Merge PDF Files button to combine all selected documents into one PDF."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Download",
+      "text": "Click the Download Merged PDF button to save your combined document to your device."
+    }
   ]
 }
 </script>
 
+<!-- 3. FAQPage Schema (Trimmed for Tool Page) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "@id": "https://freeonlinetools203.com/pdf-merger.html#faq",
   "mainEntity": [
-    {"@type": "Question", "name": "Is this PDF merger really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, our free PDF merger is 100% free. No hidden charges, no subscription fees, and no credit card required."}},
-    {"@type": "Question", "name": "Do I need to create an account to merge PDF files?", "acceptedAnswer": {"@type": "Answer", "text": "No, you do not need to sign up. Simply open the tool, upload your files, and click merge."}},
-    {"@type": "Question", "name": "Will my merged PDF have a watermark?", "acceptedAnswer": {"@type": "Answer", "text": "No, our tool does not add any watermark. Your merged PDF remains clean and professional."}},
-    {"@type": "Question", "name": "Is it safe to merge PDF files online?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is completely safe. All processing happens locally in your browser, so your files never leave your device."}},
-    {"@type": "Question", "name": "Can I merge more than two PDF files at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can merge up to 10 PDF files at once, with each file up to 5MB in size."}},
-    {"@type": "Question", "name": "Does merging PDF files reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "No, merging PDF files does not reduce quality. The original formatting, text, and images are preserved."}},
-    {"@type": "Question", "name": "Can I use this PDF merger on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the tool works on all devices including iPhone, Android, Mac, and Windows."}},
-    {"@type": "Question", "name": "How long does it take to merge PDF files?", "acceptedAnswer": {"@type": "Answer", "text": "Merging usually takes just a few seconds depending on file size and number of files."}}
+    {
+      "@type": "Question",
+      "name": "Is this PDF merger really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our free PDF merger is 100% free to use. There are no hidden charges, no subscription fees, and no credit card required. You can merge as many PDF files as you want, as often as you want."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to create an account to merge PDF files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, you do not need to sign up or create an account. Simply open our PDF merger tool, upload your files, and click merge. It is that easy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my merged PDF have a watermark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, our tool does not add any watermark to your merged PDF. Your document remains clean and professional, ready for any use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to merge PDF files online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is completely safe. Our tool processes all files locally in your browser. Your PDF files are never uploaded to any server, ensuring complete privacy and security."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I merge more than two PDF files at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, you can merge up to 10 PDF files at once using our free merge PDF file tool. Each file can be up to 5MB in size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does merging PDF files reduce quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, merging PDF files does not reduce the quality of your documents. Our tool preserves the original formatting, text, and images in your PDFs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this PDF merger on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our PDF merger works on all devices, including iPhone, Android, Mac, and Windows. Just open the tool in any browser and start merging."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the maximum file size I can merge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our tool supports files up to 5MB each. You can merge up to 10 files at once, giving you a total of up to 50MB per merge session."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install any software to use this PDF merger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, our free PDF merger software is a browser-based tool. You do not need to download or install anything. Just open the tool and start merging."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to merge PDF files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Merging PDF files with our tool takes just a few seconds. The exact time depends on the size and number of files you are merging."
+      }
+    }
   ]
 }
 </script>
+
+<!-- 4. BreadcrumbList Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://freeonlinetools203.com/pdf-merger.html#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://freeonlinetools203.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "PDF Merger",
+      "item": "https://freeonlinetools203.com/pdf-merger.html"
+    }
+  ]
+}
+</script>
+<!-- ============================================================ -->
+<!-- ========== PDF MERGER - SCHEMA MARKUP END ================== -->
+<!-- ============================================================ -->
 
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
