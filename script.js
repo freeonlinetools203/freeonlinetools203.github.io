@@ -1085,7 +1085,7 @@ function initUnifiedSiteHeader() {
     cats.map(c => `<a href="${base}/?category=${c[0]}">${c[1]}</a>`).join('');
 
   const css = `
-#fotSubHeader{background:linear-gradient(180deg,#e6f3ff,#d4e9ff);border-bottom:1px solid #c7ddf5;position:sticky;top:0;z-index:1005;box-shadow:0 2px 12px rgba(15,23,42,.06);font-family:'Inter','Segoe UI',Arial,sans-serif}
+#fotSubHeader{background:linear-gradient(180deg,#e6f3ff,#d4e9ff);border-bottom:1px solid #c7ddf5;position:relative;top:auto;z-index:1005;box-shadow:0 2px 12px rgba(15,23,42,.06);font-family:'Inter','Segoe UI',Arial,sans-serif}
 #fotSubHeader *{box-sizing:border-box}
 #fotSubHeader .sh-in{max-width:1320px;margin:0 auto;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 #fotSubHeader .sh-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
