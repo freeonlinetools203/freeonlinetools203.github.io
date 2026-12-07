@@ -127,6 +127,8 @@
         
         .upload-area{border:2px dashed #e5e7eb;border-radius:20px;padding:50px 20px;text-align:center;cursor:pointer;transition:all 0.3s ease;background:#f9fafb;margin-bottom:25px;}
         .upload-area:hover{border-color:#2563eb;background:#eff6ff;}
+        .upload-area.is-hidden{display:none;}
+        .pages-container{scroll-margin-top:24px;}
         .upload-icon{font-size:48px;margin-bottom:15px;}
         .upload-text{color:#1e3a8a;font-weight:600;margin-bottom:5px;}
         
@@ -212,11 +214,11 @@
             </div>
 
             <div class="pages-container" id="pagesContainer">
-                <div class="pages-grid" id="pagesGrid"></div>
-                <div class="action-buttons">
-                    <button class="action-btn download-all" id="downloadAllBtn">📦 Download All as JPG (ZIP)</button>
+                <div class="action-buttons" style="margin-bottom:16px;">
+                    <button class="action-btn download-all" id="downloadAllBtn">⬇️ Download All as JPG (ZIP)</button>
                     <button class="action-btn clear" id="clearBtn">🗑️ Clear All</button>
                 </div>
+                <div class="pages-grid" id="pagesGrid"></div>
             </div>
         </div>
     </div>
@@ -790,20 +792,48 @@ uploadArea.addEventListener('click', () => fileInput.click());
 fileInput.addEventListener('change', (e) => { if(e.target.files.length) handlePDFUpload(e.target.files[0]); });
 
 function handlePDFUpload(file){
-    if(file.type !== 'application/pdf'){ showToast('Please upload a valid PDF file!'); return; }
-    if(file.size > 20*1024*1024){ showToast('File too large! Max 20MB'); return; }
+    if(file.type !== 'application/pdf'){
+        fileInput.value = '';
+        showToast('Please upload a valid PDF file!');
+        return;
+    }
+    if(file.size > 20*1024*1024){
+        fileInput.value = '';
+        showToast('File too large! Max 20MB');
+        return;
+    }
     pdfFile = file;
     pdfName.textContent = file.name;
+    pdfPages.textContent = 'Reading PDF...';
     pdfInfo.classList.add('show');
     settings.classList.add('show');
+    pagesContainer.classList.add('show');
+    pagesGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;">Reading your PDF...</div>';
     const reader = new FileReader();
     reader.onload = (e) => {
         const typedarray = new Uint8Array(e.target.result);
         pdfjsLib.getDocument(typedarray).promise.then((pdf) => {
             pdfDoc = pdf;
             pdfPages.textContent = 'Pages: ' + pdf.numPages;
-            renderPages();
-        }).catch(() => { showToast('Error loading PDF.'); });
+            uploadArea.classList.add('is-hidden');
+            renderPages(true);
+        }).catch(() => {
+            pagesContainer.classList.remove('show');
+            pdfInfo.classList.remove('show');
+            settings.classList.remove('show');
+            pagesGrid.innerHTML = '';
+            fileInput.value = '';
+            pdfFile = null;
+            showToast('Could not read this PDF. Please choose a valid, unprotected PDF.');
+        });
+    };
+    reader.onerror = () => {
+        pagesContainer.classList.remove('show');
+        pdfInfo.classList.remove('show');
+        settings.classList.remove('show');
+        fileInput.value = '';
+        pdfFile = null;
+        showToast('Could not read the selected file. Please try again.');
     };
     reader.readAsArrayBuffer(file);
 }
@@ -830,7 +860,7 @@ function getPageNumbers(rangeStr, totalPages){
     return Array.from(pages).sort((a,b)=>a-b);
 }
 
-async function renderPages(){
+async function renderPages(scrollToResults = false){
     if(!pdfDoc) return;
     const scale = parseFloat(scaleSlider.value);
     const rangeStr = pageRange.value.trim().toLowerCase();
@@ -855,6 +885,9 @@ async function renderPages(){
         } catch(e){ console.error(e); }
     }
     displayThumbnails();
+    if(scrollToResults){
+        requestAnimationFrame(() => pagesContainer.scrollIntoView({behavior:'smooth', block:'start'}));
+    }
 }
 
 function displayThumbnails(){
@@ -902,6 +935,7 @@ function downloadAllAsZip(){
 function clearAll(){
     pdfDoc = null; pdfFile = null; renderedImages = [];
     fileInput.value = '';
+    uploadArea.classList.remove('is-hidden');
     pdfInfo.classList.remove('show');
     settings.classList.remove('show');
     pagesContainer.classList.remove('show');
