@@ -819,29 +819,112 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
     </div>
 
-    <!-- Author information -->
-    <section class="author-card" aria-label="About the author">
-        <div class="author-avatar" aria-hidden="true">ZU</div>
-        <div>
-            <h2>About the Author</h2>
-            <p><strong>Zain Uddin</strong> is the founder of FreeOnlineTools203.com, a web developer and SEO practitioner. He works on practical browser-based tools and creates guides to help people complete everyday writing, calculation, and digital tasks.</p>
-            <p class="author-meta">Founder, FreeOnlineTools203.com · Web Development &amp; SEO</p>
-            <a href="https://freeonlinetools203.com/about.html">Learn more about FreeOnlineTools203.com</a>
-        </div>
+    <!-- ========== WORD COUNTER SHARE SECTION START ========== -->
+    <section style="max-width:800px;margin:25px auto;background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:24px;text-align:center;">
+        <h2 style="color:#1e3a8a;font-size:22px;margin-bottom:8px;">🔗 Share This Tool</h2>
+        <p style="color:#475569;line-height:1.7;margin-bottom:16px;">Found this word counter useful? Share it with friends, family, or colleagues.</p>
+        <button type="button" onclick="openWordCounterShareModal()" style="background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;border:0;border-radius:9px;padding:12px 25px;font-size:15px;font-weight:600;cursor:pointer;">Share Word Counter</button>
     </section>
 
-    <!-- Share module -->
-    <section class="share-module" aria-label="Share this word counter">
-        <h2>Share This Word Counter</h2>
-        <p>Know someone who needs to check an essay, article, or document? Share this free word counter with them.</p>
-        <div class="share-actions">
-            <button type="button" onclick="sharePage('facebook')" aria-label="Share on Facebook">Facebook</button>
-            <button type="button" onclick="sharePage('twitter')" aria-label="Share on X">X / Twitter</button>
-            <button type="button" onclick="sharePage('whatsapp')" aria-label="Share on WhatsApp">WhatsApp</button>
-            <button type="button" onclick="sharePage('linkedin')" aria-label="Share on LinkedIn">LinkedIn</button>
-            <button type="button" onclick="copyPageLink()" aria-label="Copy page link">Copy Link</button>
+    <div id="wordCounterShareModal" role="dialog" aria-modal="true" aria-labelledby="wordCounterShareTitle" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:10000;align-items:center;justify-content:center;padding:18px;" onclick="if(event.target===this)closeWordCounterShareModal()">
+        <div style="background:#fff;width:100%;max-width:420px;border-radius:16px;padding:25px;box-shadow:0 20px 50px rgba(0,0,0,.25);position:relative;">
+            <button type="button" aria-label="Close share dialog" onclick="closeWordCounterShareModal()" style="position:absolute;right:14px;top:10px;border:0;background:none;font-size:25px;color:#64748b;cursor:pointer;">&times;</button>
+            <h2 id="wordCounterShareTitle" style="color:#1e3a8a;font-size:22px;margin:0 25px 8px 0;">Share This Word Counter</h2>
+            <p style="color:#64748b;font-size:14px;margin-bottom:20px;">Choose where you would like to share this page.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button type="button" onclick="shareWordCounterPage('whatsapp')" style="background:#25D366;color:white;border:0;border-radius:8px;padding:12px;font-weight:600;cursor:pointer;">WhatsApp</button>
+                <button type="button" onclick="shareWordCounterPage('facebook')" style="background:#1877F2;color:white;border:0;border-radius:8px;padding:12px;font-weight:600;cursor:pointer;">Facebook</button>
+                <button type="button" onclick="shareWordCounterPage('twitter')" style="background:#111827;color:white;border:0;border-radius:8px;padding:12px;font-weight:600;cursor:pointer;">X / Twitter</button>
+                <button type="button" onclick="shareWordCounterPage('linkedin')" style="background:#0A66C2;color:white;border:0;border-radius:8px;padding:12px;font-weight:600;cursor:pointer;">LinkedIn</button>
+            </div>
+            <button type="button" onclick="copyWordCounterPageLink()" style="width:100%;margin-top:12px;background:#e5e7eb;color:#1f2937;border:0;border-radius:8px;padding:12px;font-weight:600;cursor:pointer;">📋 Copy Page Link</button>
         </div>
-    </section>
+    </div>
+    <!-- ========== WORD COUNTER SHARE SECTION END ========== -->
+
+    <!-- ========== WORD COUNTER AUTHOR BIO START ========== -->
+    <!-- AUTHOR BIO -->
+    <div id="wordCounterAuthorBio" style="max-width:800px;margin:25px auto;background:#f0f9ff;border-radius:14px;padding:24px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;border:1px solid #bae6fd;">
+        <img src="https://freeonlinetools203.com/zain-uddin.jpg.png" alt="Zain Uddin - Founder of FreeOnlineTools203.com" loading="lazy" decoding="async" style="width:90px;height:90px;flex:0 0 90px;border-radius:50%;object-fit:cover;object-position:center 30%;border:3px solid #2563eb;">
+
+        <div style="flex:1;min-width:220px;">
+            <h2 style="margin:0 0 10px;color:#1e3a8a;font-size:22px;">About the Author: Zain Uddin</h2>
+
+            <p style="font-size:0.88rem;margin-bottom:8px;color:#374151;">
+                <strong>Founder, FreeOnlineTools203.com | Web Developer &amp; SEO Expert</strong>
+            </p>
+
+            <p style="font-size:0.88rem;color:#374151;margin-bottom:10px;line-height:1.7;">
+                Zain Uddin is the founder of FreeOnlineTools203.com, a platform offering 240+ free online tools across 18 categories. With 3+ years of experience in web development, SEO, and freelancing (Fiverr), he personally builds and tests every tool for accuracy. He is also a published author on Amazon Kindle (KDP).
+            </p>
+
+            <p style="font-size:0.82rem;color:#6b7280;margin-bottom:10px;">
+                <strong>Expertise:</strong> Calculator tools, SEO, article writing, translation, graphics design.
+            </p>
+
+            <div style="font-size:0.82rem;line-height:2;">
+                <a href="https://freeonlinetools203.com" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;margin-right:12px;">🌐 Website</a>
+                <a href="https://youtube.com/@freeonlinetools203" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;margin-right:12px;">📺 YouTube</a>
+                <a href="https://instagram.com/freeonlinetools203" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;margin-right:12px;">📸 Instagram</a>
+                <a href="https://www.facebook.com/ZainUddin183/" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;margin-right:12px;">📘 Facebook</a>
+                <a href="https://tiktok.com/@freeonlinetools203" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;">🎵 TikTok</a>
+            </div>
+        </div>
+    </div>
+    <!-- ========== WORD COUNTER AUTHOR BIO END ========== -->
+
+    <script>
+    function openWordCounterShareModal() {
+        const modal = document.getElementById('wordCounterShareModal');
+        if (modal) { modal.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+    }
+    function closeWordCounterShareModal() {
+        const modal = document.getElementById('wordCounterShareModal');
+        if (modal) { modal.style.display = 'none'; document.body.style.overflow = ''; }
+    }
+    function shareWordCounterPage(platform) {
+        const pageUrl = encodeURIComponent(window.location.href);
+        const pageTitle = encodeURIComponent(document.title);
+        const links = {
+            whatsapp: 'https://wa.me/?text=' + pageTitle + '%20' + pageUrl,
+            facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + pageUrl,
+            twitter: 'https://twitter.com/intent/tweet?text=' + pageTitle + '&url=' + pageUrl,
+            linkedin: 'https://www.linkedin.com/shareArticle?mini=true&url=' + pageUrl + '&title=' + pageTitle
+        };
+        if (links[platform]) window.open(links[platform], '_blank', 'noopener,noreferrer,width=600,height=500');
+    }
+    function copyWordCounterPageLink() {
+        const pageUrl = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pageUrl).then(() => {
+                closeWordCounterShareModal();
+                showToast('Page link copied successfully!', true);
+            }).catch(() => fallbackCopyWordCounterPageLink(pageUrl));
+        } else {
+            fallbackCopyWordCounterPageLink(pageUrl);
+        }
+    }
+    function fallbackCopyWordCounterPageLink(value) {
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        try {
+            document.execCommand('copy');
+            closeWordCounterShareModal();
+            showToast('Page link copied successfully!', true);
+        } catch (error) {
+            showToast('Unable to copy automatically. Please copy the page URL manually.');
+        }
+        field.remove();
+    }
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') closeWordCounterShareModal();
+    });
+    </script>
+
 </div>
 
     <!-- ========== SEO ARTICLE END ========== -->
