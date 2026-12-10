@@ -134,7 +134,7 @@
 
       <h2>Final Thoughts</h2>
       <p>A word counter is useful for checking length, reviewing character limits and spotting changes as you edit. The totals are most helpful when you understand what each measurement represents and follow the counting rules for your particular task.</p>
-      <p>Try the <a href="word-counter.html">Free Word Counter</a> to check words, characters, sentences, paragraphs and estimated reading time. You can also explore more practical guides in the <a href="blog.html">FreeOnlineTools203 Blog</a>.</p>
+      
     </article>
 
     <section aria-label="About the author" style="max-width:800px;margin:28px auto;background:#f0f9ff;border:1px solid #bae6fd;border-radius:14px;padding:22px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;">
@@ -145,7 +145,140 @@
         <p style="margin:0;color:#374151;font-size:.9rem;line-height:1.7;">Zain Uddin is the founder of FreeOnlineTools203.com, a platform offering 240+ free online tools across 18 categories. With 3+ years of experience in web development, SEO and freelancing, he works on building and testing practical tools for everyday tasks.</p>
       </div>
     </section>
+    <!-- ========== REAL ARTICLE RATING: KEEP BEFORE INTERNAL LINKS ========== -->
+    <section id="fotArticleRating" data-rating-slug="blog-word-counter" aria-label="Article rating" style="margin:28px 0;padding:22px 20px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;text-align:center;">
+      <h3 style="color:#0F296E;font-size:1.15rem;margin:0 0 8px;">Was this guide helpful?</h3>
+      <p id="fotArticleRatingSummary" style="color:#64748B;font-size:.95rem;margin:0 0 12px;" aria-live="polite">Loading article rating...</p>
+      <div id="fotArticleStarGroup" role="group" aria-label="Rate this article from 1 to 5 stars" style="display:inline-flex;justify-content:center;gap:8px;">
+        <button type="button" data-article-star="1" aria-label="1 star" style="background:none;border:0;cursor:pointer;font-size:1.8rem;color:#CBD5E1;padding:2px;">★</button>
+        <button type="button" data-article-star="2" aria-label="2 stars" style="background:none;border:0;cursor:pointer;font-size:1.8rem;color:#CBD5E1;padding:2px;">★</button>
+        <button type="button" data-article-star="3" aria-label="3 stars" style="background:none;border:0;cursor:pointer;font-size:1.8rem;color:#CBD5E1;padding:2px;">★</button>
+        <button type="button" data-article-star="4" aria-label="4 stars" style="background:none;border:0;cursor:pointer;font-size:1.8rem;color:#CBD5E1;padding:2px;">★</button>
+        <button type="button" data-article-star="5" aria-label="5 stars" style="background:none;border:0;cursor:pointer;font-size:1.8rem;color:#CBD5E1;padding:2px;">★</button>
+      </div>
+      <p id="fotArticleRatingMessage" aria-live="polite" style="color:#64748B;font-size:.9rem;margin:10px 0 0;">Tap a star to submit your rating.</p>
+    </section>
+    <p>Try the <a href="word-counter.html">Free Word Counter</a> to check words, characters, sentences, paragraphs and estimated reading time. You can also explore more practical guides in the <a href="blog.html">FreeOnlineTools203 Blog</a>.</p>
   </main>
+  <script>
+    /* Real Supabase article rating - direct star submission */
+    (function () {
+      'use strict';
+      var box = document.getElementById("fotArticleRating");
+      if (!box) return;
+      var slug = box.getAttribute("data-rating-slug");
+      var summary = document.getElementById("fotArticleRatingSummary");
+      var message = document.getElementById("fotArticleRatingMessage");
+      var buttons = box.querySelectorAll("[data-article-star]");
+      if (!slug || !summary || !message || !buttons.length) return;
+
+      var SUPABASE_URL = "https://nirsddphrmqugurhtgrv.supabase.co";
+      var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8_SfYrAcmSR8im2XvK8KXg_EJUgJCwf";
+      var CDN_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+      var client = null;
+      var submitting = false;
+      var completed = false;
+
+      function paint(value) {
+        buttons.forEach(function (button) {
+          var active = Number(button.getAttribute("data-article-star")) <= value;
+          button.style.color = active ? "#F59E0B" : "#CBD5E1";
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function getSummary(data) {
+        var row = Array.isArray(data) ? data[0] : data;
+        if (!row || typeof row !== "object") return { average: 0, count: 0 };
+        var average = Number(row.average_rating !== undefined ? row.average_rating : (row.avg_rating !== undefined ? row.avg_rating : row.average));
+        var count = Number(row.total_ratings !== undefined ? row.total_ratings : (row.rating_count !== undefined ? row.rating_count : row.count));
+        return { average: Number.isFinite(average) ? average : 0, count: Number.isFinite(count) ? count : 0 };
+      }
+
+      function refreshSummary() {
+        return client.rpc("get_tool_rating_summary", { p_page_slug: slug }).then(function (result) {
+          if (result.error) throw result.error;
+          var data = getSummary(result.data);
+          summary.textContent = data.count > 0 ? "★ " + data.average.toFixed(1) + " / 5" : "Be the first to rate this article.";
+        });
+      }
+
+      function loadSupabase() {
+        return new Promise(function (resolve, reject) {
+          if (window.supabase && window.supabase.createClient) {
+            resolve(window.supabase);
+            return;
+          }
+          var existing = document.querySelector("script[data-fot-supabase-cdn]");
+          if (existing) {
+            if (window.supabase && window.supabase.createClient) {
+              resolve(window.supabase);
+              return;
+            }
+            existing.addEventListener("load", function () {
+              if (window.supabase && window.supabase.createClient) resolve(window.supabase);
+              else reject(new Error("Supabase library unavailable."));
+            }, { once: true });
+            existing.addEventListener("error", reject, { once: true });
+            return;
+          }
+          var script = document.createElement("script");
+          script.src = CDN_URL;
+          script.async = true;
+          script.setAttribute("data-fot-supabase-cdn", "1");
+          script.onload = function () {
+            if (window.supabase && window.supabase.createClient) resolve(window.supabase);
+            else reject(new Error("Supabase library unavailable."));
+          };
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+
+      buttons.forEach(function (button) {
+        button.disabled = true;
+        button.addEventListener("click", function () {
+          if (!client || submitting || completed) return;
+          var rating = Number(button.getAttribute("data-article-star"));
+          if (rating < 1 || rating > 5) return;
+          submitting = true;
+          buttons.forEach(function (item) { item.disabled = true; });
+          paint(rating);
+          message.textContent = "Submitting your rating...";
+          client.rpc("submit_tool_rating", { p_page_slug: slug, p_rating: rating }).then(function (result) {
+            if (result.error) throw result.error;
+            completed = true;
+            if (result.data === true) message.textContent = "Thank you! Your rating has been submitted.";
+            else message.textContent = "You have already rated this article.";
+            return refreshSummary();
+          }).catch(function () {
+            submitting = false;
+            buttons.forEach(function (item) { item.disabled = false; });
+            message.textContent = "Your rating could not be submitted. Please try again.";
+          });
+        });
+      });
+
+      loadSupabase().then(function (sdk) {
+        client = sdk.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        return client.auth.getSession().then(function (sessionResult) {
+          if (sessionResult.error) throw sessionResult.error;
+          if (sessionResult.data.session) return;
+          return client.auth.signInAnonymously().then(function (authResult) {
+            if (authResult.error) throw authResult.error;
+          });
+        });
+      }).then(function () {
+        return refreshSummary();
+      }).then(function () {
+        buttons.forEach(function (button) { button.disabled = false; });
+        message.textContent = "Tap a star to submit your rating.";
+      }).catch(function () {
+        summary.textContent = "Ratings are temporarily unavailable.";
+        message.textContent = "Please try again later.";
+      });
+    })();
+  </script>
   <!-- Shared site footer is added by script.js -->
   <script src="script.js" defer></script>
 </body>
