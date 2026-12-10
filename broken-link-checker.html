@@ -160,6 +160,7 @@ body.dark .input-group input{background:#1f2937;border-color:#4b5563;color:white
 .input-group input:focus{outline:none;border-color:#2563eb;}
 .analyze-btn{background:linear-gradient(135deg,#2563eb,#1e3a8a);color:white;border:none;padding:14px 28px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;transition:0.3s;}
 .analyze-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(37,99,235,0.3);}
+.analyze-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
 .result-section{display:none;margin-top:25px;}
 .summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:15px;margin-bottom:25px;}
 .summary-card{background:#f1f5f9;border-radius:16px;padding:18px;text-align:center;}
@@ -238,15 +239,14 @@ body.dark .faq-question{color:#60a5fa;}
 
 <div class="input-section">
 <div class="input-group">
-<!-- ========== YAHAN SE "value" ATTRIBUTE HATAYA GAYA HAI ========== -->
 <input type="text" id="urlInput" placeholder="Enter webpage URL (e.g., https://example.com)">
 <button class="analyze-btn" id="analyzeBtn">🔍 Check Broken Links</button>
 </div>
-<p style="font-size:12px; color:#6b7280; margin-top:10px;">💡 Enter full URL with http:// or https:// | Scans up to 100 links per page</p>
+<p style="font-size:12px; color:#6b7280; margin-top:10px;">💡 Enter full URL with http:// or https:// | Scans up to 80 links per page</p>
 </div>
 
 <div id="noteMsg" class="note-msg">
-⚠️ Note: Some websites may block automated requests. Results may vary.
+⚠️ Note: Some websites may block automated requests or use heavy JavaScript/bot protection. Results may vary.
 </div>
 
 <div id="loadingMsg" class="loading">
@@ -451,7 +451,6 @@ function seoSetFilter(filter) {
   });
 }
 
-// ✅ Sirf ek baar
 document.addEventListener('DOMContentLoaded', () => {
   seoRenderTools();
   document.querySelectorAll('.seo-filter-chip').forEach(chip => {
@@ -1095,15 +1094,52 @@ darkToggle.addEventListener('click', () => {
     darkToggle.textContent = document.body.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';
 });
 
-// Fetch page HTML using CORS proxy
+// Fetch page HTML using multiple CORS proxies with fallback
 async function fetchPageHtml(url) {
-    const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent(url);
-    const response = await fetch(proxyUrl);
-    const data = await response.json();
-    if (data && data.contents) {
-        return data.contents;
+    const proxies = [
+        (u) => 'https://api.allorigins.win/get?url=' + encodeURIComponent(u),
+        (u) => 'https://corsproxy.io/?' + encodeURIComponent(u),
+        (u) => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
+    ];
+
+    let lastError = null;
+
+    for (const buildProxyUrl of proxies) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
+        try {
+            const proxyUrl = buildProxyUrl(url);
+            const response = await fetch(proxyUrl, { signal: controller.signal });
+            clearTimeout(timeoutId);
+
+            if (!response.ok) {
+                throw new Error(`Proxy HTTP ${response.status}`);
+            }
+
+            const contentType = response.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+                const data = await response.json();
+                const html = data.contents || data.data || '';
+                if (typeof html === 'string' && html.trim().length > 0) {
+                    return html;
+                }
+            } else {
+                const text = await response.text();
+                if (text && text.trim().length > 0) {
+                    return text;
+                }
+            }
+        } catch (err) {
+            clearTimeout(timeoutId);
+            lastError = err;
+        }
     }
-    throw new Error('Could not fetch page content');
+
+    throw new Error(
+        lastError?.name === 'AbortError'
+            ? 'Request timed out while fetching the webpage.'
+            : (lastError?.message || 'Could not fetch page content. The site may block proxies.')
+    );
 }
 
 // Extract all links from HTML
@@ -1141,25 +1177,70 @@ function extractLinks(html, baseUrl) {
     return unique;
 }
 
-// Check single link status
+// Check single link status (HEAD -> GET -> Proxy fallback to avoid false CORS broken results)
 async function checkLinkStatus(url) {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
-    try {
-        const response = await fetch(url, { method: 'HEAD', signal: controller.signal, cache: 'no-cache' });
-        clearTimeout(timeoutId);
-        if (response.ok) {
-            return { url, status: 'working', statusCode: response.status };
-        } else {
-            return { url, status: 'broken', statusCode: response.status };
+    const tryDirect = async (method) => {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
+        try {
+            const response = await fetch(url, {
+                method,
+                signal: controller.signal,
+                cache: 'no-cache'
+            });
+            clearTimeout(timeoutId);
+            return response.status;
+        } catch (err) {
+            clearTimeout(timeoutId);
+            return null;
         }
-    } catch (error) {
-        clearTimeout(timeoutId);
-        return { url, status: 'broken', statusCode: 0, error: 'Unreachable' };
+    };
+
+    // 1. Try HEAD request
+    let statusCode = await tryDirect('HEAD');
+
+    // 2. Some servers disallow HEAD (405) or fail; try GET
+    if (statusCode === null || statusCode === 405) {
+        statusCode = await tryDirect('GET');
     }
+
+    // 3. If browser blocked due to CORS (statusCode === null), verify via proxy
+    if (statusCode === null) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        try {
+            const proxyRes = await fetch(
+                'https://api.allorigins.win/get?url=' + encodeURIComponent(url),
+                { signal: controller.signal }
+            );
+            clearTimeout(timeoutId);
+            if (proxyRes.ok) {
+                const data = await proxyRes.json();
+                const code = data?.status?.http_code;
+                if (typeof code === 'number' && code > 0) {
+                    statusCode = code;
+                } else if (data?.contents) {
+                    statusCode = 200;
+                }
+            }
+        } catch (err) {
+            clearTimeout(timeoutId);
+        }
+    }
+
+    if (statusCode !== null && statusCode >= 200 && statusCode < 400) {
+        return { url, status: 'working', statusCode };
+    }
+
+    if (statusCode !== null) {
+        return { url, status: 'broken', statusCode };
+    }
+
+    return { url, status: 'broken', statusCode: 0, error: 'Unreachable' };
 }
 
 async function analyzeBrokenLinks() {
+    const analyzeBtn = document.getElementById('analyzeBtn');
     let url = document.getElementById('urlInput').value.trim();
     
     if (!url) {
@@ -1171,7 +1252,8 @@ async function analyzeBrokenLinks() {
         url = 'https://' + url;
         document.getElementById('urlInput').value = url;
     }
-    
+
+    analyzeBtn.disabled = true;
     showLoading(true);
     hideError();
     hideResults();
@@ -1184,8 +1266,9 @@ async function analyzeBrokenLinks() {
         const allLinks = extractLinks(html, url);
         
         if (allLinks.length === 0) {
-            showError('No external links found on this page.');
+            showError('No links found on this page (or the page requires JavaScript).');
             showLoading(false);
+            analyzeBtn.disabled = false;
             return;
         }
         
@@ -1205,11 +1288,13 @@ async function analyzeBrokenLinks() {
             }
         }
         
-        displayResults(allLinks.length, brokenLinks);
+        displayResults(linksToCheck.length, brokenLinks);
         showLoading(false);
     } catch (error) {
         showError('Error: ' + error.message);
         showLoading(false);
+    } finally {
+        analyzeBtn.disabled = false;
     }
 }
 
@@ -1260,7 +1345,7 @@ function showError(msg) {
     const errorDiv = document.getElementById('errorMsg'); 
     errorDiv.textContent = msg; 
     errorDiv.style.display = 'block'; 
-    setTimeout(() => errorDiv.style.display = 'none', 5000); 
+    setTimeout(() => errorDiv.style.display = 'none', 6000); 
 }
 
 function hideError() { 
@@ -1276,9 +1361,6 @@ document.getElementById('analyzeBtn').addEventListener('click', analyzeBrokenLin
 document.getElementById('urlInput').addEventListener('keypress', (e) => { 
     if (e.key === 'Enter') analyzeBrokenLinks(); 
 });
-
-// ========== NO AUTO ANALYZE ON PAGE LOAD ==========
-// User ko khud URL daalni hogi aur button click karna hoga
 </script>
 </body>
 </html>
