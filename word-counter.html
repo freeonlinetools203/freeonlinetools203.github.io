@@ -55,10 +55,14 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "How does the word counter work?", "acceptedAnswer": {"@type": "Answer", "text": "Simply paste or type your text in the input area. The tool instantly counts total words, characters (with and without spaces), sentences, and paragraphs."}},
-    {"@type": "Question", "name": "Is this word counter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes! This word counter is completely free with no registration required. Use it unlimited times."}},
-    {"@type": "Question", "name": "Can I count characters with spaces?", "acceptedAnswer": {"@type": "Answer", "text": "Yes! Our tool shows both character count with spaces and character count without spaces, along with word count, sentence count, and paragraph count."}},
-    {"@type": "Question", "name": "What is reading time?", "acceptedAnswer": {"@type": "Answer", "text": "Reading time estimates how long it takes to read your text based on an average reading speed of 200-250 words per minute."}}
+    {"@type":"Question","name":"How do I use the online word counter?","acceptedAnswer":{"@type":"Answer","text":"Paste or type your text into the box at the top of the page. Word, character, sentence, paragraph, and estimated reading-time figures update as you edit."}},
+    {"@type":"Question","name":"Is this word counter free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The word counter is free to use and does not require an account or software installation."}},
+    {"@type":"Question","name":"Does the word counter upload or store my text?","acceptedAnswer":{"@type":"Answer","text":"The counting function reads the text in the page and calculates the displayed statistics in your browser. It does not need to upload your writing to calculate those results."}},
+    {"@type":"Question","name":"How can I count words in Google Docs?","acceptedAnswer":{"@type":"Answer","text":"In Google Docs, open Tools and select Word count. On Windows or ChromeOS, use Ctrl+Shift+C; on Mac, use Command+Shift+C."}},
+    {"@type":"Question","name":"How many words are in a double-spaced page?","acceptedAnswer":{"@type":"Answer","text":"A typical estimate is about 250 words on a double-spaced page using 12-point font and standard margins. Actual page length depends on formatting."}},
+    {"@type":"Question","name":"Can I check characters without spaces?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool displays a character total that includes spaces and a separate total that excludes whitespace."}},
+    {"@type":"Question","name":"How is reading time calculated?","acceptedAnswer":{"@type":"Answer","text":"The displayed reading time is estimated at 200 words per minute and rounded up to a whole minute. Individual reading speeds vary."}},
+    {"@type":"Question","name":"Can I use the word counter on a mobile phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can type or paste text into the tool using a mobile browser, and the statistics update as you edit."}}
   ]
 }
 </script>
@@ -426,6 +430,20 @@ body {
 }
 
 
+/* Author and share sections */
+.author-card,.share-module{max-width:850px;margin:28px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:28px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.author-card{display:flex;align-items:flex-start;gap:18px}
+.author-avatar{flex:0 0 58px;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;font-weight:800;font-size:20px}
+.author-card h2,.share-module h2{color:#1e3a8a;font-size:22px;margin:0 0 12px}
+.author-card p,.share-module p{color:#475569;line-height:1.75;margin:0 0 10px}
+.author-meta{font-size:13px;color:#64748b!important}
+.author-card a{color:#2563eb;font-weight:600;text-decoration:none}
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.share-actions button{border:0;border-radius:8px;background:#1e3a8a;color:#fff;padding:10px 16px;font-weight:600;cursor:pointer}
+.share-actions button:hover{background:#2563eb}
+.info-section h3{color:#1e3a8a;font-size:18px;margin:22px 0 8px}
+@media(max-width:600px){.author-card{flex-direction:column;padding:22px}.share-module{padding:22px}.share-actions button{flex:1 1 42%}}
+ 
 /* Footer */
 .footer {
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -735,6 +753,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     <!-- ========== SEO ARTICLE START ========== -->
     <div class="info-section">
+        <p style="font-size:13px;color:#64748b;margin:0 0 14px;">Last updated: December 10, 2026</p>
         <h2>Free Online Word Counter for Essays, Documents, and Blog Posts</h2>
         <p>Use this free word counter to check the length of an essay, school assignment, blog post, article, email, or any other text. Paste or type your writing into the box above and the results update as you work. You can see total words, characters with and without spaces, sentences, paragraphs, and estimated reading time in one place.</p>
         <p>A word count check is useful when a teacher gives an assignment limit, a website asks for a specific article length, or a form has a character limit. The tool works in your browser, so you can check your text without creating an account.</p>
@@ -780,16 +799,49 @@ document.addEventListener('DOMContentLoaded', () => {
             <li>Compare your word count with the instructions for your assignment or publication.</li>
         </ol>
         <h2>Frequently Asked Questions</h2>
-        <div style="background:#f9fafb; border-radius:20px; padding:25px; margin:20px 0;">
-            <p><strong>Is this word counter free?</strong><br>Yes. You can use the online word counter without registration.</p>
-            <p><strong>Does the tool save or upload my text?</strong><br>The word-count script processes the text in your browser. The page does not need to send your writing to a server to calculate the displayed counts.</p>
-            <p><strong>How do I see word count in Google Docs?</strong><br>Open Tools and select Word count. You can also use Ctrl + Shift + C on Windows or ChromeOS, or Command + Shift + C on Mac.</p>
-            <p><strong>How many words are on a double-spaced page?</strong><br>A common estimate is around 250 words per page with 12-point font and standard margins, but formatting can change the result.</p>
-            <p><strong>How can I check the word count of an essay?</strong><br>Paste the essay into the text box above. The total word count appears automatically.</p>
-            <p><strong>Can I use this word counter on a phone?</strong><br>Yes. The page is designed to work on mobile devices as well as desktop screens.</p>
-            <p><strong>How is reading time estimated?</strong><br>This tool estimates reading time using 200 words per minute. Actual reading speed varies by person and text.</p>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:18px;padding:25px;margin:20px 0;">
+            <h3>How do I use the online word counter?</h3>
+            <p>Paste or type your text into the box at the top of this page. The word, character, sentence, paragraph, and estimated reading-time figures update as you edit.</p>
+            <h3>Is this word counter free to use?</h3>
+            <p>Yes. You can use this word counter without creating an account or installing software.</p>
+            <h3>Does the word counter upload or store my text?</h3>
+            <p>The counting function reads the text in this page and calculates the displayed statistics in your browser. It does not need to upload your writing to calculate those results. Avoid entering confidential information into any online tool unless you have reviewed its privacy practices.</p>
+            <h3>How can I count words in Google Docs?</h3>
+            <p>Open <strong>Tools</strong> and select <strong>Word count</strong>. On Windows or ChromeOS, use <strong>Ctrl + Shift + C</strong>; on Mac, use <strong>Command + Shift + C</strong>.</p>
+            <h3>How many words are in a double-spaced page?</h3>
+            <p>A common estimate is about 250 words on a double-spaced page using 12-point font and standard margins. Actual page length depends on font, margins, headings, and paragraph spacing.</p>
+            <h3>Can I check characters without spaces?</h3>
+            <p>Yes. The tool displays one character total including spaces and another total excluding whitespace.</p>
+            <h3>How is reading time calculated?</h3>
+            <p>The displayed reading time is estimated at 200 words per minute and rounded up to a whole minute. Your actual reading speed may be different.</p>
+            <h3>Can I use the word counter on a mobile phone?</h3>
+            <p>Yes. Open this page in a mobile browser, then type or paste your text into the box. The statistics update as you edit.</p>
         </div>
     </div>
+
+    <!-- Author information -->
+    <section class="author-card" aria-label="About the author">
+        <div class="author-avatar" aria-hidden="true">ZU</div>
+        <div>
+            <h2>About the Author</h2>
+            <p><strong>Zain Uddin</strong> is the founder of FreeOnlineTools203.com, a web developer and SEO practitioner. He works on practical browser-based tools and creates guides to help people complete everyday writing, calculation, and digital tasks.</p>
+            <p class="author-meta">Founder, FreeOnlineTools203.com · Web Development &amp; SEO</p>
+            <a href="https://freeonlinetools203.com/about.html">Learn more about FreeOnlineTools203.com</a>
+        </div>
+    </section>
+
+    <!-- Share module -->
+    <section class="share-module" aria-label="Share this word counter">
+        <h2>Share This Word Counter</h2>
+        <p>Know someone who needs to check an essay, article, or document? Share this free word counter with them.</p>
+        <div class="share-actions">
+            <button type="button" onclick="sharePage('facebook')" aria-label="Share on Facebook">Facebook</button>
+            <button type="button" onclick="sharePage('twitter')" aria-label="Share on X">X / Twitter</button>
+            <button type="button" onclick="sharePage('whatsapp')" aria-label="Share on WhatsApp">WhatsApp</button>
+            <button type="button" onclick="sharePage('linkedin')" aria-label="Share on LinkedIn">LinkedIn</button>
+            <button type="button" onclick="copyPageLink()" aria-label="Copy page link">Copy Link</button>
+        </div>
+    </section>
 </div>
 
     <!-- ========== SEO ARTICLE END ========== -->
