@@ -89,6 +89,14 @@
     .fd-sec-title{text-align:center;margin-bottom:18px}
     .fd-sec-title h2{display:inline-block;background:linear-gradient(180deg,#123A99,#0B2470);color:#fff;border-radius:999px;padding:9px 30px;font-size:1.15rem;font-weight:800;box-shadow:0 8px 18px rgba(11,36,112,.28)}
     .fd-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .fd-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .fd-work-card{background:#fff;border:1px solid #D6E5FF;border-radius:18px;padding:22px;box-shadow:0 4px 14px rgba(29,78,216,.07)}
+    .fd-work-card h3{font-size:1.08rem;font-weight:800;color:#0F296E;margin-bottom:8px}
+    .fd-work-card p{font-size:.94rem;color:#475569;margin-bottom:12px}
+    .fd-work-card a{font-weight:800;text-decoration:none}
+    .fd-work-card a:hover{text-decoration:underline}
+    .fd-process{margin-top:16px}
+    @media (max-width:640px){.fd-work-grid{grid-template-columns:1fr}}
     .fd-box{background:#fff;border:1px solid #D6E5FF;border-radius:18px;padding:22px;text-align:center;box-shadow:0 4px 14px rgba(29,78,216,.07)}
     .fd-box .ico{display:inline-flex;width:56px;height:56px;border-radius:16px;background:#EAF2FF;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:10px}
     .fd-box h3{font-size:1.05rem;font-weight:800;color:#0F296E;margin-bottom:6px}
@@ -161,6 +169,45 @@
         <span class="fd-chip">🆓 Free tools for everyone</span>
       </div>
     </article>
+  </section>
+
+  <!-- FOUNDER'S WORK AND FIRST-HAND EXPERIENCE -->
+  <section class="fd-sec" aria-labelledby="workH">
+    <div class="fd-sec-title"><h2 id="workH">🛠️ Examples of Tools I Have Worked On</h2></div>
+    <div class="fd-work-grid">
+      <article class="fd-work-card">
+        <h3>Age Calculator</h3>
+        <p>I worked on an age calculator that uses a date of birth to show an age in years, months and days. I review the date inputs and the displayed age so visitors can understand the result.</p>
+        <a href="https://freeonlinetools203.com/age-calculator.html">Explore the Age Calculator →</a>
+      </article>
+      <article class="fd-work-card">
+        <h3>Image Compressor</h3>
+        <p>I worked on an image compression tool that helps users reduce image file sizes. It supports common image formats, including JPG, PNG and WEBP, and provides controls for compression.</p>
+        <a href="https://freeonlinetools203.com/image-compressor.html">Explore the Image Compressor →</a>
+      </article>
+      <article class="fd-work-card">
+        <h3>Zakat Calculator</h3>
+        <p>I worked on a Pakistan-focused Zakat calculator that uses the 2.5% calculation rate and lets visitors enter their amounts in Pakistani rupees (PKR). Its result is intended as a general calculation aid.</p>
+        <a href="https://freeonlinetools203.com/zakat-calculator.html">Explore the Zakat Calculator →</a>
+      </article>
+      <article class="fd-work-card">
+        <h3>Password Generator</h3>
+        <p>I worked on a password generator with an adjustable password length, allowing visitors to choose the length they need rather than using one fixed length.</p>
+        <a href="https://freeonlinetools203.com/password-generator.html">Explore the Password Generator →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="fd-sec fd-process" aria-labelledby="processH">
+    <div class="fd-sec-title"><h2 id="processH">🔍 How I Develop and Check My Tools</h2></div>
+    <div class="fd-trust">
+      <ul>
+        <li><i>🎯</i><span><b>Start with a clear task.</b> I focus each tool on a specific everyday task and explain what visitors can use it for.</span></li>
+        <li><i>🧪</i><span><b>Check real inputs.</b> I try practical values and common use cases to check that the tool responds as expected.</span></li>
+        <li><i>📱</i><span><b>Review usability.</b> I work on making the controls and results understandable on desktop and mobile screens.</span></li>
+        <li><i>🔧</i><span><b>Improve when needed.</b> I use testing and feedback to find issues and make updates to the tools.</span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- WHY -->
