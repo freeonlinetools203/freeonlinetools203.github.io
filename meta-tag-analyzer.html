@@ -1208,6 +1208,70 @@ function getFallbackData(url) {
     return null;
 }
 
+// ---------- Fetch helpers ----------
+// A browser cannot read other websites directly (CORS), so free proxies are used.
+// Every source is tried one by one until real meta tags are found.
+function parseMetaFromHtml(html) {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    return {
+        title: doc.querySelector('title')?.textContent.trim() || '',
+        metaDescription: doc.querySelector('meta[name="description"]')?.getAttribute('content') || '',
+        metaKeywords: doc.querySelector('meta[name="keywords"]')?.getAttribute('content') || '',
+        ogTitle: doc.querySelector('meta[property="og:title"]')?.getAttribute('content') || '',
+        ogDescription: doc.querySelector('meta[property="og:description"]')?.getAttribute('content') || '',
+        ogImage: doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || '',
+        twitterCard: doc.querySelector('meta[name="twitter:card"]')?.getAttribute('content') || '',
+        canonical: doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
+        robots: doc.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
+    };
+}
+
+async function fetchWithTimeout(resource, ms) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    try {
+        return await fetch(resource, { signal: controller.signal });
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function fetchMetaSmart(url) {
+    const sources = [];
+
+    // Same website (e.g. your own site): direct fetch works, no proxy needed
+    try {
+        const sameSite = new URL(url).hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, '');
+        if (sameSite) sources.push({ link: url, json: false });
+    } catch (e) {}
+
+    sources.push(
+        { link: 'https://api.allorigins.win/get?url=' + encodeURIComponent(url), json: true },
+        { link: 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url), json: false },
+        { link: 'https://corsproxy.io/?url=' + encodeURIComponent(url), json: false },
+        { link: 'https://api.codetabs.com/v1/proxy/?quest=' + encodeURIComponent(url), json: false }
+    );
+
+    for (const source of sources) {
+        try {
+            const response = await fetchWithTimeout(source.link, 12000);
+            if (!response.ok) continue;
+            let html = '';
+            if (source.json) {
+                const data = await response.json();
+                html = (data && typeof data.contents === 'string') ? data.contents : '';
+            } else {
+                html = await response.text();
+            }
+            if (!html) continue;
+            const meta = parseMetaFromHtml(html);
+            // accept only if real page data was found, otherwise try the next source
+            if (meta.title || meta.metaDescription || meta.ogTitle) return meta;
+        } catch (e) { /* try the next source */ }
+    }
+    return null;
+}
+
 async function analyzeMetaTags() {
     let url = urlInput.value.trim();
     if(!url) { showToast('❌ Please enter a URL to analyze', true); return; }
@@ -1231,48 +1295,8 @@ async function analyzeMetaTags() {
     
     let meta = null;
     
-    // First try to fetch real data
-    try {
-        // Try multiple CORS proxies
-        const proxies = [
-            'https://corsproxy.io/?url=',
-            'https://api.allorigins.win/raw?url=',
-            'https://crossorigin.me/'
-        ];
-        
-        for (let proxy of proxies) {
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 8000);
-                
-                const response = await fetch(proxy + encodeURIComponent(url), { signal: controller.signal });
-                clearTimeout(timeoutId);
-                
-                if (response.ok) {
-                    const html = await response.text();
-                    const parser = new DOMParser();
-                    const doc = parser.parseFromString(html, 'text/html');
-                    
-                    meta = {
-                        title: doc.querySelector('title')?.textContent || '',
-                        metaDescription: doc.querySelector('meta[name="description"]')?.getAttribute('content') || '',
-                        metaKeywords: doc.querySelector('meta[name="keywords"]')?.getAttribute('content') || '',
-                        ogTitle: doc.querySelector('meta[property="og:title"]')?.getAttribute('content') || '',
-                        ogDescription: doc.querySelector('meta[property="og:description"]')?.getAttribute('content') || '',
-                        ogImage: doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || '',
-                        twitterCard: doc.querySelector('meta[name="twitter:card"]')?.getAttribute('content') || '',
-                        canonical: doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
-                        robots: doc.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
-                    };
-                    break;
-                }
-            } catch(e) {
-                console.log('Proxy failed:', proxy);
-            }
-        }
-    } catch(e) {
-        console.log('Fetch failed:', e);
-    }
+    // Fetch real data (direct for same site, otherwise through proxies)
+    meta = await fetchMetaSmart(url);
     
     // If fetch failed, use fallback data for popular sites
     if (!meta || (!meta.title && !meta.metaDescription)) {
@@ -1283,7 +1307,7 @@ async function analyzeMetaTags() {
     }
     
     if (!meta || (!meta.title && !meta.metaDescription && !meta.ogTitle)) {
-        showToast('❌ Could not fetch meta tags. Try a different URL.', true);
+        showToast('❌ Could not fetch meta tags right now. Please try again in a minute.', true);
         metaScore.textContent = '0';
         return;
     }
