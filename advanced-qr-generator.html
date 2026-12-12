@@ -702,6 +702,7 @@ function calcRenderTools() {
   const pageTools = filtered.slice(start, end);
 
   const grid = document.getElementById('calcToolsGrid');
+  if (!grid) return; // Skip related-tools rendering if its container is not present.
   grid.innerHTML = pageTools.map(tool => `
     <div class="calc-tool-card">
       <a href="${tool.url}">
@@ -718,7 +719,8 @@ function calcRenderTools() {
     </div>
   `).join('');
 
-  document.getElementById('calcPageInfo').innerHTML = `📄 Page ${calcCurrentPage} of ${totalPages} | 🎯 ${filtered.length} tools | 🔍 Filter: ${calcCurrentFilter === 'all' ? 'All Tools' : calcCurrentFilter}`;
+  const pageInfo = document.getElementById('calcPageInfo');
+  if (pageInfo) pageInfo.innerHTML = `📄 Page ${calcCurrentPage} of ${totalPages} | 🎯 ${filtered.length} tools | 🔍 Filter: ${calcCurrentFilter === 'all' ? 'All Tools' : calcCurrentFilter}`;
   calcRenderPageNumbers();
   calcUpdateButtons();
 }
@@ -1200,19 +1202,7 @@ function showToast(message) {
 <!-- ========== FINAL CLEAN SOCIAL MEDIA FOOTER END ========== -->
 
 <script>
-    // ============================================
-    // NAVBAR PLACEHOLDER FETCH
-    // ============================================
-    fetch('navbar.html')
-        .then(response => response.text())
-        .then(data => {
-            const navbarDiv = document.getElementById('navbar-placeholder');
-            if (navbarDiv) navbarDiv.innerHTML = data;
-        })
-        .catch(() => {
-            const navbarDiv = document.getElementById('navbar-placeholder');
-            if (navbarDiv) navbarDiv.innerHTML = '<div class="navbar"><div class="nav-container"><a href="/" class="logo">FreeOnlineTools203</a><div class="nav-links"><a href="/">Home</a><a href="#seo-tools">SEO Tools</a><a href="#ai-tools">AI Tools</a><a href="contact.html">Contact</a></div></div></div>';
-        });
+    // Navbar is injected by the shared site script; no separate navbar.html request is needed.
 
     // ============================================
     // ADVANCED QR CODE GENERATOR - FULL LOGIC
