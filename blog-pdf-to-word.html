@@ -268,14 +268,19 @@
     }
 
     function sharePage(platform) {
-      const pageUrl = encodeURIComponent(window.location.href);
+      const canonicalLink = document.querySelector('link[rel="canonical"]');
+      const pageUrl = canonicalLink && canonicalLink.href ? canonicalLink.href : window.location.href;
+      const cleanUrl = new URL(pageUrl);
+      cleanUrl.search = '';
+      cleanUrl.hash = '';
+      const encodedUrl = encodeURIComponent(cleanUrl.href);
       const pageTitle = encodeURIComponent(document.title || 'Free Online Tools 203');
       let shareUrl = '';
-      if (platform === 'whatsapp') shareUrl = 'https://wa.me/?text=' + pageTitle + '%20' + pageUrl;
-      else if (platform === 'facebook') shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + pageUrl;
-      else if (platform === 'twitter') shareUrl = 'https://twitter.com/intent/tweet?text=' + pageTitle + '&url=' + pageUrl;
-      else if (platform === 'linkedin') shareUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + pageUrl;
-      if (shareUrl) window.open(shareUrl, '_blank', 'width=600,height=500,noopener,noreferrer');
+      if (platform === 'whatsapp') shareUrl = 'https://wa.me/?text=' + pageTitle + '%20' + encodedUrl;
+      else if (platform === 'facebook') shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl;
+      else if (platform === 'twitter') shareUrl = 'https://twitter.com/intent/tweet?text=' + pageTitle + '&url=' + encodedUrl;
+      else if (platform === 'linkedin') shareUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl;
+      if (shareUrl) window.open(shareUrl, '_blank', 'width=600,height=600,noopener,noreferrer');
     }
 
     function copyPageLink() {
