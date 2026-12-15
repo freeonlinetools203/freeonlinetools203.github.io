@@ -277,7 +277,7 @@
       const pageTitle = encodeURIComponent(document.title || 'Free Online Tools 203');
       let shareUrl = '';
       if (platform === 'whatsapp') shareUrl = 'https://wa.me/?text=' + pageTitle + '%20' + encodedUrl;
-      else if (platform === 'facebook') shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl;
+      else if (platform === 'facebook') shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl + '&quote=' + encodeURIComponent('Learn three practical ways to convert a PDF into an editable Word document, with step-by-step guidance and useful tips. Read the complete guide:');
       else if (platform === 'twitter') shareUrl = 'https://twitter.com/intent/tweet?text=' + pageTitle + '&url=' + encodedUrl;
       else if (platform === 'linkedin') shareUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl;
       if (shareUrl) window.open(shareUrl, '_blank', 'width=600,height=600,noopener,noreferrer');
