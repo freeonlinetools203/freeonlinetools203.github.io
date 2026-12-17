@@ -1033,10 +1033,10 @@ function researchKeywords(seed) {
 
 function classifyKeyword(word) {
     const normalized = word.toLowerCase().trim();
-    if (/^(how to|what is|why|where|when|which|can|does|is)\\b/.test(normalized)) {
+    if (/^(how to|what is|why|where|when|which|can|does|is)\b/.test(normalized)) {
         return { text: 'QUESTION', className: 'question' };
     }
-    if (normalized.split(/\\s+/).length >= 4) {
+    if (normalized.split(/\s+/).length >= 4) {
         return { text: 'LONG-TAIL', className: 'long-tail' };
     }
     return { text: 'GENERAL', className: 'general' };
