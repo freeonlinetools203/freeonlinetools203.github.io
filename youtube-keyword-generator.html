@@ -230,6 +230,7 @@ body.dark .article-card{background:#1e293b;}
 </div>
 
 <button class="action-btn" id="researchBtn">📊 Generate Keywords</button>
+<button id="copyAllKeywordsBtn" disabled style="display:block;width:100%;max-width:320px;margin:12px auto 20px;background:linear-gradient(135deg,#2563eb,#1e3a8a);border:none;padding:12px 24px;border-radius:40px;color:white;cursor:pointer;font-weight:700;font-size:15px;opacity:.55;">📋 Ready to Copy</button>
 
 <div class="loading" id="loading">
 <div class="spinner"></div>
@@ -1054,12 +1055,19 @@ function classifyKeyword(word) {
     return { text: 'HIGH', className: 'high' };
 }
 
+let latestKeywordsToCopy = [];
+
 function renderKeywords(kwData, seed) {
+    latestKeywordsToCopy = kwData.keywords.map(k => k.word);
+    const copyButton = document.getElementById('copyAllKeywordsBtn');
+    if (copyButton) {
+        copyButton.disabled = false;
+        copyButton.style.opacity = '1';
+    }
     let html = `
         <div class="grid-2">
             <div class="metric-card"><h3>💡 Keyword Ideas</h3><p>${kwData.keywords.length}</p></div>
             <div class="metric-card"><h3>🔎 Seed Topic</h3><p style="font-size:1.1rem;overflow-wrap:anywhere;">${escapeHtml(seed)}</p></div>
-            <div class="metric-card"><h3>📋 Ready to Copy</h3><p>${kwData.keywords.length}</p></div>
         </div>
         <h3 style="margin:20px 0 8px;">💡 Related Phrase Ideas (Click to copy)</h3>
         <p style="font-size:13px;color:#64748b;margin:0 0 14px;">Estimated labels use phrase length only: 1–2 words = HIGH, 3 words = MEDIUM, 4+ words = LOW. These are not live YouTube competition scores.</p>
@@ -1071,7 +1079,7 @@ function renderKeywords(kwData, seed) {
         html += `<div class="keyword" data-keyword="${escapeHtml(kw.word)}">${escapeHtml(kw.word)}<span class="keyword-badge ${badge.className}">${badge.text}</span></div>`;
     }
     
-    html += `</div><div style="text-align:center; margin-top:25px;"><button id="copyAllKeywordsBtn" style="background:linear-gradient(135deg,#2563eb,#1e3a8a); border:none; padding:10px 24px; border-radius:40px; color:white; cursor:pointer; font-weight:600;">📋 Copy All Keywords</button></div>`;
+    html += `</div>`;
     
     document.getElementById('resultArea').innerHTML = html;
     
@@ -1090,16 +1098,15 @@ function renderKeywords(kwData, seed) {
         });
     });
     
-    const copyAllBtn = document.getElementById('copyAllKeywordsBtn');
-    if (copyAllBtn) {
-        copyAllBtn.addEventListener('click', () => {
-            const all = kwData.keywords.map(k => k.word).join(', ');
-            if (copyToClipboard(all)) {
-                showToast(`📋 Copied ${kwData.keywords.length} keywords`);
-            }
-        });
-    }
 }
+
+document.getElementById('copyAllKeywordsBtn').addEventListener('click', () => {
+    if (!latestKeywordsToCopy.length) return;
+    const all = latestKeywordsToCopy.join(', ');
+    if (copyToClipboard(all)) {
+        showToast(`📋 Copied ${latestKeywordsToCopy.length} keywords`);
+    }
+});
 
 document.getElementById('researchBtn').addEventListener('click', async () => {
     const seed = document.getElementById('seedKeyword').value.trim();
