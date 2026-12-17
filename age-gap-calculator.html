@@ -738,6 +738,19 @@ document.addEventListener('DOMContentLoaded', () => {
 <a href="https://www.facebook.com/ZainUddin183/" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;margin-right:12px;">📘 Facebook</a>
 <a href="https://tiktok.com/@freeonlinetools203" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;">🎵 TikTok</a>
 </div></div></div>
+<div id="shareModal" role="dialog" aria-modal="true" aria-label="Share Age Gap Calculator" onclick="if(event.target===this)closeShareModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;justify-content:center;align-items:center;padding:18px;">
+<div style="background:#fff;border-radius:18px;padding:25px;max-width:430px;width:100%;text-align:center;box-shadow:0 15px 45px rgba(0,0,0,.25);">
+<button type="button" onclick="closeShareModal()" aria-label="Close share dialog" style="float:right;border:0;background:transparent;font-size:24px;cursor:pointer;color:#64748b;">&times;</button>
+<h3 style="color:#1e3a8a;margin:8px 0 6px;">Share Age Gap Calculator</h3>
+<p style="color:#64748b;font-size:14px;margin:0 0 18px;">Choose where you want to share this tool.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+<button type="button" onclick="shareOn('whatsapp')" style="padding:12px;border:0;border-radius:9px;background:#25D366;color:#fff;font-weight:700;cursor:pointer;">WhatsApp</button>
+<button type="button" onclick="shareOn('facebook')" style="padding:12px;border:0;border-radius:9px;background:#1877F2;color:#fff;font-weight:700;cursor:pointer;">Facebook</button>
+<button type="button" onclick="shareOn('twitter')" style="padding:12px;border:0;border-radius:9px;background:#1DA1F2;color:#fff;font-weight:700;cursor:pointer;">X / Twitter</button>
+<button type="button" onclick="shareOn('linkedin')" style="padding:12px;border:0;border-radius:9px;background:#0077B5;color:#fff;font-weight:700;cursor:pointer;">LinkedIn</button>
+</div>
+<button type="button" onclick="copyLink()" style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:9px;background:#e5e7eb;color:#1f2937;font-weight:700;cursor:pointer;">📋 Copy Tool Link</button>
+</div></div>
 </article></div>
 <script>
 function showShareModal(){const modal=document.getElementById('shareModal');if(modal)modal.style.display='flex';}
