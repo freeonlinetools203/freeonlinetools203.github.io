@@ -182,10 +182,14 @@ body.dark .metric-card p{color:#60a5fa;}
 .keyword{background:#f1f5f9;padding:8px 18px;border-radius:40px;font-size:0.9rem;cursor:pointer;transition:0.2s;color:#1e3a8a;font-weight:500;position:relative;}
 body.dark .keyword{background:#334155;color:#f3f4f6;}
 .keyword:hover{background:#2563eb;color:white;transform:scale(1.02);}
-.keyword-badge{display:inline-block;background:#ff6b6b;color:white;border-radius:20px;padding:2px 8px;font-size:10px;margin-left:8px;font-weight:normal;}
-.keyword.high .keyword-badge{background:#10b981;}
-.keyword.medium .keyword-badge{background:#f59e0b;}
-.keyword.low .keyword-badge{background:#ef4444;}
+.keyword-badge{display:inline-block;border-radius:20px;padding:3px 9px;font-size:10px;margin-left:8px;font-weight:700;letter-spacing:.3px;vertical-align:middle;}
+.keyword-badge.question{background:#fef3c7;color:#92400e;}
+.keyword-badge.long-tail{background:#dcfce7;color:#166534;}
+.keyword-badge.general{background:#dbeafe;color:#1e40af;}
+body.dark .keyword-badge.question{background:#78350f;color:#fef3c7;}
+body.dark .keyword-badge.long-tail{background:#14532d;color:#dcfce7;}
+body.dark .keyword-badge.general{background:#1e40af;color:#dbeafe;}
+#resultArea{scroll-margin-top:90px;}
 
 .loading{text-align:center;padding:40px;display:none;}
 .loading .spinner{width:40px;height:40px;border:4px solid #e2e8f0;border-top-color:#2563eb;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 15px;}
@@ -1027,6 +1031,17 @@ function researchKeywords(seed) {
     return { keywords };
 }
 
+function classifyKeyword(word) {
+    const normalized = word.toLowerCase().trim();
+    if (/^(how to|what is|why|where|when|which|can|does|is)\\b/.test(normalized)) {
+        return { text: 'QUESTION', className: 'question' };
+    }
+    if (normalized.split(/\\s+/).length >= 4) {
+        return { text: 'LONG-TAIL', className: 'long-tail' };
+    }
+    return { text: 'GENERAL', className: 'general' };
+}
+
 function renderKeywords(kwData, seed) {
     let html = `
         <div class="grid-2">
@@ -1034,12 +1049,14 @@ function renderKeywords(kwData, seed) {
             <div class="metric-card"><h3>🔎 Seed Topic</h3><p style="font-size:1.1rem;overflow-wrap:anywhere;">${escapeHtml(seed)}</p></div>
             <div class="metric-card"><h3>📋 Ready to Copy</h3><p>${kwData.keywords.length}</p></div>
         </div>
-        <h3 style="margin:20px 0 15px;">💡 Related Phrase Ideas (Click to copy)</h3>
+        <h3 style="margin:20px 0 8px;">💡 Related Phrase Ideas (Click to copy)</h3>
+        <p style="font-size:13px;color:#64748b;margin:0 0 14px;">Color labels show phrase type only — they are not keyword competition scores.</p>
         <div class="keyword-cloud">
     `;
     
     for (let kw of kwData.keywords) {
-        html += `<div class="keyword" data-keyword="${escapeHtml(kw.word)}">${escapeHtml(kw.word)}</div>`;
+        const badge = classifyKeyword(kw.word);
+        html += `<div class="keyword" data-keyword="${escapeHtml(kw.word)}">${escapeHtml(kw.word)}<span class="keyword-badge ${badge.className}">${badge.text}</span></div>`;
     }
     
     html += `</div><div style="text-align:center; margin-top:25px;"><button id="copyAllKeywordsBtn" style="background:linear-gradient(135deg,#2563eb,#1e3a8a); border:none; padding:10px 24px; border-radius:40px; color:white; cursor:pointer; font-weight:600;">📋 Copy All Keywords</button></div>`;
@@ -1095,6 +1112,9 @@ document.getElementById('researchBtn').addEventListener('click', async () => {
         resultDiv.innerHTML = `<div class="metric-card" style="background:#fee2e2;"><p style="color:#dc2626;">Error: ${err.message}. Please try different keyword.</p></div>`;
     } finally {
         loading.style.display = 'none';
+        if (resultDiv.innerHTML) {
+            requestAnimationFrame(() => resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        }
     }
 });
 
