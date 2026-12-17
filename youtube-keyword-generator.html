@@ -183,12 +183,12 @@ body.dark .metric-card p{color:#60a5fa;}
 body.dark .keyword{background:#334155;color:#f3f4f6;}
 .keyword:hover{background:#2563eb;color:white;transform:scale(1.02);}
 .keyword-badge{display:inline-block;border-radius:20px;padding:3px 9px;font-size:10px;margin-left:8px;font-weight:700;letter-spacing:.3px;vertical-align:middle;}
-.keyword-badge.question{background:#fef3c7;color:#92400e;}
-.keyword-badge.long-tail{background:#dcfce7;color:#166534;}
-.keyword-badge.general{background:#dbeafe;color:#1e40af;}
-body.dark .keyword-badge.question{background:#78350f;color:#fef3c7;}
-body.dark .keyword-badge.long-tail{background:#14532d;color:#dcfce7;}
-body.dark .keyword-badge.general{background:#1e40af;color:#dbeafe;}
+.keyword-badge.low{background:#dcfce7;color:#166534;}
+.keyword-badge.medium{background:#fef3c7;color:#92400e;}
+.keyword-badge.high{background:#fee2e2;color:#991b1b;}
+body.dark .keyword-badge.low{background:#14532d;color:#dcfce7;}
+body.dark .keyword-badge.medium{background:#78350f;color:#fef3c7;}
+body.dark .keyword-badge.high{background:#7f1d1d;color:#fee2e2;}
 #resultArea{scroll-margin-top:90px;}
 
 .loading{text-align:center;padding:40px;display:none;}
@@ -1032,14 +1032,11 @@ function researchKeywords(seed) {
 }
 
 function classifyKeyword(word) {
-    const normalized = word.toLowerCase().trim();
-    if (/^(how to|what is|why|where|when|which|can|does|is)\b/.test(normalized)) {
-        return { text: 'QUESTION', className: 'question' };
-    }
-    if (normalized.split(/\s+/).length >= 4) {
-        return { text: 'LONG-TAIL', className: 'long-tail' };
-    }
-    return { text: 'GENERAL', className: 'general' };
+    // Heuristic based only on phrase length; this is NOT live YouTube competition data.
+    const wordCount = word.trim().split(/\s+/).filter(Boolean).length;
+    if (wordCount >= 4) return { text: 'LOW', className: 'low' };
+    if (wordCount === 3) return { text: 'MEDIUM', className: 'medium' };
+    return { text: 'HIGH', className: 'high' };
 }
 
 function renderKeywords(kwData, seed) {
@@ -1050,7 +1047,7 @@ function renderKeywords(kwData, seed) {
             <div class="metric-card"><h3>📋 Ready to Copy</h3><p>${kwData.keywords.length}</p></div>
         </div>
         <h3 style="margin:20px 0 8px;">💡 Related Phrase Ideas (Click to copy)</h3>
-        <p style="font-size:13px;color:#64748b;margin:0 0 14px;">Color labels show phrase type only — they are not keyword competition scores.</p>
+        <p style="font-size:13px;color:#64748b;margin:0 0 14px;">Estimated labels use phrase length only: 1–2 words = HIGH, 3 words = MEDIUM, 4+ words = LOW. These are not live YouTube competition scores.</p>
         <div class="keyword-cloud">
     `;
     
