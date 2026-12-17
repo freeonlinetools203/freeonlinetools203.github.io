@@ -182,13 +182,14 @@ body.dark .metric-card p{color:#60a5fa;}
 .keyword{background:#f1f5f9;padding:8px 18px;border-radius:40px;font-size:0.9rem;cursor:pointer;transition:0.2s;color:#1e3a8a;font-weight:500;position:relative;}
 body.dark .keyword{background:#334155;color:#f3f4f6;}
 .keyword:hover{background:#2563eb;color:white;transform:scale(1.02);}
-.keyword-badge{display:inline-block;border-radius:20px;padding:3px 9px;font-size:10px;margin-left:8px;font-weight:700;letter-spacing:.3px;vertical-align:middle;}
-.keyword-badge.low{background:#dcfce7;color:#166534;}
-.keyword-badge.medium{background:#fef3c7;color:#92400e;}
-.keyword-badge.high{background:#fee2e2;color:#991b1b;}
-body.dark .keyword-badge.low{background:#14532d;color:#dcfce7;}
-body.dark .keyword-badge.medium{background:#78350f;color:#fef3c7;}
-body.dark .keyword-badge.high{background:#7f1d1d;color:#fee2e2;}
+.keyword-badge{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 9px;font-size:10px;margin-left:8px;font-weight:700;letter-spacing:.3px;vertical-align:middle;background:transparent;}
+.keyword-badge::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box;flex:0 0 9px;}
+.keyword-badge.low{color:#16a34a;}
+.keyword-badge.medium{color:#d97706;}
+.keyword-badge.high{color:#dc2626;}
+body.dark .keyword-badge.low{color:#4ade80;}
+body.dark .keyword-badge.medium{color:#fbbf24;}
+body.dark .keyword-badge.high{color:#f87171;}
 #resultArea{scroll-margin-top:90px;}
 
 .loading{text-align:center;padding:40px;display:none;}
